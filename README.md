@@ -29,6 +29,14 @@ Residents remember what you said · Rumors spread · Daily 6:00 AM newspaper · 
     <td align="center"><sub><b>Daytime Town &amp; Story</b><br/>Sunny central plaza with interactive NPC dialogue</sub></td>
     <td align="center"><sub><b>Dusk &amp; City Lights</b><br/>Star Bay bridge, mountains &amp; warm town lights</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/starbay-people.png" width="420" alt="Star Bay AI Agent Relationships & Memory" /></td>
+    <td align="center"><img src="docs/assets/starbay-paper.png" width="420" alt="Star Bay AI Society Morning Paper" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>AI Agents &amp; Relationships</b><br/>Memories, worries, affinity &amp; deep chat</sub></td>
+    <td align="center"><sub><b>AI Society &amp; Morning Paper</b><br/>Daily 6:00 AM summary of real events &amp; rumors</sub></td>
+  </tr>
 </table>
 
 </div>
