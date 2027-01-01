@@ -1,10 +1,39 @@
+<div align="center">
+
 # 星湾镇（Star Bay）
 
-> [English](README.en.md) · **下载**：[Releases（v1.2.0 Linux 版）](https://github.com/hongliangfrog/star-bay/releases/tag/v1.2.0) · **协议**：[MIT](LICENSE)
+**单机 AI 居民社交生活模拟游戏**  
+居民记得你说过的话 · 话会传开 · 每天 6 点收到《星湾晨报》 · 云端 / 本机 Ollama / 纯规则三档自动切换
 
-| 关系与心结 | 星湾晨报 |
-| :---: | :---: |
-| ![星湾镇关系界面](docs/assets/starbay-people.png) | ![星湾镇晨报界面](docs/assets/starbay-paper.png) |
+<p>
+  <a href="https://github.com/hongliangfrog/star-bay/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Release-v1.2.0%20Linux-2563eb?style=flat-square&logo=linux&logoColor=white" alt="Release v1.2.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="License MIT" /></a>
+  <img src="https://img.shields.io/badge/Engine-Godot%204.7-478CBF?style=flat-square&logo=godotengine&logoColor=white" alt="Godot 4.7" />
+  <img src="https://img.shields.io/badge/Server-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/AI-Ollama%20%7C%20OpenAI%20%7C%20Rules-0f172a?style=flat-square" alt="AI Support" />
+</p>
+
+<p>
+  <a href="README.en.md">English</a> ·
+  <a href="https://github.com/hongliangfrog/star-bay/releases/tag/v1.2.0">下载 Linux 版</a> ·
+  <a href="#2-玩家能玩到什么社交版">玩法介绍</a> ·
+  <a href="#3-ai-模型三档自动选择">AI 配置</a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/assets/starbay-people.png" width="420" alt="星湾镇关系界面" /></td>
+    <td align="center"><img src="docs/assets/starbay-paper.png" width="420" alt="星湾镇晨报界面" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>关系与心结</b><br/>每位居民都有记忆、秘密与烦恼</sub></td>
+    <td align="center"><sub><b>《星湾晨报》</b><br/>每天 6 点记录你参与过的真实事件</sub></td>
+  </tr>
+</table>
+
+</div>
+
+---
 
 单机「AI 居民社交生活模拟」：Godot 4.7 客户端 + Python 模拟服务器。你搬进外公留下的海边小城，城里的居民记得你说过的话、答应过的事，话还会传开；小城底下藏着「星核」的秘密，把外星入侵、山海异兽和 2056 的机器人连在一起。
 
