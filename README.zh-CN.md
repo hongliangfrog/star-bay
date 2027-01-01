@@ -29,6 +29,14 @@
     <td align="center"><sub><b>阳光白天与剧情对话</b><br/>明亮清晨的中心广场与 NPC 互动</sub></td>
     <td align="center"><sub><b>黄昏晚霞与灯火</b><br/>星湾大桥、远山与渐亮的万家灯火</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/starbay-people.png" width="420" alt="星湾镇 AI 居民关系与记忆" /></td>
+    <td align="center"><img src="docs/assets/starbay-paper.png" width="420" alt="星湾镇《星湾晨报》" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>AI 智能体与关系卡</b><br/>记忆、心结、好感度与一键深聊</sub></td>
+    <td align="center"><sub><b>AI 社会与《星湾晨报》</b><br/>每天 6 点汇总真实事件、约定与街谈巷议</sub></td>
+  </tr>
 </table>
 
 </div>
