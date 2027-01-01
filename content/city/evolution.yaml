@@ -1,0 +1,60 @@
+# 城市自我进化（v8）：大模型「星湾城市规划院」定期审视城市，提出建设 / 升级 / 科技 / 政策 / 扩张方案，服务器校验后执行。
+# 纪元由繁荣度决定（只升不降），每个纪元解锁更未来的设施类型；规划院只能在已解锁的类型里选。
+
+council_every_days: 2        # 每隔几天开一次规划会议
+council_hour: 10
+max_projects: 3              # 每次会议最多新建项目数
+reserve_per_capita: 6        # 财政储备：人均（低于储备时公共项目改由外部资本投资）
+
+eras:
+  - {id: 0, name: 滨河小镇, score: 0,   color: "#9fc6e0", text: "一座安静的滨河小镇"}
+  - {id: 1, name: 繁华都市, score: 60,  color: "#f0c060", text: "高楼林立，车水马龙，星湾成了繁华都市"}
+  - {id: 2, name: 智慧城市, score: 120, color: "#5fd0e0", text: "城市大脑上线，万物互联，星湾迈入智慧城市时代"}
+  - {id: 3, name: 未来之城, score: 200, color: "#a070f0", text: "无人机穿梭、磁悬浮飞驰，星湾成为未来之城"}
+  - {id: 4, name: 星际港湾, score: 300, color: "#ff70c0", text: "航天港升起，星湾成为通往星辰大海的港湾"}
+
+# 规划院可选的设施类型：era 为解锁纪元；cost 造价；days 工期；h 楼高范围；units 住房；jobs 市民岗位；public 是否公共项目
+catalog:
+  apartment:       {name: 住宅楼,     era: 0, cost: 80000,  days: 7,  h: [40, 90],   units: 160, rent: 9,  public: false}
+  office:          {name: 写字楼,     era: 0, cost: 70000,  days: 8,  h: [50, 120],  jobs: 80,  public: false}
+  restaurant:      {name: 餐厅,       era: 0, cost: 15000,  days: 3,  h: [6, 10],    jobs: 12,  public: false}
+  cafe:            {name: 咖啡馆,     era: 0, cost: 10000,  days: 3,  h: [5, 8],     jobs: 8,   public: false}
+  supermarket:     {name: 超市,       era: 0, cost: 20000,  days: 4,  h: [7, 10],    jobs: 16,  public: false}
+  gym:             {name: 健身中心,   era: 0, cost: 16000,  days: 4,  h: [8, 12],    jobs: 8,   public: false}
+  theater:         {name: 剧场,       era: 0, cost: 30000,  days: 6,  h: [12, 18],   jobs: 12,  public: false}
+  hospital:        {name: 医院,       era: 0, cost: 120000, days: 10, h: [20, 40],   jobs: 60,  public: true}
+  school:          {name: 学校,       era: 0, cost: 60000,  days: 8,  h: [10, 16],   jobs: 30,  public: true}
+  library:         {name: 图书馆,     era: 0, cost: 35000,  days: 6,  h: [8, 14],    jobs: 8,   public: true}
+  pocket_park:     {name: 口袋公园,   era: 0, cost: 12000,  days: 3,  h: [0, 0],     jobs: 2,   public: true}
+  eco_tower:       {name: 生态住宅塔, era: 1, cost: 150000, days: 10, h: [90, 150],  units: 300, rent: 11, public: false}
+  robot_cafe:      {name: 机器人咖啡馆, era: 1, cost: 25000, days: 4, h: [8, 14],    jobs: 6,   public: false}
+  innovation_hub:  {name: 创新港,     era: 1, cost: 110000, days: 9,  h: [60, 110],  jobs: 120, public: false}
+  ai_lab:          {name: 人工智能研究院, era: 2, cost: 180000, days: 12, h: [70, 130], jobs: 140, public: false}
+  vertical_farm:   {name: 垂直农场,   era: 2, cost: 90000,  days: 8,  h: [40, 80],   jobs: 40,  public: false}
+  sky_garden:      {name: 空中花园,   era: 2, cost: 80000,  days: 8,  h: [50, 90],   jobs: 10,  public: true}
+  holo_theater:    {name: 全息剧院,   era: 2, cost: 70000,  days: 7,  h: [20, 36],   jobs: 20,  public: false}
+  drone_port:      {name: 无人机物流港, era: 3, cost: 120000, days: 9, h: [30, 60],   jobs: 50,  public: false}
+  maglev_station:  {name: 磁悬浮枢纽, era: 3, cost: 200000, days: 12, h: [30, 50],   jobs: 60,  public: true}
+  fusion_plant:    {name: 聚变能源中心, era: 4, cost: 400000, days: 16, h: [40, 70], jobs: 120, public: true}
+  space_port:      {name: 星湾航天港, era: 4, cost: 600000, days: 20, h: [120, 240], jobs: 200, public: true}
+
+# 科技效果白名单（规划院发明的科技只能组合这些效果，数值会被夹在上限内）
+tech_effects:
+  sales_boost: 0.08       # 商业成本下降（繁荣）
+  happiness: 5            # 居民幸福
+  approval: 5             # 政府支持率
+  attractiveness: 0.3     # 城市吸引力（更多人迁入）
+  benefit_bonus: 15       # 社会保障
+  wage_boost: 0.08        # 市民工资上涨
+
+# 政策可调参数（与议会表决流程一致）
+policies: [income_tax, sales_tax, min_wage, rent_multiplier, unemployment_benefit, startup_subsidy, park_fund]
+
+# 程序化扩张：新片区候选中心（避开河道），规划院为它命名
+expansion:
+  size: 240
+  candidates: [[600, -100], [0, -560], [-620, -200], [560, -440], [-580, -500], [620, 120], [-640, 120], [300, -620], [-320, -640]]
+  names: [星港新区, 未来科技城, 云端生态城, 智汇新城, 星河湾区, 翠谷新城, 极光新区, 天际新城, 量子谷]
+
+name_pool:
+  prefix: [星辰, 云端, 天际, 量子, 极光, 银河, 未来, 智汇, 翡翠, 晨曦, 星湾, 湾畔, 光年, 新纪元, 蔚蓝]

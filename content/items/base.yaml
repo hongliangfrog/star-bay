@@ -1,0 +1,44 @@
+# 物品与工具（v4）：背包 + 快捷栏
+# kind：tool（可反复使用，耗损 durability）/ consumable（一次性）/ card（储值卡）
+# use.where：使用条件 any / water（河、湖边）/ court（球场、公园、操场）/ outdoor / park
+# use.effects：需求 / health；use.skill：技能增长；use.anim：动作
+# 与 goods 同名的物品（鲜花、蛋糕……）仍在 goods 里定义，这里是工具类
+items:
+  - {id: phone, name: 手机, icon: "📱", kind: tool, price: 0, desc: "地图、出行、消息、银行都在这里", starter: true}
+  - {id: transit_card, name: 交通卡, icon: "💳", kind: card, price: 0, desc: "坐公交刷卡，可在银行、便利店充值", starter: true, balance: 50}
+  - {id: umbrella, name: 雨伞, icon: "☂", kind: tool, price: 35, durability: 200, hold: umbrella, desc: "雨天撑伞不会淋湿、心情不降",
+     use: {where: any, anim: hold, toggle: true}}
+  - {id: camera, name: 相机, icon: "📷", kind: tool, price: 680, durability: 500, hold: camera, desc: "拍照记录小镇，拍到地标、活动有惊喜",
+     use: {where: any, anim: photo, minutes: 5, effects: {fun: 10}, skill: {art: 0.004}, photo: true}}
+  - {id: fishing_rod, name: 钓竿, icon: "🎣", kind: tool, price: 150, durability: 60, hold: rod, desc: "在河边、湖边钓鱼，渔获可以卖或做菜",
+     use: {where: water, anim: fish, minutes: 40, effects: {fun: 18, energy: -2}, fish: true}}
+  - {id: basketball, name: 篮球, icon: "🏀", kind: tool, price: 89, durability: 120, hold: ball, desc: "在球场、操场、公园和人一起玩",
+     use: {where: court, anim: workout, minutes: 40, effects: {fun: 25, social: 12, energy: -10, hygiene: -15, health: 2}, skill: {sports: 0.01}, social: true}}
+  - {id: football, name: 足球, icon: "⚽", kind: tool, price: 79, durability: 120, hold: ball, desc: "和孩子们一起踢球",
+     use: {where: court, anim: jog, minutes: 40, effects: {fun: 25, social: 14, energy: -10, hygiene: -15, health: 2}, skill: {sports: 0.01}, social: true}}
+  - {id: sketchbook, name: 画板, icon: "🎨", kind: tool, price: 120, durability: 40, hold: board, desc: "户外写生，作品可以出售",
+     use: {where: outdoor, anim: work, minutes: 60, effects: {fun: 22}, skill: {art: 0.01}, artwork: true}}
+  - {id: toolbox, name: 工具箱, icon: "🧰", kind: tool, price: 220, durability: 80, hold: toolbox, desc: "修理东西、接维修零工赚钱",
+     use: {where: any, anim: work, minutes: 45, effects: {fun: -2, energy: -6}, skill: {craft: 0.01}, gig: 60}}
+  - {id: book_novel, name: 小说, icon: "📚", kind: tool, price: 45, durability: 10, hold: book, desc: "随时随地读几页",
+     use: {where: any, anim: read, minutes: 30, effects: {fun: 16}, skill: {knowledge: 0.004}}}
+  - {id: water_bottle, name: 矿泉水, icon: "💧", kind: consumable, price: 3, desc: "解渴", use: {where: any, anim: drink, minutes: 1, effects: {energy: 4, hunger: 3}}}
+  - {id: fish, name: 鲜鱼, icon: "🐟", kind: consumable, price: 25, sell: 18, desc: "刚钓上来的鱼，可以卖给菜市场或带回家做饭", pantry: 2}
+  - {id: artwork, name: 写生作品, icon: "🖼", kind: consumable, price: 0, sell: 60, desc: "你的画作，可以在菜市场、精品店出售", gift: 14}
+  - {id: photo, name: 照片, icon: "🖼", kind: consumable, price: 0, sell: 0, desc: "相册里的一张照片", gift: 6}
+  - {id: bike_key, name: 自行车钥匙, icon: "🚲", kind: tool, price: 0, desc: "你的自行车"}
+  - {id: scarf, name: 围巾, icon: "🧣", kind: consumable, price: 79, gift: 12, desc: "暖和的围巾"}
+
+# 哪些商店卖这些物品（在原 goods 之外追加）
+shops:
+  convenience: [umbrella, water_bottle, book_novel]
+  supermarket: [umbrella, water_bottle, basketball, football, fishing_rod, toolbox]
+  boutique: [camera, sketchbook, scarf]
+  library: [book_novel]
+  market: [fishing_rod]
+
+# 可出售物品的收购点
+buyers:
+  market: [fish, artwork]
+  supermarket: [fish]
+  boutique: [artwork]

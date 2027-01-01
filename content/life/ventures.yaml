@@ -1,0 +1,13 @@
+# v82 玩家开店数据（R1 人生经营 · 设计 §5.5）
+# prices 的 key 已逐一核对为 agents/actions.py 里 ActionDef.price 用到的真实价格键：
+#   coffee / eat_out（咖啡·吃饭）、snack / groceries（零食·买菜）、shopping（购物）、workout（健身）均存在。
+# kind 亦与 actions.py 的建筑元组一致：cafe / restaurant / convenience / boutique / gym。
+ventures:
+  - {id: v_cafe,   kind: cafe,        name: 咖啡馆,  cost: 30000, days: 3, jobs: [{title: 咖啡师, wage: 130, count: 2, hours: [8, 20]}], prices: {coffee: 22, eat_out: 38}}
+  - {id: v_snack,  kind: restaurant,  name: 小吃店,  cost: 25000, days: 3, jobs: [{title: 厨师, wage: 140, count: 2, hours: [10, 22]}], prices: {eat_out: 30}}
+  - {id: v_store,  kind: convenience, name: 便利店,  cost: 20000, days: 2, jobs: [{title: 店员, wage: 120, count: 2, hours: [7, 23]}], prices: {snack: 12, groceries: 40}}
+  - {id: v_shop,   kind: boutique,    name: 服装店,  cost: 40000, days: 4, jobs: [{title: 店员, wage: 125, count: 2, hours: [10, 21]}], prices: {shopping: 120}}
+  - {id: v_gym,    kind: gym,         name: 健身房,  cost: 60000, days: 5, jobs: [{title: 教练, wage: 150, count: 2, hours: [7, 22]}], prices: {workout: 45}}
+upgrades:   # 每级：费用、价格倍率上限、客流倍率
+  - {level: 2, cost: 15000, price_cap: 1.3, traffic: 1.25, label: 精装修}
+  - {level: 3, cost: 40000, price_cap: 1.6, traffic: 1.5, label: 网红店}

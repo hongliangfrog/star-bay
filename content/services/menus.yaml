@@ -1,0 +1,64 @@
+# 菜单：服务流程 ui: menu 的可选项
+# effects：needs 变化（hunger/energy/social/fun/hygiene/safety）以及 health；skill：{技能: 增量}
+# item：购买后放入背包的物品 id（content/items）；kind: service 表示办事类（不收钱或走 action）
+menus:
+  - id: restaurant
+    items:
+      - {id: hongshao_rou, name: 红烧肉, icon: "🥩", price: 48, tag: 招牌, spicy: 0, effects: {hunger: 60, fun: 8}}
+      - {id: yuxiang_rousi, name: 鱼香肉丝, icon: "🍲", price: 32, spicy: 1, effects: {hunger: 45, fun: 5}}
+      - {id: mapo_doufu, name: 麻婆豆腐, icon: "🌶", price: 22, spicy: 3, effects: {hunger: 35, fun: 6}}
+      - {id: qingzheng_yu, name: 清蒸鲈鱼, icon: "🐟", price: 68, tag: 时令, effects: {hunger: 50, health: 3}}
+      - {id: xihongshi_dan, name: 番茄炒蛋, icon: "🍅", price: 18, effects: {hunger: 30}}
+      - {id: suancai_yu, name: 酸菜鱼, icon: "🥘", price: 58, spicy: 2, tag: 人气, effects: {hunger: 55, fun: 6}}
+      - {id: mifan, name: 米饭, icon: "🍚", price: 3, effects: {hunger: 15}}
+      - {id: paigu_tang, name: 玉米排骨汤, icon: "🍵", price: 28, effects: {hunger: 20, health: 2}}
+      - {id: suanmei_tang, name: 酸梅汤, icon: "🥤", price: 8, effects: {fun: 4, energy: 2}}
+  - id: cafe
+    items:
+      - {id: latte, name: 拿铁, icon: "☕", price: 28, tag: 招牌, effects: {energy: 25, fun: 6}}
+      - {id: americano, name: 美式, icon: "☕", price: 22, effects: {energy: 30}}
+      - {id: cappuccino, name: 卡布奇诺, icon: "☕", price: 28, effects: {energy: 22, fun: 8}}
+      - {id: milk_tea, name: 珍珠奶茶, icon: "🧋", price: 18, tag: 人气, effects: {hunger: 12, fun: 12}}
+      - {id: matcha, name: 抹茶拿铁, icon: "🍵", price: 30, effects: {energy: 18, fun: 10}}
+      - {id: croissant, name: 可颂, icon: "🥐", price: 16, effects: {hunger: 25}}
+      - {id: cheesecake, name: 芝士蛋糕, icon: "🍰", price: 32, effects: {hunger: 22, fun: 14}}
+      - {id: sandwich, name: 三明治, icon: "🥪", price: 26, effects: {hunger: 40}}
+  - id: bar
+    items:
+      - {id: draft_beer, name: 精酿啤酒, icon: "🍺", price: 30, effects: {fun: 18, social: 10}}
+      - {id: highball, name: 威士忌嗨棒, icon: "🥃", price: 45, effects: {fun: 22, social: 12}}
+      - {id: mojito, name: 莫吉托, icon: "🍹", price: 42, tag: 招牌, effects: {fun: 24, social: 12}}
+      - {id: starbay_sunset, name: 星湾落日, icon: "🌅", price: 58, tag: 特调, effects: {fun: 30, social: 16}}
+      - {id: soda, name: 无醇气泡水, icon: "🥤", price: 15, effects: {fun: 6}}
+      - {id: fries, name: 薯条拼盘, icon: "🍟", price: 25, effects: {hunger: 30, fun: 4}}
+  - id: boutique
+    items:
+      - {id: tee, name: 印花 T 恤, icon: "👕", price: 99, item: clothes, effects: {fun: 15}}
+      - {id: jacket, name: 休闲夹克, icon: "🧥", price: 299, item: clothes, effects: {fun: 25}}
+      - {id: dress, name: 连衣裙, icon: "👗", price: 259, item: clothes, effects: {fun: 25}}
+      - {id: sneakers, name: 运动鞋, icon: "👟", price: 199, effects: {fun: 18}}
+      - {id: scarf, name: 围巾, icon: "🧣", price: 79, item: scarf, effects: {fun: 8}}
+  - id: books
+    items:
+      - {id: bk_history, name: 《星湾百年》, icon: "📕", price: 0, topic: 星湾镇的建镇史与老街故事, skill: {knowledge: 0.02}, effects: {fun: 8}}
+      - {id: bk_econ, name: 《小镇经济学》, icon: "📘", price: 0, topic: 供需、价格和一家小店如何生存, skill: {business: 0.03}, effects: {fun: 4}}
+      - {id: bk_cook, name: 《家常菜 100 道》, icon: "📙", price: 0, topic: 家常菜的火候与调味, skill: {cooking: 0.03}, effects: {fun: 6}}
+      - {id: bk_poem, name: 《唐诗三百首》, icon: "📗", price: 0, topic: 唐诗里的山水与人情, skill: {art: 0.02}, effects: {fun: 12}}
+      - {id: bk_code, name: 《编程第一课》, icon: "💻", price: 0, topic: 变量、循环与第一个小程序, skill: {tech: 0.03}, effects: {fun: 4}}
+      - {id: bk_mind, name: 《情绪的力量》, icon: "📓", price: 0, topic: 认识情绪与和人好好沟通, skill: {social: 0.02}, effects: {fun: 8, social: 4}}
+  - id: gym
+    items:
+      - {id: g_run, name: 跑步机有氧, icon: "🏃", price: 30, effects: {health: 4, energy: -6}, skill: {sports: 0.02}}
+      - {id: g_lift, name: 力量训练, icon: "🏋", price: 30, effects: {health: 3, energy: -10}, skill: {sports: 0.03}, build: 1}
+      - {id: g_yoga, name: 瑜伽拉伸, icon: "🧘", price: 30, effects: {health: 3, fun: 8, energy: 2}, skill: {sports: 0.01}}
+      - {id: g_box, name: 拳击课, icon: "🥊", price: 45, effects: {health: 4, fun: 12, energy: -12}, skill: {sports: 0.03}}
+  - id: bank
+    items:
+      - {id: b_deposit, name: 存入现金, icon: "💰", price: 0, kind: service, action: bank_deposit}
+      - {id: b_withdraw, name: 取出 500, icon: "💵", price: 0, kind: service, action: bank_withdraw}
+      - {id: b_card, name: 充值交通卡 100, icon: "💳", price: 100, kind: service, item: transit_card, qty: 0, card: 100}
+  - id: cityhall
+    items:
+      - {id: c_vote, name: 参与投票, icon: "🗳", price: 0, kind: service, action: vote}
+      - {id: c_id, name: 办理居住证, icon: "🪪", price: 20, kind: service, effects: {safety: 20}}
+      - {id: c_propose, name: 提交市民建议, icon: "📮", price: 0, kind: service, effects: {social: 5}, reputation: 1}

@@ -1,0 +1,67 @@
+# v7 都市版图：新片区 / 道路 / 建筑 / 地块（新世界与旧存档都会应用一次；道路与地图尺寸每次启动重新应用）
+# units：可住市民数；cit_jobs：提供给市民的岗位；cit_rent：市民日租金（付给业主）
+map_size: 720
+
+roads_extend:          # 延长已有道路（key 为 x 或 z）
+  vertical: {"-160": [-300, 160], "-80": [-340, 160], "0": [-340, 160], "80": [-340, 160], "160": [-270, 160]}
+  horizontal: {"-80": [-160, 340], "0": [-160, 340]}
+roads_add:
+  vertical:
+    - {x: 260, width: 9, span: [-150, 0], name: 金融街}
+    - {x: 340, width: 9, span: [-150, 0]}
+    - {x: 0.05, width: 12, span: [262, 340], name: 南岸大道}
+  horizontal:
+    - {z: -240, width: 12, span: [-160, 160], name: 北苑大道}
+    - {z: -300, width: 9, span: [-160, 140]}
+    - {z: 300, width: 12, span: [-280, 240], name: 南岸路}
+
+districts:   # id 与片区模板相同，避免模板再次在同一位置开辟
+  - {id: north_residential, name: 北苑居住区, kind: residential, rect: [-165, -380, 165, -160]}
+  - {id: east_business, name: 星湾 CBD, kind: business, rect: [160, -160, 345, 5]}
+  - {id: south_industry, name: 云栖南岸, kind: mixed, rect: [-280, 255, 240, 400]}
+
+buildings:
+  # ---- 北苑居住区：高层住宅 ----
+  - {id: bj_tower_a, type: apartment, name: 北苑·星河湾 A 座, x: -120, z: -270, w: 44, d: 34, h: 60, facing: S, owner: gov, ext: {units: 150, cit_rent: 8}}
+  - {id: bj_tower_b, type: apartment, name: 北苑·星河湾 B 座, x: -40, z: -270, w: 44, d: 34, h: 72, facing: S, owner: gov, ext: {units: 150, cit_rent: 8}}
+  - {id: bj_tower_c, type: apartment, name: 北苑·锦绣园 C 座, x: 40, z: -270, w: 44, d: 34, h: 66, facing: S, owner: ext, ext: {units: 150, cit_rent: 10}}
+  - {id: bj_tower_d, type: apartment, name: 北苑·锦绣园 D 座, x: 120, z: -270, w: 44, d: 34, h: 80, facing: S, owner: ext, ext: {units: 150, cit_rent: 10}}
+  # ---- 交通枢纽 ----
+  - {id: train_station, type: train_station, name: 星湾火车站, x: 0, z: -345, w: 60, d: 18, h: 16, facing: S, owner: gov, ext: {cit_jobs: 20}}
+  # ---- 星湾 CBD ----
+  - {id: cbd_peak, type: office, name: 星湾之巅, x: 190, z: -120, w: 36, d: 30, h: 110, facing: S, owner: ext, ext: {cit_jobs: 60}}
+  - {id: cbd_fin_a, type: office, name: 金融中心 A 座, x: 232, z: -120, w: 36, d: 30, h: 80, facing: S, owner: ext, ext: {cit_jobs: 50}}
+  - {id: cbd_fin_b, type: office, name: 金融中心 B 座, x: 190, z: -40, w: 36, d: 30, h: 72, facing: N, owner: ext, ext: {cit_jobs: 50}}
+  - {id: cbd_xinghe, type: office, name: 星河大厦, x: 232, z: -40, w: 36, d: 30, h: 64, facing: N, owner: ext, ext: {cit_jobs: 45}}
+  - {id: cbd_bay, type: office, name: 海湾国际, x: 300, z: -120, w: 50, d: 30, h: 90, facing: S, owner: ext, ext: {cit_jobs: 60}}
+  - {id: cbd_innov, type: office, name: 创智中心, x: 300, z: -40, w: 50, d: 30, h: 56, facing: N, owner: ext, ext: {cit_jobs: 45}}
+  # ---- 云栖南岸：别墅 + 动物园 ----
+  - {id: villa_yunqi_1, type: villa, name: 云栖一号, x: -190, z: 276, w: 30, d: 22, h: 8, facing: S, owner: ext}
+  - {id: villa_yunqi_2, type: villa, name: 云栖二号, x: -240, z: 276, w: 30, d: 22, h: 8, facing: S, owner: ext}
+  - {id: villa_yunqi_3, type: villa, name: 云栖三号, x: -190, z: 326, w: 30, d: 22, h: 8, facing: N, owner: ext}
+  - {id: villa_yunqi_4, type: villa, name: 云栖四号, x: -240, z: 326, w: 30, d: 22, h: 8, facing: N, owner: ext}
+  - {id: zoo, type: zoo, name: 星湾动物园, x: 140, z: 355, w: 150, d: 70, h: 0, facing: N, owner: gov, ext: {cit_jobs: 30}}
+  # ---- 地铁站入口 ----
+  - {id: m_station, type: metro_station, name: 火车站（地铁）, x: 91, z: -335, w: 8, d: 6, h: 4, facing: W, owner: gov}
+  - {id: m_beiyuan, type: metro_station, name: 北苑站, x: 91, z: -270, w: 8, d: 6, h: 4, facing: W, owner: gov}
+  - {id: m_shangye, type: metro_station, name: 商业街站, x: 91, z: -120, w: 8, d: 6, h: 4, facing: W, owner: gov}
+  - {id: m_zhongshan, type: metro_station, name: 中山路站, x: 91, z: -14, w: 8, d: 6, h: 4, facing: W, owner: gov}
+  - {id: m_tv, type: metro_station, name: 电视塔站, x: 200, z: -14, w: 8, d: 6, h: 4, facing: S, owner: gov}
+  - {id: m_cbd, type: metro_station, name: CBD 站, x: 300, z: -14, w: 8, d: 6, h: 4, facing: S, owner: gov}
+  - {id: m_xinyuan, type: metro_station, name: 新苑站, x: -91, z: -120, w: 8, d: 6, h: 4, facing: E, owner: gov}
+  - {id: m_park, type: metro_station, name: 中央公园站, x: -91, z: 46, w: 8, d: 6, h: 4, facing: E, owner: gov}
+  - {id: m_binhe, type: metro_station, name: 滨河站, x: -91, z: 180, w: 8, d: 6, h: 4, facing: E, owner: gov}
+  - {id: m_nanan, type: metro_station, name: 南岸站, x: -91, z: 286, w: 8, d: 6, h: 4, facing: E, owner: gov}
+  - {id: m_zoo, type: metro_station, name: 动物园站, x: 130, z: 286, w: 8, d: 6, h: 4, facing: S, owner: gov}
+
+plots:
+  - {id: bj_plot_1, x: -120, z: -200, w: 44, d: 30, facing: S, district: north_residential}
+  - {id: bj_plot_2, x: -40, z: -200, w: 40, d: 30, facing: S, district: north_residential}
+  - {id: bj_plot_3, x: 40, z: -200, w: 40, d: 30, facing: S, district: north_residential}
+  - {id: bj_plot_4, x: 120, z: -200, w: 44, d: 30, facing: S, district: north_residential}
+  - {id: na_plot_1, x: -120, z: 272, w: 40, d: 26, facing: S, district: south_industry}
+  - {id: na_plot_2, x: -30, z: 276, w: 40, d: 24, facing: S, district: south_industry}
+  - {id: na_plot_3, x: 40, z: 276, w: 40, d: 24, facing: S, district: south_industry}
+  - {id: na_plot_4, x: -120, z: 330, w: 40, d: 26, facing: N, district: south_industry}
+  - {id: na_plot_5, x: -30, z: 330, w: 40, d: 26, facing: N, district: south_industry}
+  - {id: na_plot_6, x: 40, z: 330, w: 40, d: 26, facing: N, district: south_industry}

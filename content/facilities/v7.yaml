@@ -1,0 +1,46 @@
+# v7 新设施类型
+facilities:
+  - id: villa
+    name: 别墅
+    category: housing
+    demand: [housing]
+    capacity: 4
+    interactions:
+      - {id: sleep, label: 睡觉, action: sleep, home_only: true}
+      - {id: shower, label: 泡个澡, action: shower, home_only: true}
+      - {id: cook, label: 下厨, action: cook, home_only: true}
+      - {id: relax, label: 窝在沙发里, action: relax_home, home_only: true}
+      - {id: swim, label: 泳池游泳, action: swim, home_only: true}
+      - {id: sunbathe, label: 花园晒太阳, action: sunbathe, home_only: true}
+      - {id: family, label: 家庭, action: family, home_only: true}
+    appearance: {style: house, icon: "🏡"}
+  - id: zoo
+    name: 动物园
+    category: tourism
+    indoor: false
+    hours: [8, 18]
+    capacity: 200
+    services: [green]
+    service_radius: 600
+    interactions:
+      - {id: visit_zoo, label: 游览动物园, action: visit_zoo}
+      - {id: feed, label: 喂小动物（互动区）, action: zoo_feed}
+    appearance: {style: park, icon: "🦒"}
+  - id: metro_station
+    name: 地铁站
+    category: transport
+    indoor: false
+    capacity: 40
+    services: [transit]
+    service_radius: 400
+    interactions:
+      - {id: metro, label: 乘坐地铁, action: metro}
+    appearance: {style: station, color: "#6a5acd", icon: "🚇"}
+  - id: train_station
+    name: 火车站
+    category: transport
+    indoor: false
+    capacity: 80
+    interactions:
+      - {id: train, label: 买票坐火车, action: train}
+    appearance: {style: station, color: "#3d6e9c", icon: "🚆"}

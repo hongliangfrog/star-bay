@@ -1,0 +1,120 @@
+# 群像支线（v15，对标梦幻西游的人物任务链）：每位核心居民一条 3 段任务链，和 TA 的前世身份相关。
+# requires_chapter：主线至少到第几章（0 序章 / 1 第一章 ...）才开放；steps 依次完成
+# step.kind：talk 和某人聊天（target: 居民 id）/ kill 击败（target: 敌人 id, count）/ realm 进入山海界 / lingyun 交付灵蕴（count）
+# step.lines：交付该步时的对白（居民 id / narrator）；reward：整条完成的奖励
+chains:
+  - id: sq_su
+    title: 灶神的旧围裙
+    giver: su_qing
+    requires_chapter: 2
+    steps:
+      - kind: talk
+        target: su_qing
+        text: 听苏晴说说她最近的梦
+        lines:
+          - {who: su_qing, text: "我梦见一条围裙，上面绣着火焰。梦里有人说：'丢在狐火林里了。'"}
+      - kind: kill
+        target: mist_fox
+        count: 6
+        text: 在山海界里找回围裙（击败雾狐）
+        lines:
+          - {who: narrator, text: "最后一只雾狐倒下时，嘴里衔着一块褪了色的红布。"}
+      - kind: talk
+        target: su_qing
+        text: 把围裙还给苏晴
+        lines:
+          - {who: su_qing, text: "就是它……我小时候，也是这样看着一个人系着它做饭。"}
+          - {who: su_qing, text: "跟你说哦——这是我第一次想哭，又想笑。谢谢你。"}
+    reward: {xp: 200, rep: {town: 120}, awaken: {su_qing: 10}, item: fox_king_pelt}
+
+  - id: sq_wang
+    title: 镇海文书的最后一封信
+    giver: wang_jianguo
+    requires_chapter: 3
+    steps:
+      - kind: talk
+        target: wang_jianguo
+        text: 老王有话想对你说
+        lines:
+          - {who: wang_jianguo, text: "千年前，我给龙王写过一封信，没来得及送出去。我想……它还在石精手里。"}
+      - kind: kill
+        target: stone_imp
+        count: 8
+        text: 从石精身上找回那封信
+        lines:
+          - {who: narrator, text: "石精的核心里，夹着一张被磨得发亮的竹简。"}
+      - kind: lingyun
+        count: 60
+        text: 用灵蕴让竹简上的字重新显现（交付 60 灵蕴）
+        lines:
+          - {who: wang_jianguo, text: "'海不扬波，人自安居。臣，镇海文书，叩首。'……原来我那时候，就是这么想的。"}
+    reward: {xp: 220, rep: {realm: 150}, awaken: {wang_jianguo: 10}, item: tide_amulet}
+
+  - id: sq_xiaoman
+    title: 画中未完的人
+    giver: liu_xiaoman
+    requires_chapter: 4
+    steps:
+      - kind: talk
+        target: liu_xiaoman
+        text: 小满在画一幅画，画了一半就停了
+        lines:
+          - {who: liu_xiaoman, text: "我想画一个人，可是每次画到脸，笔就停了……我、我不知道他是谁。"}
+      - kind: kill
+        target: paper_man
+        count: 8
+        text: 纸人身上有墨，也许能补上那幅画
+        lines:
+          - {who: narrator, text: "纸人散成一地墨迹。你收起一小瓶，墨是温的。"}
+      - kind: talk
+        target: liu_xiaoman
+        text: 把墨带给小满
+        lines:
+          - {who: liu_xiaoman, text: "画完了……是你。原来我一直想画的人，是你。"}
+    reward: {xp: 240, rep: {town: 150}, awaken: {liu_xiaoman: 10}, item: ink_charm}
+
+  - id: sq_lin
+    title: 城隍的账
+    giver: lin_xiao
+    requires_chapter: 5
+    steps:
+      - kind: talk
+        target: lin_xiao
+        text: 林晓在阴阳簿上发现了一笔旧账
+        lines:
+          - {who: lin_xiao, text: "阴阳簿上有一笔账，四十年没结：一个守灯人，欠了山海界一次'回头'。"}
+      - kind: kill
+        target: stone_guard
+        count: 3
+        text: 击败守在账簿旁的石卫
+        lines:
+          - {who: narrator, text: "石卫倒下时，低声说了一句：'他终于派人来了。'"}
+      - kind: talk
+        target: lin_xiao
+        text: 告诉林晓发生了什么
+        lines:
+          - {who: lin_xiao, text: "那个守灯人……是你的外公。这笔账，今天结清了。我们一步一步来——而这一步，你走得很好。"}
+    reward: {xp: 260, rep: {town: 180, realm: 100}, awaken: {lin_xiao: 10}, item: town_scarf}
+
+  - id: sq_zhou
+    title: 药王谷的种子
+    giver: zhou_yu
+    requires_chapter: 5
+    steps:
+      - kind: talk
+        target: zhou_yu
+        text: 周雨想在诊所窗台上种点东西
+        lines:
+          - {who: zhou_yu, text: "药王谷的花开了，可种子带不出来。……灯笼鬼的灯芯，也许能把它们养活。"}
+      - kind: kill
+        target: lantern_ghost
+        count: 6
+        text: 收集灯笼鬼的灯芯
+        lines:
+          - {who: narrator, text: "灯芯在你手里跳动，像一颗小小的心脏。"}
+      - kind: talk
+        target: zhou_yu
+        text: 把灯芯交给周雨
+        lines:
+          - {who: zhou_yu, text: "发芽了。……这是医嘱：以后每周来看一次它。也看看我。"}
+    reward: {xp: 260, rep: {town: 180}, awaken: {zhou_yu: 10}, item: bell_of_spring}

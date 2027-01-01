@@ -1,0 +1,9 @@
+# v8：让已有行动也能在未来设施执行（AI 居民会自己去这些新地方）
+extend_kinds:
+  coffee: [robot_cafe]
+  eat_out: [robot_cafe]
+  study: [innovation_hub, ai_lab]
+  groceries: [vertical_farm]
+  walk_park: [sky_garden]
+  movie: [holo_theater]
+  wander: [space_port, sky_garden]

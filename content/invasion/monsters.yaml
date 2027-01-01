@@ -1,0 +1,111 @@
+# 虚噬族怪兽（v17）
+# hp / dmg / speed / range / windup（前摇秒）/ cd（攻击间隔）/ fly（飞行高度，0 = 地面）
+# armor_front：前方减伤比例（甲壳巨蟹，只能打背后 / 弱点）/ spit：远程抛射（吐酸兽）
+# star：击杀掉落星核 / xp：经验 / min_kill_s：服务器校验最短击杀时间 / color / scale
+monsters:
+  gnawer:
+    name: 噬能虫
+    hp: 30
+    dmg: 6
+    speed: 6.5
+    range: 1.6
+    windup: 0.35
+    cd: 1.0
+    scale: 0.7
+    color: neon_violet
+    star: 1
+    xp: 4
+    min_kill_s: 0.2
+  wasp:
+    name: 虚空蜂
+    hp: 40
+    dmg: 8
+    speed: 9.0
+    range: 2.0
+    windup: 0.5
+    cd: 1.8
+    fly: 6.0
+    scale: 0.8
+    color: neon_pink
+    star: 1
+    xp: 6
+    min_kill_s: 0.3
+  crab:
+    name: 甲壳巨蟹
+    elite: true
+    hp: 420
+    dmg: 22
+    speed: 3.0
+    range: 3.2
+    windup: 0.9
+    cd: 2.6
+    armor_front: 0.8
+    scale: 2.0
+    color: slate
+    star: 6
+    xp: 40
+    min_kill_s: 2.5
+  spitter:
+    name: 吐酸兽
+    elite: true
+    hp: 260
+    dmg: 14
+    speed: 3.6
+    range: 22.0
+    windup: 1.0
+    cd: 3.2
+    spit: true
+    scale: 1.5
+    color: neon_green
+    star: 5
+    xp: 30
+    min_kill_s: 2.0
+
+bosses:
+  devourer:
+    name: 巨噬者
+    epithet: 星陨之牙
+    hp: 3200
+    dmg: 30
+    speed: 7.0
+    range: 5.0
+    scale: 5.0
+    color: crimson
+    phases: [0.5]
+    moves: [charge, burrow, spikes, bite]
+    star: 60
+    xp: 400
+    min_kill_s: 20.0
+    line: "（地面在颤抖。它闻到了城市的能量。）"
+  hive:
+    name: 星陨母巢
+    epithet: 万虫之母
+    hp: 6000
+    dmg: 26
+    speed: 0.0
+    range: 40.0
+    scale: 7.0
+    color: neon_violet
+    phases: [0.66, 0.33]
+    shield_nodes: 3
+    moves: [beam, spawn, pulse]
+    star: 120
+    xp: 700
+    min_kill_s: 35.0
+    line: "（母巢张开了壳。无数双眼睛同时看向你。）"
+  void_king:
+    name: 虚噬之王
+    epithet: 星海的饥饿
+    hp: 12000
+    dmg: 40
+    speed: 9.0
+    range: 8.0
+    fly: 14.0
+    scale: 8.0
+    color: ink
+    phases: [0.7, 0.35]
+    moves: [dive, summon, black_hole, beam]
+    star: 300
+    xp: 1500
+    min_kill_s: 60.0
+    line: "「渺小的星球……你们的光，将成为我的食粮。」"

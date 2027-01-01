@@ -1,0 +1,86 @@
+# v8 未来设施（由城市规划院按纪元解锁建设）。appearance.style: future → 客户端未来风外观（variant 决定造型）
+facilities:
+  - id: eco_tower
+    name: 生态住宅塔
+    category: housing
+    demand: [housing]
+    capacity: 20
+    interactions:
+      - {id: sleep, label: 睡觉, action: sleep, home_only: true}
+      - {id: relax, label: 休息, action: relax_home, home_only: true}
+    appearance: {style: future, variant: green_tower, color: "#6fd08a", icon: "🌿"}
+  - id: robot_cafe
+    name: 机器人咖啡馆
+    category: food
+    demand: [food]
+    hours: [7, 23]
+    interactions:
+      - {id: coffee, label: 机器人咖啡, action: coffee}
+      - {id: eat, label: 智能简餐, action: eat_out}
+    appearance: {style: future, variant: pod, color: "#ffb060", icon: "🤖"}
+  - id: innovation_hub
+    name: 创新港
+    category: office
+    demand: [jobs]
+    hours: [8, 22]
+    interactions:
+      - {id: study, label: 参加创新讲座, action: study}
+    appearance: {style: future, variant: twist_tower, color: "#60b0ff", icon: "💡"}
+  - id: ai_lab
+    name: 人工智能研究院
+    category: office
+    demand: [jobs]
+    hours: [8, 22]
+    interactions:
+      - {id: study, label: 参观 AI 展厅, action: study}
+    appearance: {style: future, variant: spire, color: "#7aa8ff", icon: "🧠"}
+  - id: vertical_farm
+    name: 垂直农场
+    category: retail
+    demand: [grocery]
+    hours: [7, 21]
+    interactions:
+      - {id: groceries, label: 买新鲜蔬菜, action: groceries}
+    appearance: {style: future, variant: green_tower, color: "#80e070", icon: "🥬"}
+  - id: sky_garden
+    name: 空中花园
+    category: green
+    services: [green]
+    service_radius: 500
+    hours: [6, 23]
+    interactions:
+      - {id: walk, label: 空中漫步, action: walk_park}
+    appearance: {style: future, variant: sky_garden, color: "#9fe0a0", icon: "🌺"}
+  - id: holo_theater
+    name: 全息剧院
+    category: culture
+    demand: [leisure]
+    hours: [12, 24]
+    interactions:
+      - {id: movie, label: 看全息演出, action: movie}
+    appearance: {style: future, variant: dome, color: "#c080ff", icon: "🎆"}
+  - id: drone_port
+    name: 无人机物流港
+    category: utility
+    hours: [0, 24]
+    interactions: []
+    appearance: {style: future, variant: pad, color: "#ffd060", icon: "🛸"}
+  - id: maglev_station
+    name: 磁悬浮枢纽
+    category: transport
+    services: [transit]
+    service_radius: 600
+    interactions: []
+    appearance: {style: future, variant: ring, color: "#60f0ff", icon: "🚄"}
+  - id: fusion_plant
+    name: 聚变能源中心
+    category: utility
+    interactions: []
+    appearance: {style: future, variant: dome, color: "#ff9050", icon: "⚛"}
+  - id: space_port
+    name: 星湾航天港
+    category: tourism
+    hours: [8, 22]
+    interactions:
+      - {id: visit, label: 参观航天港, action: wander}
+    appearance: {style: future, variant: space, color: "#ff70c0", icon: "🚀"}

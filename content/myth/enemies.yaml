@@ -1,0 +1,217 @@
+# 敌人与 Boss（v14）。战斗在客户端本地结算；服务器按 level / xp 校验奖励。
+# moves：招式（windup 前摇 / active 判定 / recover 后摇（秒）/ dmg / range 距离 / arc 角度（度）/ unblockable 不可闪避（金光，只能躲开范围）
+#        / lunge 突进距离 / aoe 圆形范围半径 / weight 选招权重 / min_phase 最早出现的阶段）
+enemies:
+  - id: stone_imp
+    name: 石精
+    kind: minion
+    level: 3
+    hp: 60
+    poise: 30
+    speed: 3.2
+    aggro: 12
+    color: "#9aa0a6"
+    xp: 12
+    moves:
+      - {id: slam, windup: 0.55, active: 0.12, recover: 0.6, dmg: 10, range: 1.8, arc: 90, weight: 3}
+      - {id: roll, windup: 0.4, active: 0.4, recover: 0.8, dmg: 14, range: 5.0, arc: 40, lunge: 5.0, weight: 1}
+    drops: [{item: stone_charm, chance: 0.08}]
+    lore: "《山海录·石部》：倒悬山有石，受月华而生灵，形如童子，喜滚而善撞。其心温，得之可暖掌。"
+  - id: mist_fox
+    name: 雾狐
+    kind: minion
+    level: 5
+    hp: 50
+    poise: 20
+    speed: 5.5
+    aggro: 16
+    color: "#cfdbe6"
+    xp: 16
+    moves:
+      - {id: bite, windup: 0.35, active: 0.1, recover: 0.45, dmg: 9, range: 1.6, arc: 70, weight: 3}
+      - {id: pounce, windup: 0.5, active: 0.3, recover: 0.7, dmg: 13, range: 6.0, arc: 30, lunge: 6.0, weight: 2}
+    drops: [{item: fox_tail_charm, chance: 0.1}]
+    lore: "《山海录·兽部》：雾狐者，狐王之裔，行于雾中，足不沾尘。夜鸣如儿啼，闻者思乡。"
+  - id: paper_man
+    name: 纸人
+    kind: minion
+    level: 6
+    hp: 40
+    poise: 10
+    speed: 4.0
+    aggro: 14
+    color: "#f2eee6"
+    xp: 14
+    moves:
+      - {id: slash, windup: 0.3, active: 0.1, recover: 0.4, dmg: 8, range: 1.8, arc: 100, weight: 3}
+    drops: [{item: ink_charm, chance: 0.1}]
+    lore: "《山海录·器部》：纸人，丹青余墨所化。无心而好斗，风起则散，雨落则亡。"
+  - id: yaksha
+    name: 夜叉
+    kind: elite
+    level: 8
+    hp: 260
+    poise: 90
+    speed: 4.2
+    aggro: 18
+    color: "#6f7780"
+    xp: 70
+    moves:
+      - {id: triple, windup: 0.45, active: 0.5, recover: 0.8, dmg: 12, range: 2.4, arc: 110, hits: 3, weight: 3}
+      - {id: charge, windup: 0.7, active: 0.35, recover: 1.0, dmg: 20, range: 9.0, arc: 25, lunge: 9.0, weight: 2}
+      - {id: quake, windup: 1.0, active: 0.15, recover: 1.1, dmg: 24, range: 0, aoe: 4.5, unblockable: true, weight: 1}
+    drops: [{item: yaksha_horn, chance: 0.35}, {item: iron_staff, chance: 0.2}]
+    lore: "《山海录·鬼部》：夜叉守门，三击而后突，其力可裂石。传为古时戍卒，死而不肯离岗。"
+
+  # ---- v15 新增 ----
+  # behavior：ranged 远程（保持距离，发射 projectiles）/ guard 格挡（正面减伤 80%，重击或背后才能破）/ bomber 自爆（靠近后读条爆炸）
+  - id: fire_crow
+    name: 火鸦
+    kind: minion
+    behavior: ranged
+    level: 7
+    hp: 45
+    poise: 15
+    speed: 5.0
+    aggro: 20
+    keep_distance: 9.0
+    fly: 2.5
+    color: "#ef8e3c"
+    xp: 18
+    moves:
+      - {id: ember_shot, windup: 0.6, active: 0.8, recover: 0.6, dmg: 9, range: 14.0, projectiles: 1, weight: 3}
+      - {id: peck, windup: 0.3, active: 0.1, recover: 0.4, dmg: 7, range: 1.6, arc: 70, weight: 1}
+    drops: [{item: crow_feather, chance: 0.12}]
+  - id: stone_guard
+    name: 石卫
+    kind: elite
+    behavior: guard
+    level: 9
+    hp: 220
+    poise: 140
+    speed: 2.6
+    aggro: 12
+    guard_mult: 0.2
+    color: "#565b62"
+    xp: 60
+    moves:
+      - {id: shield_bash, windup: 0.5, active: 0.12, recover: 0.7, dmg: 16, range: 2.2, arc: 90, weight: 3}
+      - {id: overhead, windup: 0.9, active: 0.15, recover: 1.0, dmg: 26, range: 2.6, arc: 60, weight: 2}
+    drops: [{item: guard_core, chance: 0.4}, {item: iron_staff, chance: 0.1}]
+  - id: lantern_ghost
+    name: 灯笼鬼
+    kind: minion
+    behavior: bomber
+    level: 6
+    hp: 30
+    poise: 5
+    speed: 6.2
+    aggro: 18
+    fuse: 1.2
+    color: "#ffd28a"
+    xp: 14
+    moves:
+      - {id: explode, windup: 1.2, active: 0.15, recover: 0.1, dmg: 28, range: 0, aoe: 3.5, unblockable: true, weight: 1}
+    drops: [{item: lantern_wick, chance: 0.15}]
+
+bosses:
+  # ---- v15 新增 ----
+  - id: faceless_judge
+    name: 无面判官
+    epithet: 阴阳簿上
+    level: 16
+    hp: 1650
+    poise: 280
+    speed: 4.8
+    color: "#2a2d33"
+    xp: 520
+    arena: [-40, -70, 55]
+    phases: [1.0, 0.6, 0.3]
+    phase_fx: [null, ink, ink]
+    moves:
+      - {id: brush_strike, windup: 0.45, active: 0.12, recover: 0.6, dmg: 20, range: 3.2, arc: 120, weight: 4}
+      - {id: verdict, windup: 1.1, active: 0.25, recover: 1.0, dmg: 34, range: 0, aoe: 5.5, unblockable: true, weight: 1}
+      - {id: chain_pull, windup: 0.7, active: 0.35, recover: 0.9, dmg: 18, range: 12.0, arc: 20, lunge: 10.0, weight: 2, min_phase: 2}
+      - {id: ink_rain, windup: 1.0, active: 1.2, recover: 0.8, dmg: 12, range: 16.0, projectiles: 7, weight: 2, min_phase: 2}
+      - {id: split, windup: 0.9, active: 0.2, recover: 0.6, dmg: 0, range: 0, clones: 2, weight: 1, min_phase: 3}
+    drops: [{item: judge_brush, chance: 1.0}, {item: yin_yang_ledger, chance: 0.5}]
+    music: boss
+  - id: plague_lord
+    name: 灰袍瘟神
+    epithet: 收春者
+    level: 20
+    hp: 2100
+    poise: 300
+    speed: 4.2
+    color: "#8a8c4a"
+    xp: 700
+    arena: [60, -80, 60]
+    phases: [1.0, 0.65, 0.3]
+    phase_fx: [null, poison, poison]
+    moves:
+      - {id: bell_swing, windup: 0.55, active: 0.2, recover: 0.7, dmg: 22, range: 3.6, arc: 180, weight: 4}
+      - {id: miasma, windup: 1.0, active: 0.3, recover: 1.0, dmg: 16, range: 12.0, aoe: 4.0, weight: 2}
+      - {id: toll, windup: 1.3, active: 0.25, recover: 1.2, dmg: 36, range: 0, aoe: 7.0, unblockable: true, weight: 1, min_phase: 2}
+      - {id: swarm, windup: 0.8, active: 1.4, recover: 0.8, dmg: 9, range: 15.0, projectiles: 8, weight: 2, min_phase: 2}
+      - {id: wither_dash, windup: 0.8, active: 0.3, recover: 1.1, dmg: 28, range: 14.0, arc: 20, lunge: 14.0, weight: 2, min_phase: 3}
+    drops: [{item: spring_gourd, chance: 1.0}, {item: bell_of_spring, chance: 0.5}]
+    music: boss
+  - id: fox_king
+    name: 赤焰狐王
+    epithet: 九尾焚城
+    level: 10
+    hp: 900
+    poise: 220
+    speed: 5.0
+    color: "#e0574f"
+    xp: 260
+    arena: [0, 0, 60]      # 相对山海界中心的场地 [x, z, 半径]
+    phases: [1.0, 0.5]     # 血量低于 50% 进入第 2 阶段
+    phase_fx: [null, fire] # v15 转阶段场地变化：fire 火圈 / tide 涨潮 / ink 墨化 / poison 瘴气
+    moves:
+      - {id: claw, windup: 0.45, active: 0.12, recover: 0.55, dmg: 16, range: 2.8, arc: 120, weight: 4}
+      - {id: double_claw, windup: 0.4, active: 0.45, recover: 0.7, dmg: 14, range: 2.8, arc: 120, hits: 2, weight: 3}
+      - {id: dash_bite, windup: 0.6, active: 0.3, recover: 0.9, dmg: 22, range: 12.0, arc: 25, lunge: 12.0, weight: 2}
+      - {id: foxfire, windup: 0.8, active: 1.4, recover: 0.8, dmg: 10, range: 14.0, projectiles: 5, weight: 2, min_phase: 2}
+      - {id: fire_ring, windup: 1.2, active: 0.2, recover: 1.2, dmg: 30, range: 0, aoe: 6.5, unblockable: true, weight: 1, min_phase: 2}
+      - {id: sky_pounce, windup: 1.0, active: 0.25, recover: 1.3, dmg: 34, range: 16.0, arc: 20, lunge: 16.0, unblockable: true, weight: 1, min_phase: 2}
+    drops: [{item: ember_staff, chance: 1.0}, {item: fox_king_pelt, chance: 1.0}]
+    music: boss
+  - id: sea_jiao
+    name: 镇海蛟
+    epithet: 千年困龙
+    level: 14
+    hp: 1500
+    poise: 320
+    speed: 4.5
+    color: "#3a64e8"
+    xp: 420
+    arena: [80, 40, 65]
+    phases: [1.0, 0.66, 0.33]
+    phase_fx: [null, tide, tide]
+    moves:
+      - {id: tail_sweep, windup: 0.6, active: 0.2, recover: 0.8, dmg: 20, range: 5.0, arc: 220, weight: 4}
+      - {id: bite, windup: 0.5, active: 0.12, recover: 0.6, dmg: 22, range: 3.5, arc: 70, weight: 3}
+      - {id: water_pillar, windup: 1.0, active: 0.3, recover: 1.0, dmg: 26, range: 14.0, aoe: 3.0, weight: 2, min_phase: 2}
+      - {id: dive_strike, windup: 1.4, active: 0.3, recover: 1.4, dmg: 38, range: 18.0, arc: 20, lunge: 18.0, unblockable: true, weight: 1, min_phase: 3}
+    drops: [{item: tide_amulet, chance: 1.0}]
+    music: boss
+  - id: painted_wraith
+    name: 画魇
+    epithet: 丹青无相
+    level: 18
+    hp: 1800
+    poise: 260
+    speed: 6.0
+    color: "#1a1c21"
+    xp: 600
+    arena: [-80, 50, 60]
+    phases: [1.0, 0.6, 0.25]
+    phase_fx: [null, ink, ink]
+    moves:
+      - {id: ink_slash, windup: 0.35, active: 0.12, recover: 0.5, dmg: 18, range: 3.2, arc: 140, weight: 4}
+      - {id: flurry, windup: 0.4, active: 0.7, recover: 0.8, dmg: 12, range: 3.0, arc: 120, hits: 4, weight: 3}
+      - {id: split, windup: 0.9, active: 0.2, recover: 0.6, dmg: 0, range: 0, clones: 2, weight: 1, min_phase: 2}
+      - {id: scroll_wave, windup: 1.1, active: 0.3, recover: 1.1, dmg: 30, range: 0, aoe: 8.0, unblockable: true, weight: 1, min_phase: 3}
+    drops: [{item: ink_brush_staff, chance: 1.0}]
+    music: boss

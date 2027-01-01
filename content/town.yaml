@@ -1,0 +1,131 @@
+# 数字小镇地图。坐标为 2D 平面 (x, z)，单位米，原点为小镇中心。
+# 客户端按同一份数据程序化生成 3D 场景。
+# facing: 门朝向哪条路 (N=-z, S=+z, E=+x, W=-x)
+# kind 决定可执行的行动与客户端的外观风格；indoor=false 的场所角色可见。
+
+name: 星湾镇
+size: 400
+
+roads:
+  # 纵向道路 x=常数，横向道路 z=常数；span 为道路起止
+  vertical:
+    - {x: -160, width: 9, span: [-160, 160]}
+    - {x: -80, width: 9, span: [-160, 160]}
+    - {x: 0, width: 14, span: [-160, 160], name: 星湾大道}
+    - {x: 80, width: 9, span: [-160, 160]}
+    - {x: 160, width: 9, span: [-160, 160]}
+  horizontal:
+    - {z: -160, width: 9, span: [-160, 160]}
+    - {z: -80, width: 9, span: [-160, 160]}
+    - {z: 0, width: 14, span: [-160, 160], name: 中山路}
+    - {z: 80, width: 9, span: [-160, 160]}
+    - {z: 160, width: 9, span: [-160, 160]}
+
+zones:
+  - {id: res, name: 居住区, rect: [-160, -160, 0, -80], color: "#e9d8c4"}
+  - {id: res2, name: 新苑居住区, rect: [-160, -80, -80, 0], color: "#e9d8c4"}
+  - {id: biz, name: 商业区, rect: [0, -160, 160, -80], color: "#f1d9d0"}
+  - {id: leisure, name: 文化休闲区, rect: [-80, -80, 80, 0], color: "#dfe8cf"}
+  - {id: media, name: 媒体中心, rect: [80, -80, 160, 0], color: "#dcdcf0"}
+  - {id: gov, name: 公共服务区, rect: [-160, 0, -80, 160], color: "#d6e2ee"}
+  - {id: park, name: 中央公园, rect: [-80, 0, 0, 80], color: "#cfe5c0"}
+  - {id: office, name: 办公区, rect: [0, 0, 160, 80], color: "#d5dde8"}
+  - {id: reserve, name: 预留发展区, rect: [-80, 80, 160, 160], color: "#e6e2d6"}
+
+# 营业时间 [开, 关]，关 < 开 表示跨夜；缺省全天
+buildings:
+  # ---------- 居住 ----------
+  - {id: apt_chenxi, name: 晨曦公寓, kind: apartment, x: -120, z: -136, w: 44, d: 22, h: 27, facing: N, capacity: 8, rent: 280, owner: gov}
+  - {id: house_lin, name: 林家小院, kind: house, x: -138, z: -100, w: 20, d: 16, h: 8, facing: S, capacity: 3}
+  - {id: house_wang, name: 王家老宅, kind: house, x: -102, z: -100, w: 20, d: 16, h: 8, facing: S, capacity: 3}
+  - {id: apt_wutong, name: 梧桐公寓, kind: apartment, x: -40, z: -136, w: 44, d: 22, h: 32, facing: N, capacity: 8, rent: 300, owner: gov}
+  - {id: house_zheng, name: 郑宅, kind: house, x: -58, z: -100, w: 22, d: 16, h: 9, facing: S, capacity: 3}
+  - {id: house_vacant, name: 河畔小屋, kind: house, x: -22, z: -100, w: 20, d: 16, h: 8, facing: S, capacity: 3, rent: 350, owner: gov}
+  - {id: apt_xinyuan, name: 新苑公寓, kind: apartment, x: -120, z: -40, w: 34, d: 34, h: 21, facing: E, capacity: 10, rent: 260, owner: gov}
+
+  # ---------- 商业 ----------
+  - {id: cafe, name: 晴空咖啡馆, kind: cafe, x: 20, z: -100, w: 20, d: 14, h: 7, facing: S, hours: [7, 22], capacity: 16}
+  - {id: restaurant, name: 老街饭馆, kind: restaurant, x: 58, z: -100, w: 22, d: 14, h: 8, facing: S, hours: [10, 22], capacity: 20}
+  - {id: supermarket, name: 邻里超市, kind: supermarket, x: 40, z: -136, w: 46, d: 18, h: 9, facing: N, hours: [8, 22], capacity: 20}
+  - {id: convenience, name: 24h 便利店, kind: convenience, x: 100, z: -100, w: 16, d: 12, h: 5, facing: S, capacity: 6}
+  - {id: boutique, name: 潮流服饰, kind: boutique, x: 138, z: -100, w: 18, d: 12, h: 7, facing: S, hours: [10, 21], capacity: 8}
+  - {id: furn_store, name: 星湾家居馆, kind: furniture_store, x: 40, z: -118, w: 22, d: 12, h: 8, facing: S, hours: [10, 21], capacity: 8}
+  - {id: theater, name: 星光剧场, kind: theater, x: 120, z: -136, w: 38, d: 18, h: 14, facing: N, hours: [14, 24], capacity: 40}
+
+  # ---------- 文化休闲 ----------
+  - {id: plaza, name: 中心广场, kind: plaza, x: -40, z: -40, w: 64, d: 64, h: 0, facing: S, indoor: false, capacity: 60}
+  - {id: bar, name: 月光酒吧, kind: bar, x: 22, z: -58, w: 20, d: 14, h: 7, facing: N, hours: [17, 2], capacity: 20}
+  - {id: gym, name: 活力健身房, kind: gym, x: 58, z: -58, w: 22, d: 14, h: 9, facing: N, hours: [6, 23], capacity: 15}
+  - {id: community, name: 社区中心, kind: community, x: 40, z: -20, w: 34, d: 14, h: 8, facing: S, hours: [8, 21], capacity: 30}
+
+  # ---------- 媒体 ----------
+  - {id: news, name: 小镇新闻站, kind: news, x: 104, z: -40, w: 24, d: 22, h: 16, facing: W, hours: [8, 20], capacity: 10}
+
+  # ---------- 公共服务 ----------
+  - {id: cityhall, name: 市政厅, kind: cityhall, x: -120, z: 28, w: 42, d: 24, h: 18, facing: N, hours: [8, 20], capacity: 40, owner: gov}
+  - {id: police, name: 警察局, kind: police, x: -120, z: 62, w: 32, d: 16, h: 10, facing: S, capacity: 10, owner: gov}
+  - {id: school, name: 星湾学校, kind: school, x: -120, z: 106, w: 46, d: 24, h: 12, facing: N, hours: [7, 18], capacity: 40, owner: gov}
+  - {id: library, name: 图书馆, kind: library, x: -120, z: 140, w: 32, d: 14, h: 9, facing: S, hours: [9, 21], capacity: 20, owner: gov}
+  - {id: clinic, name: 仁心诊所, kind: clinic, x: -40, z: 104, w: 32, d: 18, h: 11, facing: N, hours: [8, 20], capacity: 12}
+
+  # ---------- 公园 ----------
+  - {id: park, name: 中央公园, kind: park, x: -40, z: 40, w: 66, d: 66, h: 0, facing: N, indoor: false, capacity: 80}
+
+  # ---------- 办公 ----------
+  - {id: tech, name: 星火科技, kind: office, x: 40, z: 32, w: 40, d: 30, h: 38, facing: N, hours: [8, 20], capacity: 30}
+  - {id: incubator, name: 创业孵化器, kind: incubator, x: 40, z: 64, w: 38, d: 14, h: 10, facing: S, hours: [8, 22], capacity: 20, owner: gov}
+  - {id: bank, name: 星湾银行, kind: bank, x: 120, z: 28, w: 36, d: 22, h: 20, facing: N, hours: [9, 17], capacity: 12}
+  - {id: apt_binjiang, name: 滨江公寓, kind: apartment, x: 120, z: 62, w: 36, d: 16, h: 24, facing: S, capacity: 8, rent: 320, owner: gov}
+
+# 预留地块：社会演化时在此新建建筑
+plots:
+  - {id: plot_1, x: -40, z: 138, w: 44, d: 20}
+  - {id: plot_2, x: 22, z: 120, w: 30, d: 52}
+  - {id: plot_3, x: 58, z: 120, w: 30, d: 52}
+  - {id: plot_4, x: 120, z: 104, w: 54, d: 24}
+  - {id: plot_5, x: 120, z: 140, w: 54, d: 18}
+  - {id: plot_6, x: -120, z: -14, w: 30, d: 12}
+
+# 商业实体。owner 为居民 id 时利润归其所有；缺省归外部资本（ext）。
+# prices: 该店可执行行动的价格；jobs: 岗位（wage 为日薪）
+businesses:
+  cafe: {cash: 2500, prices: {coffee: 18, eat_out: 32}, cost_ratio: 0.35,
+         jobs: [{title: 咖啡师, wage: 120, count: 1, hours: [7, 15], skill: cooking}]}
+  restaurant: {cash: 6000, prices: {eat_out: 38}, cost_ratio: 0.4,
+               jobs: [{title: 厨师, wage: 150, count: 1, hours: [10, 20], skill: cooking}, {title: 服务员, wage: 110, count: 1, hours: [11, 21]}]}
+  supermarket: {cash: 12000, prices: {groceries: 42, snack: 10}, cost_ratio: 0.6,
+                jobs: [{title: 理货员, wage: 115, count: 2, hours: [8, 16]}]}
+  convenience: {cash: 3000, prices: {groceries: 48, snack: 12}, cost_ratio: 0.6,
+                jobs: [{title: 店员, wage: 110, count: 2, hours: [16, 23]}]}
+  boutique: {cash: 5000, prices: {shopping: 120}, cost_ratio: 0.5,
+             jobs: [{title: 导购, wage: 115, count: 1, hours: [10, 18]}]}
+  theater: {cash: 8000, prices: {movie: 45}, cost_ratio: 0.3,
+            jobs: [{title: 放映员, wage: 120, count: 1, hours: [14, 23]}]}
+  bar: {cash: 4000, prices: {drink: 30}, cost_ratio: 0.35,
+        jobs: [{title: 调酒师, wage: 130, count: 1, hours: [17, 24]}]}
+  gym: {cash: 3500, prices: {workout: 20}, cost_ratio: 0.15,
+        jobs: [{title: 健身教练, wage: 140, count: 1, hours: [9, 18], skill: sports}]}
+  news: {cash: 6000, prices: {}, ad_revenue: 180,
+         jobs: [{title: 记者, wage: 200, count: 2, hours: [9, 17], skill: writing}]}
+  clinic: {cash: 8000, prices: {see_doctor: 60}, cost_ratio: 0.3, gov_subsidy: 150,
+           jobs: [{title: 医生, wage: 280, count: 2, hours: [8, 17], skill: medicine}, {title: 护士, wage: 150, count: 1, hours: [8, 17], skill: medicine}]}
+  tech: {cash: 40000, prices: {}, export_per_worker: 520,
+         jobs: [{title: 程序员, wage: 300, count: 4, hours: [9, 18], skill: programming}, {title: 产品经理, wage: 260, count: 1, hours: [9, 18]}]}
+  bank: {cash: 60000, prices: {},
+         jobs: [{title: 银行经理, wage: 280, count: 1, hours: [9, 17], skill: finance}, {title: 柜员, wage: 150, count: 1, hours: [9, 17], skill: finance}]}
+
+# 政府岗位（工资由财政支付）
+public_jobs:
+  cityhall: [{title: 镇长, wage: 260, count: 1, hours: [9, 17], elected: true}, {title: 公务员, wage: 160, count: 1, hours: [9, 17]}]
+  police: [{title: 警察, wage: 230, count: 2, hours: [8, 18]}]
+  school: [{title: 教师, wage: 190, count: 2, hours: [8, 16], skill: teaching}]
+  library: [{title: 图书管理员, wage: 130, count: 1, hours: [9, 17]}]
+  community: [{title: 社区志愿者, wage: 0, count: 3, hours: [9, 12], volunteer: true}]
+
+# 新建筑类型（创业、公共建设时在预留地块生成）
+blueprints:
+  startup: {kind: office, h: 16, name_suffix: 工作室, capacity: 12, hours: [9, 20]}
+  cafe2: {kind: cafe, h: 7, name_suffix: 咖啡, capacity: 12, hours: [8, 21]}
+  restaurant2: {kind: restaurant, h: 8, name_suffix: 餐厅, capacity: 16, hours: [10, 22]}
+  apartment: {kind: apartment, h: 24, name_suffix: 公寓, capacity: 8, rent: 300}
+  gym2: {kind: gym, h: 9, name_suffix: 运动馆, capacity: 12, hours: [7, 22]}

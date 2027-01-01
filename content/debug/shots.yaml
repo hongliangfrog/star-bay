@@ -1,0 +1,25 @@
+# 截图巡检机位（v11）：tools/shot.sh 按顺序拍摄，保存到 shots/<run>/<id>.png
+# pos 相机位置 [x, y, z]，look 注视点 [x, y, z]，hour 游戏时间，weather 天气，fov 视角，hud 是否显示界面
+# 样板街：中心广场（-40, -40）+ 商业街（咖啡馆 20,-100 / 饭馆 58,-100）+ 诊所 / 书店
+shots:
+  - {id: 01_plaza_top,    pos: [-40, 70, 40],    look: [-40, 0, -40],  hour: 10.0, weather: sunny, fov: 50}
+  - {id: 02_street_eye,   pos: [0, 1.7, -88],    look: [40, 3, -100],  hour: 9.5,  weather: sunny, fov: 60}
+  - {id: 03_cafe_front,   pos: [20, 2.0, -86],   look: [20, 3, -100],  hour: 15.0, weather: cloudy, fov: 55}
+  - {id: 04_dusk_backlit, pos: [-70, 6, -10],    look: [-20, 4, -60],  hour: 18.6, weather: sunny, fov: 55}
+  - {id: 05_night_street, pos: [-5, 2.5, -80],   look: [40, 4, -100],  hour: 21.5, weather: sunny, fov: 60}
+  - {id: 06_rain,         pos: [-60, 3, -60],    look: [-30, 1, -30],  hour: 13.0, weather: rain,  fov: 60}
+  - {id: 07_char_close,   pos: [-40, 1.6, -28],  look: [-40, 1.2, -33], hour: 11.0, weather: sunny, fov: 40, character: true}
+  # v27 海滨（v82：海滨东移 128 米，机位 x 同步 +128）
+  - {id: 09_beach,        pos: [372, 6, 70],     look: [390, 1, 30],   hour: 11.0, weather: sunny, fov: 60}
+  - {id: 10_dock_yacht,   pos: [386, 5, -40],    look: [422, 1, -55],  hour: 15.0, weather: sunny, fov: 55}
+  - {id: 11_sunset_sea,   pos: [378, 8, 0],      look: [528, 2, 20],   hour: 18.5, weather: sunny, fov: 60}
+  # v29 城市地标区（x=160 路以东，面朝西）
+  - {id: 12_castle,       pos: [168, 14, -135],  look: [200, 8, -165], hour: 10.5, weather: sunny, fov: 55}
+  - {id: 13_landmarks,    pos: [150, 45, 80],    look: [205, 5, -40],  hour: 16.0, weather: sunny, fov: 60}
+  - {id: 14_expo_night,   pos: [175, 5, -10],    look: [212, 10, -30], hour: 21.0, weather: sunny, fov: 55}
+  - {id: 08_dialog,      pos: [-36, 1.7, -31], look: [-38.5, 1.4, -34], hour: 16.0, weather: sunny, fov: 42, hud: true, character: true}
+  # v82 M2 验收机位：新人物近景 + 三类新元素区块（小吃街/机场/北环高架）
+  - {id: 15_v82_char,     pos: [-36.5, 1.4, -31.5], look: [-38.5, 1.25, -34], hour: 10.5, weather: sunny, fov: 32, character: true}
+  - {id: 16_food_street,  pos: [-120, 3.5, 178],  look: [-105, 1.5, 172], hour: 19.5, weather: sunny, fov: 60}
+  - {id: 17_airport,      pos: [-295, 26, -190],  look: [-360, 2, -260],  hour: 15.0, weather: sunny, fov: 60}
+  - {id: 18_viaduct,      pos: [-60, 6, -300],    look: [40, 6, -330],    hour: 17.0, weather: sunny, fov: 60}

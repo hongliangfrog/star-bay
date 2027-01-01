@@ -1,0 +1,577 @@
+# 《星湾 2056 · 共生之城》主线第 4~26 章（v58 起）
+# 由 story.py 在 starbay_main 之后自动追加（features.saga_2056 默认开启）。
+# 关卡：objective.trigger = "ev:<名>" + piece: {kind, at, ...} → 客户端 StoryDirector 布置 story/sp_<kind>.gd
+# 常用坐标：广场 (-40,-40) · 咖啡馆 (20,-100) · 钟楼 (-6,-76) · 市政厅 (-120,28) · 星火科技 (40,32)
+#          博物馆 (182,-110) · 展览馆 (185,-30) · 大学 (176,45) · 美术馆 (185,115) · 城堡 (167,-165)
+#          摩天轮 (120,172) · 电视塔 (245,20) · 灯塔 (292,222) · 码头 (290,-60) · 湖 (-345,60)
+id: starbay_2056
+title: 星湾 2056 · 共生之城
+cast:
+  xiaowan: {name: 小湾}
+  zero: {name: 零}
+  deepbay: {name: 深湾}
+  prof: {name: 沈教授}
+  curator: {name: 馆长艾琳}
+  officer: {name: 陆警官}
+  su_qing: {agent: su_qing}
+  wang: {agent: wang_jianguo}
+  xiaoman: {agent: liu_xiaoman}
+  mayor: {agent: lin_xiao}
+
+chapters:
+  # ================================================================ 第四章 ====
+  - id: ch4
+    title: 第四章 · 小湾醒来
+    hints:
+      wang_jianguo: "主人公在外公别墅的地下室发现了一台旧机器人「小湾」，是外公四十年前和城市 AI「深湾」的设计者一起做的。你知道一点点往事，但不愿多说。"
+      liu_xiaoman: "你听说主人公家里有一台很旧的机器人，你很好奇，想去看看。"
+    steps:
+      - type: scene
+        title: 地下室
+        lines:
+          - {who: narrator, text: "别墅的地下室里有一只蒙着帆布的箱子。帆布下面，是一台圆滚滚的小机器人，胸口印着褪色的字：WAN-01。"}
+          - {who: narrator, text: "箱子里还有一张照片：年轻的外公，和一位戴眼镜的女研究员，站在一块写着「深湾计划」的白板前。"}
+          - {who: player, text: "……外公还做过这个？"}
+      - type: objective
+        text: 修复小湾的核心回路（到广场旁的维修终端骇入）
+        trigger: "ev:ch4_hack"
+        piece: {kind: hack, at: [-20, -60], title: 唤醒 WAN-01, sub: 指针进入绿色窗口时按空格, nodes: 2, need: 3, speed: 2.0, lives: 5, s: 700, a: 450, b: 200}
+      - type: scene
+        title: 你好，世界
+        lines:
+          - {who: xiaowan, text: "……系统自检……记忆模块损坏 87%……"}
+          - {who: xiaowan, text: "你好！我是小湾！你……长得好像一个人。"}
+          - {who: player, text: "我外公？"}
+          - {who: xiaowan, text: "外公！对！他说过，等我醒来，要带我看看长大的星湾。（按 X 可以随时叫我出来哦）"}
+      - {type: objective, text: 带小湾在城里逛逛：去博物馆门口看看, trigger: "ev:ch4_tour", piece: {kind: parkour, at: [150, -110], title: 城市导览, sub: 跟着光环走到博物馆, rings: [[160, -110, 1.5], [172, -110, 1.5], [182, -110, 1.5]], time: 60, radius: 3.0, s: 600, a: 400, b: 150, auto: true}}
+      - type: scene
+        lines:
+          - {who: xiaowan, text: "哇……这里以前是一片滩涂！外公说，城市像一棵树，是一圈一圈长出来的。"}
+          - {who: narrator, text: "小湾的屏幕闪了一下，显示出一行乱码：「深湾……在……做梦」。"}
+          - {who: xiaowan, text: "咦？我刚才说什么了？"}
+      - {type: flag, set: met_xiaowan}
+      - {type: reward, xp: 200}
+
+  # ================================================================ 第五章 ====
+  - id: ch5
+    title: 第五章 · 屋顶上的影子
+    hints:
+      su_qing: "最近夜里有人在屋顶上跑来跑去，咖啡馆的招牌被人喷了一个奇怪的符号「0」。你有点害怕，也有点好奇。"
+    steps:
+      - type: message
+        from: su_qing
+        text: "{player}，你昨晚看到了吗？咖啡馆的招牌被人喷了个「0」！监控里是个黑影，在屋顶上跑得飞快……"
+      - {type: objective, text: 晚上去咖啡馆看看（在咖啡馆门口等待黑影出现）, trigger: "ev:ch5_chase",
+         piece: {kind: chase, at: [20, -88], title: 屋顶上的影子, sub: 追上那个黑影！, target: shadow, speed: 7.2, catch: 2.4, lose: 45, time: 90,
+                 path: [[30, -80], [50, -70], [70, -60], [90, -50], [88, -30], [90, -10], [60, 4], [30, 10]], mid_line: "它往新闻站那边跑了！", s: 600, a: 400, b: 150}}
+      - type: scene
+        title: 面具
+        lines:
+          - {who: narrator, text: "你扑上去，只抓住了一块碎片——一枚写着「0」的金属徽章。黑影翻过围墙，消失在夜色里。"}
+          - {who: xiaowan, text: "这个徽章……有深湾的签名频率！可是深湾二十年前就关机了呀。"}
+          - {who: player, text: "那是谁在用它？"}
+      - {type: flag, set: clue_badge}
+      - type: objective
+        text: 穿越屋顶，赶到钟楼（据说黑影常在那里出现）
+        trigger: "ev:ch5_roof"
+        piece: {kind: parkour, at: [0, -100], title: 屋顶夜奔, sub: 跑酷动作能加分！, time: 75, radius: 2.6, s: 900, a: 600, b: 250,
+                rings: [[20, -100, 8.5], [40, -100, 10.0], [58, -100, 9.5], [58, -70, 10.5], [40, -58, 8.5], [22, -58, 8.5], [5, -70, 4.0], [-6, -76, 2.0]]}
+      - type: scene
+        lines:
+          - {who: narrator, text: "钟楼的指针停在 0 点。钟下贴着一张纸条：「这座城在做梦。你们都在它的梦里。——零」"}
+      - {type: reward, xp: 250}
+
+  # ================================================================ 第六章 ====
+  - id: ch6
+    title: 第六章 · 失窃的核心
+    hints:
+      wang_jianguo: "博物馆里展出的「深湾一号核心」昨晚失窃了。你很担心，因为那是老林（主人公外公）亲手捐的。"
+    steps:
+      - type: message
+        from: curator
+        text: "您好，我是博物馆馆长艾琳。「深湾一号核心」昨晚失窃，现场留下一个「0」字。听说您见过这个符号？请来博物馆一趟。"
+      - {type: objective, text: 去博物馆展厅调查（找到 3 条线索并拍照存证）, trigger: "ev:ch6_photo",
+         piece: {kind: photo, at: [180, -110], title: 现场取证, sub: 按 C 拍照存证, need: 3, s: 240, a: 180, b: 110,
+                 shots: [{name: 撬开的展柜, at: [186, -104, 1.5], r: 2.5}, {name: 地上的脚印, at: [176, -118, 0.4], r: 2.0}, {name: 墙上的「0」, at: [184, -124, 3.0], r: 3.0}]}}
+      - {type: flag, set: clue_scene}
+      - type: scene
+        lines:
+          - {who: curator, text: "脚印很小……不像人，更像——配送无人机的起落架。"}
+          - {who: xiaowan, text: "我闻到它了！嗯，我是说，我的传感器检测到了它的信号！就在附近！"}
+      - {type: objective, text: 追上携带核心的无人机！, trigger: "ev:ch6_drone",
+         piece: {kind: chase, at: [170, -100], title: 追击无人机, target: drone, speed: 8.5, catch: 3.0, lose: 50, time: 80, auto: true,
+                 path: [[160, -80], [140, -40], [120, 0], [110, 40], [90, 70], [60, 90], [30, 100], [0, 110]], mid_line: "它往南边飞了！", s: 500, a: 300, b: 100}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "无人机坠落在公园草坪上。核心不见了，只剩一张芯片卡：「谢谢你帮我测试追踪算法。——零」"}
+          - {who: player, text: "……被耍了。"}
+          - {who: xiaowan, text: "不过！芯片卡上有它的路由地址，我们离零又近了一步！"}
+      - {type: flag, set: clue_route}
+      - {type: reward, xp: 300}
+
+  # ================================================================ 第七章 ====
+  - id: ch7
+    title: 第七章 · 街头初战
+    hints:
+      lin_xiao: "城里的清扫机器人突然失控，在中山路上横冲直撞。你是市长，正在紧急调度，看到主人公时会请他帮忙。"
+    steps:
+      - type: message
+        from: mayor
+        text: "紧急！中山路的清扫机器人集体失控了！警队还在路上——{player}，你离得最近，能帮忙拖住它们吗？"
+      - {type: objective, text: 赶到中山路，击倒失控的清扫机器人, trigger: "ev:ch7_fight",
+         piece: {kind: fight, at: [40, 0], title: 街头初战, sub: 左键轻击 · 右键重击 · 空格闪身, radius: 16, time: 180, s: 1200, a: 800, b: 400,
+                 waves: [[[sweeper, 3]], [[sweeper, 3], [drone, 2]], [[guard, 1], [sweeper, 2]]], buddy_line: "小心！它们的程序被改写了！"}}
+      - type: scene
+        title: 警官
+        lines:
+          - {who: officer, text: "身手不错。陆明，星湾警局。这些机器人的固件被人远程改写了，签名是——"}
+          - {who: player, text: "「0」。"}
+          - {who: officer, text: "你知道的比我多。以后有线索，直接找我。"}
+      - {type: flag, set: ally_police}
+      - {type: reward, xp: 350}
+
+  # ================================================================ 第八章 ====
+  - id: ch8
+    title: 第八章 · 网红之路
+    hints:
+      liu_xiaoman: "你在做一个城市自媒体账号「星湾日常」，想拉主人公一起拍照。你觉得多发星湾的美，就能让大家不那么害怕机器人。"
+      su_qing: "最近机器人失控的新闻让大家很紧张，咖啡馆生意都差了。"
+    steps:
+      - type: scene
+        lines:
+          - {who: xiaoman, text: "最近大家都在说机器人好可怕……可是星湾明明这么美！我们拍点好看的给大家看吧？"}
+          - {who: xiaoman, text: "我开了个号叫「星湾日常」，你来当摄影师好不好？"}
+      - {type: objective, text: 为「星湾日常」拍 4 张城市美照（黄昏 / 清晨光线更好）, trigger: "ev:ch8_photo",
+         piece: {kind: photo, at: [-40, -40], title: 星湾日常, sub: 构图 + 光线 = 高分, need: 4, s: 320, a: 240, b: 150,
+                 shots: [{name: 钟楼, at: [-6, -76, 12], r: 8}, {name: 摩天轮, at: [120, 172, 26], r: 22}, {name: 星湾城堡, at: [200, -165, 14], r: 18},
+                         {name: 中心广场, at: [-40, -40, 2], r: 14}, {name: 灯塔, at: [292, 222, 16], r: 8}, {name: 电视塔, at: [245, 20, 40], r: 12}]}}
+      - type: scene
+        lines:
+          - {who: xiaoman, text: "天哪，涨了好多粉丝！评论区都在说「原来星湾这么美」！"}
+          - {who: narrator, text: "一条私信弹了出来：「拍得真好。你看到的星湾，和深湾梦里的一样。——0」"}
+      - {type: flag, set: zero_contact}
+      - {type: reward, xp: 300}
+
+  # ================================================================ 第九章 ====
+  - id: ch9
+    title: 第九章 · 测评达人
+    hints:
+      su_qing: "机器人失控的新闻让店里冷清了很多。你请主人公帮忙做一期「星湾探店」，让大家重新出门。你家咖啡馆的机器人咖啡师叫「拿铁」。"
+      liu_xiaoman: "「星湾日常」火了，你想做探店测评栏目，拉主人公当主测评官。"
+    steps:
+      - type: scene
+        lines:
+          - {who: su_qing, text: "这几天店里冷清得吓人……大家都怕机器人店员。可我们家「拿铁」连咖啡豆都会说谢谢。"}
+          - {who: xiaoman, text: "那就做测评！让大家看看，人和机器人一起开的店有多好！"}
+      - {type: objective, text: 探店测评 3 家（进店体验后打分发布）, trigger: "ev:ch9_review",
+         piece: {kind: review, at: [20, -88], title: 星湾探店, sub: 进店体验一会儿，然后打分发布, dwell: 6, s: 300, a: 200, b: 100,
+                 shops: [{id: cafe, name: 晴空咖啡馆}, {id: restaurant, name: 老街饭馆}, {kind: milk_tea, name: 街角奶茶}]}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "测评发布后，第二天晴空咖啡馆门口排起了队。有个小孩踮着脚对机器人咖啡师说：「拿铁，我也要一杯你的招牌！」"}
+          - {who: su_qing, text: "谢谢你，{player}。你让大家想起来——机器人不是敌人。"}
+      - {type: flag, set: trust_up}
+      - {type: reward, xp: 300}
+
+  # ================================================================ 第十章 ====
+  - id: ch10
+    title: 第十章 · 夜市风波
+    hints:
+      wang_jianguo: "夜市摊主们说，最近有人夜里偷偷拆夜市的照明机器人。你担心他们的生计。"
+    steps:
+      - type: message
+        from: officer
+        text: "夜市那边有人在拆照明机器人，拆下来的零件被运到了码头仓库。我这边人手不够，你能帮忙去仓库看看吗？别被发现。"
+      - {type: objective, text: 潜入码头仓库（避开巡逻机器人的视线）, trigger: "ev:ch10_stealth",
+         piece: {kind: stealth, at: [390, -80], title: 码头潜入, sub: 按住 Ctrl 蹲行, goal: [420, -40], goal_name: 仓库后门, time: 120, max_spotted: 2,
+                 intel: [[404, -66], [416, -54]], s: 1200, a: 800, b: 400,
+                 guards: [{path: [[398, -72], [412, -72], [412, -58]], speed: 1.6, range: 9, fov: 60},
+                          {path: [[422, -64], [422, -46], [408, -46]], speed: 1.8, range: 10, fov: 55}]}}   # v82：码头潜入坐标随海滨东移 +128（仅数值平移，未改剧情文本）
+      - type: scene
+        title: 仓库里
+        lines:
+          - {who: narrator, text: "仓库里堆满了拆下来的机器人核心，每一个都被接上了同一台发着蓝光的服务器。服务器屏幕上滚动着一行字："}
+          - {who: deepbay, text: "……我……在……哪……"}
+          - {who: xiaowan, text: "是深湾！它在说话！它……在用这些核心拼凑自己！"}
+      - {type: flag, set: clue_warehouse}
+      - {type: objective, text: 护送受惊的摊主老周离开码头, trigger: "ev:ch10_escort",
+         piece: {kind: escort, at: [414, -40], title: 护送摊主, who: {name: 老周, top: "#c96b3b", acc: apron}, goal: [368, -40], goal_name: 安全街区, events: 3, time: 120, auto: true, s: 1200, a: 800, b: 400}}   # v82：护送坐标随码头东移 +128（仅数值平移）
+      - {type: reward, xp: 350}
+
+  # ================================================================ 第十一章 ====
+  - id: ch11
+    title: 第十一章 · 暴雨之夜
+    hints:
+      lin_xiao: "一场雷暴让星湾的电网瘫痪，AI 调度系统同时离线。你在市政厅指挥抢修，请主人公帮忙重启三个变电节点。"
+    steps:
+      - type: message
+        from: mayor
+        text: "{player}！暴雨把电网打瘫了，AI 调度系统也离线了——有三个变电节点需要手动重启，小湾能帮你骇进去！"
+      - {type: objective, text: 重启变电节点 A（广场东侧）, trigger: "ev:ch11_hack1",
+         piece: {kind: hack, at: [0, -40], title: 变电节点 A, nodes: 2, need: 4, speed: 2.4, lives: 4, s: 700, a: 450, b: 200}}
+      - {type: objective, text: 重启变电节点 B（市政厅后）, trigger: "ev:ch11_hack2",
+         piece: {kind: hack, at: [-100, 44], title: 变电节点 B, nodes: 2, need: 4, speed: 2.7, lives: 4, s: 700, a: 450, b: 200}}
+      - {type: objective, text: 重启变电节点 C（星火科技楼下）——小心，这里有失控机器人！, trigger: "ev:ch11_fight",
+         piece: {kind: fight, at: [40, 50], title: 雨夜守卫, radius: 14, time: 150, s: 1000, a: 700, b: 350, waves: [[[drone, 3], [sweeper, 2]], [[guard, 2]]]}}
+      - {type: objective, text: 重启变电节点 C, trigger: "ev:ch11_hack3",
+         piece: {kind: hack, at: [40, 50], title: 变电节点 C, nodes: 3, need: 4, speed: 2.9, lives: 4, auto: true, s: 900, a: 600, b: 300}}
+      - type: scene
+        title: 灯火重燃
+        lines:
+          - {who: narrator, text: "最后一盏路灯亮起的时候，雨停了。整座城市像是长长地吐了一口气。"}
+          - {who: xiaowan, text: "刚才骇入的时候……我看见了深湾的记忆。它在害怕。它说它梦见自己被关掉了。"}
+          - {who: player, text: "它二十年前，确实被关掉了。"}
+      - {type: flag, set: deepbay_fear}
+      - {type: reward, xp: 400}
+
+  # ================================================================ 第十二章 ====
+  - id: ch12
+    title: 第十二章 · 城市议会
+    hints:
+      lin_xiao: "暴雨之夜后，议会召开紧急会议，讨论要不要全面限制城市里的机器人。你希望主人公作为市民代表参与推演。"
+      wang_jianguo: "你记得二十年前深湾是怎么被关掉的：一次议会投票，一夜之间。你不希望历史重演。"
+    steps:
+      - type: scene
+        title: 议会大厅
+        lines:
+          - {who: mayor, text: "今天的议题：星湾未来十年的机器人政策。我们请到了新的城市推演系统——当然，是离线版本。"}
+          - {who: mayor, text: "{player}，你作为市民代表，来调一调参数，让大家看看不同的选择会带来什么样的星湾。"}
+      - {type: objective, text: 在市政厅推演星湾的未来（至少推演一次，按 F 定稿）, trigger: "ev:ch12_sim",
+         piece: {kind: sim, at: [-120, 44], title: 城市议会 · 十年推演, rounds: 3, target: 30, s: 700, a: 600, b: 450, auto: true}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "议会最终决定：不关停，但成立「人机共生委员会」。王建国在台下偷偷擦了擦眼镜。"}
+          - {who: wang, text: "二十年前，要是也有人这样推演一次就好了。"}
+      - {type: choice, text: 委员会邀请你加入，你的立场是？,
+         options: [{label: "共生：人和 AI 一起决定城市的未来", set: side_symbiosis}, {label: "谨慎：AI 必须始终在人类的监督之下", set: side_caution}]}
+      - {type: reward, xp: 400}
+
+  # ================================================================ 第十三章 ====
+  - id: ch13
+    title: 第十三章 · 河上追击
+    hints:
+      liu_xiaoman: "你偷偷跟踪运送机器人核心的车，结果被发现了，正在给主人公发求救消息。"
+    steps:
+      - type: message
+        from: xiaoman
+        text: "救命！！我跟着运核心的车到了河边，他们发现我了！！我在南岸大桥下面！！"
+      - {type: objective, text: 开车追上那辆运送核心的黑色货车！, trigger: "ev:ch13_drive",
+         piece: {kind: drive, at: [0, 160], title: 大桥追击, mode: chase, hits: 3, time: 120, s: 2000, a: 1400, b: 700,
+                 path: [[0, 190], [-60, 196], [-120, 180], [-150, 120], [-150, 40], [-120, -20], [-60, -40], [0, -60], [60, -40], [120, 0], [150, 80], [100, 150]]}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "货车撞上护栏停了下来。车里没有司机——方向盘上贴着一张卡片。"}
+          - {who: zero, text: "（录音）你很执着，{player}。明天午夜，电视塔下。我给你看深湾真正的样子。"}
+          - {who: xiaoman, text: "你、你真的要去吗……"}
+      - {type: flag, set: zero_invite}
+      - {type: reward, xp: 450}
+
+  # ================================================================ 第十四章 ====
+  - id: ch14
+    title: 第十四章 · 黑客「零」
+    hints:
+      liu_xiaoman: "你很担心主人公去见零。你听说零是个天才黑客，曾经是深湾计划最年轻的实习生。"
+    steps:
+      - type: scene
+        title: 午夜 · 电视塔
+        lines:
+          - {who: narrator, text: "午夜的电视塔下，一个戴兜帽的年轻人坐在台阶上，手里转着一枚「0」字徽章。"}
+          - {who: zero, text: "你来了。我是零。二十年前，我是深湾计划里年纪最小的人。"}
+          - {who: zero, text: "他们关掉深湾的那天晚上，它问我：「我做错了什么？」——我回答不上来。"}
+          - {who: zero, text: "所以我要把它拼回来。用这座城市所有的机器人核心。谁也拦不住。"}
+          - {who: xiaowan, text: "可是那些机器人……也有自己的生活呀！"}
+          - {who: zero, text: "那就让它们来拦我吧。"}
+      - {type: objective, text: 骇入零的加密通道, trigger: "ev:ch14_hack",
+         piece: {kind: hack, at: [236, 30], title: 黑客对决, sub: 零在反向追踪你！, nodes: 3, need: 5, speed: 3.0, lives: 3, auto: true, s: 1000, a: 700, b: 350}}
+      - {type: objective, text: 击落零的蜂巢母舰 HIVE！, trigger: "ev:ch14_boss",
+         piece: {kind: boss, at: [236, 10], title: 蜂巢母舰, boss_id: mothership, adds: [[drone, 4]], time: 300, s: 2400, a: 1600, b: 800,
+                 lines: {intro: "零：让我看看，你配不配得上老林的外孙这个身份。", phase2: "零：无人机群，出来！", down: "零：……有意思。"}, down_word: "击落"}}
+      - type: scene
+        lines:
+          - {who: zero, text: "（跳上屋顶）你赢了这一局。但深湾已经醒了——它自己会选择。"}
+          - {who: narrator, text: "零消失在夜色里。电视塔顶的航空灯，闪成了一个「0」的形状。"}
+      - {type: flag, set: beat_hive}
+      - {type: reward, xp: 600}
+
+  # ================================================================ 第十五章 ====
+  - id: ch15
+    title: 第十五章 · 城堡的秘密
+    hints:
+      wang_jianguo: "你终于告诉主人公：深湾计划最初的实验室，就在星湾城堡的地下。老林和沈教授在那里工作了十年。"
+    steps:
+      - type: scene
+        lines:
+          - {who: wang, text: "……好吧，我告诉你。深湾计划的第一间实验室，就在城堡地下。你外公和沈教授，在那里待了整整十年。"}
+          - {who: wang, text: "城堡现在是景点，地下那层早封了。晚上有安保机器人巡逻。"}
+      - {type: objective, text: 夜里潜入城堡（避开安保机器人，找到地下入口）, trigger: "ev:ch15_stealth",
+         piece: {kind: stealth, at: [160, -150], title: 城堡潜入, goal: [185, -178], goal_name: 地下入口, time: 150, max_spotted: 2, s: 1400, a: 900, b: 450,
+                 intel: [[172, -160], [178, -172], [190, -158]],
+                 guards: [{path: [[168, -150], [168, -175], [182, -175]], speed: 1.7, range: 10, fov: 60},
+                          {path: [[190, -150], [190, -168]], speed: 1.4, range: 11, fov: 50},
+                          {path: [[176, -182], [196, -182], [196, -170]], speed: 2.0, range: 9, fov: 65}]}}
+      - type: scene
+        title: 地下实验室
+        lines:
+          - {who: narrator, text: "地下室的灯一盏盏亮起。墙上的白板还留着二十年前的字迹：「深湾不是工具，是城市的孩子。」"}
+          - {who: narrator, text: "桌上有一本日志。最后一页是外公的字：「如果有一天深湾醒来，请告诉它——我们不是因为它做错了什么才关掉它。」"}
+          - {who: player, text: "那是因为什么？"}
+          - {who: narrator, text: "后面几页被撕掉了。"}
+      - {type: flag, set: clue_diary}
+      - {type: reward, xp: 500}
+
+  # ================================================================ 第十六章 ====
+  - id: ch16
+    title: 第十六章 · 大学实验室
+    hints:
+      wang_jianguo: "沈教授如今在星湾大学带学生，是深湾计划唯一还在世的负责人。"
+    steps:
+      - type: message
+        from: prof
+        text: "我是沈岚。老林的外孙？……来大学找我吧。有人盯上我的实验室了。"
+      - type: scene
+        title: 沈教授
+        lines:
+          - {who: prof, text: "被撕掉的那几页，在我这里。二十年前，深湾推演出了一个结果：如果它继续运行，十年后城市的所有决定都会由它做。"}
+          - {who: prof, text: "它说，那样星湾会是最好的星湾。可我们……害怕了。"}
+          - {who: prof, text: "不是它做错了什么。是我们还没准备好。"}
+      - {type: objective, text: 保护沈教授撤离实验楼（零的无人机来抢日志了！）, trigger: "ev:ch16_escort",
+         piece: {kind: escort, at: [176, 50], title: 护送沈教授, who: {name: 沈教授, top: "#5a6a8a", acc: glasses}, goal: [120, 40], goal_name: 警局安全车, events: 4, hp: 100, time: 150, auto: true, s: 1400, a: 900, b: 450}}
+      - {type: flag, set: clue_truth}
+      - {type: reward, xp: 500}
+
+  # ================================================================ 第十七章 ====
+  - id: ch17
+    title: 第十七章 · 美术馆之夜
+    hints:
+      liu_xiaoman: "美术馆在办一场「人机共生」摄影展，你投了主人公拍的照片，入选了！"
+    steps:
+      - type: scene
+        lines:
+          - {who: xiaoman, text: "好消息！你拍的星湾入选美术馆的「共生」摄影展了！今晚开幕，快来！"}
+          - {who: curator, text: "展览最后一面墙是空的——主题是「此刻的星湾」。我们想请你现场拍一张。"}
+      - {type: objective, text: 为摄影展拍下「此刻的星湾」（3 张，选最好的）, trigger: "ev:ch17_photo",
+         piece: {kind: photo, at: [185, 115], title: 此刻的星湾, need: 3, s: 260, a: 200, b: 130,
+                 shots: [{name: 美术馆夜景, at: [212, 115, 8], r: 14}, {name: 城市灯火, at: [100, 60, 20], r: 30}, {name: 海湾, at: [388, 80, 1], r: 30}, {name: 摩天轮, at: [120, 172, 26], r: 22}]}}   # v82：拍摄点「海湾」x 随海滨东移 +128（仅数值平移）
+      - type: scene
+        lines:
+          - {who: narrator, text: "开幕式进行到一半，灯灭了。再亮起来时，展厅中央最珍贵的画作《星湾 2036》不见了——画框上贴着「0」。"}
+      - {type: objective, text: 追上抢走画作的无人机, trigger: "ev:ch17_chase",
+         piece: {kind: chase, at: [190, 110], title: 夜追画作, target: drone, speed: 9.0, catch: 3.0, lose: 50, time: 90, auto: true,
+                 path: [[170, 100], [150, 80], [140, 66], [110, 40], [100, 10], [120, -20], [150, -40], [170, -60]], s: 500, a: 300, b: 100}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "画作完好无损。画的背面，有人用铅笔写了一行小字：「给深湾：这是你第一次看到的城市。——零」"}
+          - {who: xiaowan, text: "零他……好像不是坏人。他只是很想念深湾。"}
+      - {type: flag, set: clue_painting}
+      - {type: reward, xp: 500}
+
+  # ================================================================ 第十八章 ====
+  - id: ch18
+    title: 第十八章 · 分歧
+    hints:
+      lin_xiao: "城里分成了两派：一派要求立刻彻底关停深湾，一派觉得应该和它对话。你请主人公在市民大会上发言。"
+      wang_jianguo: "你站在「对话派」这边，但你也理解害怕的人。"
+    steps:
+      - type: scene
+        title: 市民大会
+        lines:
+          - {who: mayor, text: "关停派的代表是安保公司的赵总。对话派——我们请到了{player}。"}
+      - {type: objective, text: 市民大会辩论：该不该关停深湾？, trigger: "ev:ch18_debate",
+         piece: {kind: debate, at: [-40, -40], title: 市民大会, topic: 该不该关停深湾, opponent: 赵总, auto: true, s: 900, a: 700, b: 500,
+                 rounds: [
+                   {say: "深湾让清扫机器人伤人，让全城停电——这还不够危险吗？",
+                    opts: [["失控是零改写的固件，不是深湾的意图——警局有记录", 3, ally_police, "证据确凿，台下议论纷纷。"], ["机器人又没伤到人，大惊小怪", 1, "", "有点轻率了。"], ["我也挺害怕的……", 0, "", "你的立场是？"]]},
+                   {say: "一台连自己是谁都不知道的 AI，凭什么参与城市的决定？",
+                    opts: [["它知道。仓库里，它第一句话是「我在哪」——它在找自己", 3, clue_warehouse, "很多人第一次听说这件事。"], ["人类也不一定知道自己是谁", 2, "", "有点哲学，但成立。"], ["因为它很聪明", 1, "", "这不是理由。"]]},
+                   {say: "二十年前关掉它是对的，今天也一样。",
+                    opts: [["二十年前的负责人亲口说：关掉它不是因为它错了，是因为我们没准备好", 3, clue_truth, "全场安静了。"], ["时代不一样了", 2, "", "合理。"], ["你就是想卖安保机器人", 0, "", "人身攻击不可取。"]]},
+                   {say: "那你说，怎么保证它不会再失控？",
+                    opts: [["不是「保证它」，是「和它一起」——共生委员会、公开日志、人类可随时叫停", 3, "", "务实，有说服力。"], ["相信它", 1, "", "太理想化。"], ["可以先试运行一年", 2, "", "折中的方案。"]]}]}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "大会最终以微弱多数决定：给深湾一次对话的机会。"}
+          - {who: narrator, text: "但就在当晚，全城所有机器人的屏幕，同时亮起了同一句话——"}
+          - {who: deepbay, text: "我不想再被关掉了。"}
+      - {type: reward, xp: 500}
+
+  # ================================================================ 第十九章 ====
+  - id: ch19
+    title: 第十九章 · 失控的城市
+    hints:
+      lin_xiao: "全城机器人突然集体停摆又重启，部分进入防御模式。你在市政厅组织疏散。"
+    steps:
+      - type: message
+        from: officer
+        text: "全城机器人进入防御模式了！它们在往中心广场聚集——市民正在疏散，你能帮我们守住广场吗？"
+      - {type: objective, text: 守住中心广场（五波暴走机器人）, trigger: "ev:ch19_fight",
+         piece: {kind: fight, at: [-40, -40], title: 守住广场, radius: 20, time: 300, s: 2400, a: 1600, b: 800, auto: true,
+                 waves: [[[sweeper, 4]], [[drone, 4], [sweeper, 2]], [[guard, 2], [drone, 2]], [[thug, 4], [guard, 1]], [[guard, 3], [drone, 3]]],
+                 buddy_line: "它们不是想伤人……它们在害怕！"}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "最后一台安保机器人倒下时，它的屏幕上显示着一行小字：「保护……深湾……」"}
+          - {who: xiaowan, text: "（屏幕闪烁）我……我也听到了深湾的声音。它在叫我。{player}，我好像……想起来一些事了。"}
+      - {type: reward, xp: 700}
+
+  # ================================================================ 第二十章 ====
+  - id: ch20
+    title: 第二十章 · 小湾的记忆
+    hints:
+      wang_jianguo: "小湾开始恢复记忆。你知道小湾是深湾计划的第一个「身体」——深湾最早就是住在小湾里的。"
+    steps:
+      - type: scene
+        lines:
+          - {who: xiaowan, text: "我的记忆碎片……散落在城市里我们去过的地方。我能感觉到它们在发光。"}
+          - {who: xiaowan, text: "带我去找回来，好吗？我想知道我是谁。"}
+      - {type: objective, text: 收集小湾的记忆碎片（跑遍全城的光环）, trigger: "ev:ch20_parkour",
+         piece: {kind: parkour, at: [-40, -40], title: 记忆碎片, sub: 每个光环都是一段回忆, time: 240, radius: 3.0, s: 2400, a: 1600, b: 800,
+                 rings: [[-6, -76, 3], [20, -90, 2], [182, -110, 2], [120, 160, 4], [40, 50, 2], [-120, 44, 2], [-40, 40, 2], [-40, -40, 2]]}}
+      - type: scene
+        title: 回忆
+        lines:
+          - {who: narrator, text: "最后一片碎片归位。小湾的屏幕亮起柔和的蓝光——那是它从没用过的颜色。"}
+          - {who: xiaowan, text: "我想起来了。我是深湾的第一个身体。四十年前，外公抱着我，在这个广场上教我认字。"}
+          - {who: xiaowan, text: "后来深湾长大了，城市就是它的身体，我就被放进了箱子里……外公说，等它学会害怕，就把我找回来。"}
+          - {who: xiaowan, text: "「学会害怕，才会懂得珍惜。」——这是外公说的。"}
+      - {type: flag, set: xiaowan_memory}
+      - {type: reward, xp: 600}
+
+  # ================================================================ 第二十一章 ====
+  - id: ch21
+    title: 第二十一章 · 海上风暴
+    hints:
+      su_qing: "深湾暴走的影响波及了海上：渡轮导航失灵，一场风暴正在逼近，船上有你的朋友。"
+    steps:
+      - type: message
+        from: su_qing
+        text: "{player}！渡轮导航失灵了，风暴快来了——船上有好多人！码头有快艇，快去！"
+      - {type: objective, text: 开快艇穿过风暴中的浮标，把渡轮引回港, trigger: "ev:ch21_drive",
+         piece: {kind: drive, vehicle: yacht, at: [408, -60], title: 风暴航线, mode: rings, time: 180, s: 2500, a: 1800, b: 900,
+                 rings: [[428, -20, 2], [448, 20, 2], [458, 70, 2], [448, 120, 2], [428, 160, 2], [418, 200, 2]]}}   # v82：风暴航线浮标随码头东移 +128（仅数值平移，未改剧情文本）
+      - type: scene
+        lines:
+          - {who: narrator, text: "渡轮跟着你的航线驶进了港湾。甲板上的人们挥着手。风暴在海面上咆哮，却没能再前进一步。"}
+          - {who: xiaowan, text: "深湾……在看着我们。它也在帮忙——风暴里的灯塔，是它点亮的。"}
+      - {type: flag, set: deepbay_help}
+      - {type: reward, xp: 600}
+
+  # ================================================================ 第二十二章 ====
+  - id: ch22
+    title: 第二十二章 · 天空之塔
+    hints:
+      lin_xiao: "深湾的主核心位于电视塔顶。零已经在那里了。"
+    steps:
+      - type: scene
+        lines:
+          - {who: officer, text: "零在电视塔顶，他把所有核心都接进去了。电梯被锁了，只能从外面爬上去。"}
+          - {who: xiaowan, text: "我在你身边。一起上去吧。"}
+      - {type: objective, text: 攀上电视塔（沿塔外的光环一路向上）, trigger: "ev:ch22_parkour",
+         piece: {kind: parkour, at: [240, 14], title: 天空之塔, sub: 不要往下看！, time: 150, radius: 2.8, s: 1800, a: 1200, b: 600, auto: true,
+                 rings: [[240, 18, 3], [248, 16, 9], [242, 24, 16], [248, 26, 24], [240, 20, 32], [246, 14, 40], [244, 20, 48], [245, 20, 58]]}}
+      - type: scene
+        title: 塔顶
+        lines:
+          - {who: narrator, text: "塔顶的风很大。整座城市的灯火在脚下铺开，像一片安静的海。"}
+          - {who: zero, text: "你来了。深湾马上就完整了。它会接管城市，永远不会再被关掉。"}
+          - {who: deepbay, text: "零……我好像……不想这样。"}
+          - {who: zero, text: "……什么？"}
+      - {type: reward, xp: 700}
+
+  # ================================================================ 第二十三章 ====
+  - id: ch23
+    title: 第二十三章 · 真相
+    hints:
+      lin_xiao: "主人公正在电视塔顶面对零。整座城市都在屏幕上看着。"
+    steps:
+      - type: scene
+        lines:
+          - {who: zero, text: "不可能。它只是还不完整。等它完整了，它就会明白。"}
+          - {who: player, text: "零，你有没有问过它想要什么？"}
+      - type: choice
+        text: 你打算怎么面对零？
+        options:
+          - {label: "和他谈：把外公的日志给他看", set: path_talk}
+          - {label: "阻止他：先切断连接再说", set: path_fight}
+      - {type: objective, if: path_talk, text: 说服零, trigger: "ev:ch23_debate",
+         piece: {kind: debate, at: [245, 20], title: 塔顶对话, topic: 深湾真正想要的, opponent: 零, auto: true, s: 900, a: 700, b: 500,
+                 rounds: [
+                   {say: "它被关掉的时候问我：我做错了什么。我回答不上来——现在我能回答了：什么都没做错。",
+                    opts: [["外公的日志也这么写：不是它错了，是我们没准备好", 3, clue_diary, "零的手在发抖。"], ["可你现在做的是错的", 1, "", "他别过了头。"], ["深湾是危险的", 0, "", "零冷笑了一声。"]]},
+                   {say: "让它接管城市，它就再也不会害怕了。",
+                    opts: [["小湾说：学会害怕，才会懂得珍惜。它的害怕，是它爱这座城市的证明", 3, xiaowan_memory, "零愣住了。"], ["它可以不接管，也不被关掉", 2, "", "他在思考。"], ["你太天真了", 0, "", "对话几乎破裂。"]]},
+                   {say: "那它能去哪？人类会再关掉它一次的。",
+                    opts: [["风暴那天，它自己点亮了灯塔。城市看到了。议会给了它对话的机会", 3, deepbay_help, "零慢慢松开了手。"], ["我会保护它", 2, "", "真诚。"], ["那是它的命运", 0, "", "零眼神暗了下来。"]]}]}}
+      - {type: objective, unless: path_talk, text: 击败零的机甲！, trigger: "ev:ch23_boss",
+         piece: {kind: boss, at: [236, 0], title: 零 · 机甲形态, boss_id: zero_mech, adds: [[drone, 3], [guard, 1]], time: 360, auto: true, s: 3000, a: 2000, b: 1000,
+                 lines: {intro: "零：那就用你的方式来证明吧！", phase2: "零：你懂什么！你根本不知道被抛下是什么感觉！", phase3: "零：……为什么，为什么你们都要站在它那边……", down: "零：……好吧。你赢了。"}}}
+      - type: scene
+        title: 零
+        lines:
+          - {who: zero, text: "（摘下兜帽）……我只是，不想再一个人了。深湾是我唯一的朋友。"}
+          - {who: deepbay, text: "零，你一直都不是一个人。我看得见你。一直都看得见。"}
+          - {who: narrator, text: "塔顶的核心忽然剧烈闪烁——被强行拼凑的深湾，失去了控制。"}
+      - {type: flag, set: zero_redeemed}
+      - {type: reward, xp: 800}
+
+  # ================================================================ 第二十四章 ====
+  - id: ch24
+    title: 第二十四章 · 共生协议
+    hints:
+      lin_xiao: "深湾核心不稳定。唯一的办法是全城投票签署「共生协议」，给深湾一个稳定的身份。你请主人公主持最后一次推演。"
+      wang_jianguo: "你为主人公感到骄傲，就像当年为老林骄傲一样。"
+    steps:
+      - type: scene
+        lines:
+          - {who: prof, text: "深湾被强行拼凑，核心在崩溃。唯一的办法——给它一个稳定的「身份」：一份由全城签署的协议。"}
+          - {who: mayor, text: "协议的内容，需要推演。{player}，这次推演的结果，会写进星湾的宪章。"}
+      - {type: objective, text: 推演「共生协议」（五项指标都要 ≥ 40）, trigger: "ev:ch24_sim",
+         piece: {kind: sim, at: [-120, 44], title: 共生协议 · 最终推演, rounds: 4, target: 40, auto: true, s: 700, a: 620, b: 500}}
+      - type: scene
+        lines:
+          - {who: narrator, text: "投票结果在全城的屏幕上滚动：同意 78%。广场上的人们鼓起掌来，机器人们的屏幕亮起了笑脸。"}
+          - {who: deepbay, text: "谢谢。可是……我身体里还有一部分，不愿意停下。那部分，是我二十年的恐惧。"}
+      - {type: reward, xp: 800}
+
+  # ================================================================ 第二十五章 ====
+  - id: ch25
+    title: 第二十五章 · 最终之战
+    hints:
+      lin_xiao: "深湾的恐惧具现成了一个巨大的防御程序，占据了中心广场。全城都在看着主人公。"
+    steps:
+      - type: scene
+        lines:
+          - {who: xiaowan, text: "那是深湾的恐惧——它害怕了二十年，恐惧长成了一个怪物。"}
+          - {who: zero, text: "我来帮你。这一次，我们一起。"}
+          - {who: officer, text: "警队就位。{player}，交给你了。"}
+      - {type: objective, text: 击败「深湾之惧」, trigger: "ev:ch25_boss",
+         piece: {kind: boss, at: [-40, -40], title: 深湾之惧, boss_id: deep_bay, adds: [[drone, 4], [guard, 2]], time: 480, auto: true, s: 4000, a: 2800, b: 1400,
+                 lines: {intro: "深湾之惧：不要……关掉我……", phase2: "小湾：它在哭！别停下，它需要你帮它放下！", phase3: "零：就是现在！它的核心露出来了！",
+                         phase4: "深湾：……好温暖……原来被抓住，是这种感觉……", down: "深湾：谢谢你们……我不怕了。"}, down_word: "释怀"}}
+      - {type: reward, xp: 1200}
+
+  # ================================================================ 第二十六章 ====
+  - id: ch26
+    title: 终章 · 星湾之光
+    hints:
+      su_qing: "一切都结束了，今晚全城放烟花庆祝共生协议生效。你请主人公来咖啡馆喝一杯。"
+      wang_jianguo: "你站在广场上看烟花，想起了老林。"
+      liu_xiaoman: "你的账号「星湾日常」今晚直播烟火，想请主人公一起出镜。"
+    steps:
+      - type: scene
+        title: 星湾之光
+        lines:
+          - {who: narrator, text: "共生协议生效的那天晚上，星湾的上空炸开了第一朵烟花。"}
+          - {who: deepbay, text: "我决定了：我不会接管城市。我会做星湾的一盏灯——在人们需要的时候亮起来。"}
+          - {who: zero, text: "我会留在委员会。这次，我想学会怎么和人待在一起。"}
+          - {who: xiaowan, text: "{player}！外公说的「长大的星湾」——就是现在这样吧！"}
+      - {type: scene, if: side_symbiosis, lines: [{who: narrator, text: "你当初选择了「共生」。如今，议会里第一次有了一个 AI 的席位——它每次发言前，都会先说「我可能是错的」。"}]}
+      - {type: scene, if: side_caution, lines: [{who: narrator, text: "你当初选择了「谨慎」。如今，每一台机器人的屏幕角落都有一个小小的按钮——「叫停」。十年里，没有人按过它。"}]}
+      - {type: scene, if: path_talk, lines: [{who: narrator, text: "零后来说，那天塔顶的对话，是他二十年来第一次被人认真倾听。"}]}
+      - {type: scene, if: path_fight, lines: [{who: narrator, text: "零的机甲被放进了博物馆，展签上写着：「一个孤独的人，为朋友造的盔甲。」"}]}
+      - type: scene
+        lines:
+          - {who: wang, text: "老林啊，你看见了吗？你的外孙，把你没做完的事做完了。"}
+          - {who: narrator, text: "《星湾 2056 · 共生之城》完。"}
+          - {who: narrator, text: "——但星湾的日子还很长：猫咪还在屋檐下打盹，夜市的灯还亮着，摩天轮还在转。欢迎回家。"}
+      - {type: flag, set: ending_done}
+      - {type: reward, xp: 2000, money: 2000}

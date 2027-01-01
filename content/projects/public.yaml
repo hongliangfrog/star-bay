@@ -1,0 +1,17 @@
+# 公共项目库（S1）：镇长每季度从这里挑项目提交议事会表决。
+# addresses: 解决哪类需求缺口；requires: 前置条件（人口、城市等级、儿童数等）
+# lean: 立场倾向（-1 福利 / +1 市场），影响不同镇长的偏好与投票
+projects:
+  - {id: p_kindergarten, name: 社区幼儿园, facility: kindergarten, cost: 30000, days: 10, upkeep: 180, addresses: [childcare], requires: {children: 1}, lean: -0.5,
+     jobs: [{title: 幼师, wage: 150, count: 2, hours: [7, 17], skill: teaching}]}
+  - {id: p_apartment, name: 保障性公寓, facility: apartment, cost: 45000, days: 14, upkeep: 120, addresses: [housing], requires: {}, lean: -0.6, capacity: 10, rent: 220}
+  - {id: p_pocket_park, name: 街心花园, facility: pocket_park, cost: 12000, days: 5, upkeep: 60, addresses: [green, leisure], requires: {}, lean: -0.2}
+  - {id: p_parking, name: 公共停车场, facility: parking_lot, cost: 15000, days: 6, upkeep: 50, addresses: [parking], requires: {cars: 3}, lean: 0.3}
+  - {id: p_bus_stop, name: 公交站, facility: bus_stop, cost: 8000, days: 3, upkeep: 40, addresses: [transit], requires: {level: 2}, lean: -0.1}
+  - {id: p_fire_station, name: 消防站, facility: fire_station, cost: 55000, days: 14, upkeep: 300, addresses: [fire], requires: {population: 20}, lean: 0.0,
+     jobs: [{title: 消防员, wage: 210, count: 2, hours: [8, 20], skill: sports}]}
+  - {id: p_hospital, name: 星湾医院, facility: hospital, cost: 120000, days: 25, upkeep: 600, addresses: [health], requires: {level: 3}, lean: -0.4,
+     jobs: [{title: 医生, wage: 300, count: 2, hours: [8, 18], skill: medicine}, {title: 护士, wage: 160, count: 2, hours: [8, 18], skill: medicine}]}
+  - {id: p_market, name: 社区菜市场, facility: market, cost: 20000, days: 7, upkeep: 80, addresses: [grocery], requires: {population: 15}, lean: -0.1,
+     jobs: [{title: 摊主, wage: 110, count: 2, hours: [6, 16]}]}
+  - {id: p_court, name: 社区篮球场, facility: sports_court, cost: 9000, days: 4, upkeep: 30, addresses: [leisure], requires: {}, lean: -0.1}

@@ -1,0 +1,28 @@
+# 新增行动（v2.0 F4）。字段同 server/town/agents/actions.py 的 ActionDef。
+# kinds: 可执行的设施类型；("home",) = 自己家；("job",) = 工作地点
+actions:
+  - {id: haircut, label: 理发, kinds: [barber], minutes: [25, 40], rates: {hygiene: 60, fun: 10, social: 8}, price: haircut, anim: sit, social_spot: true}
+  - {id: parcel, label: 取快递, kinds: [express], minutes: [5, 12], rates: {fun: 8}, anim: idle}
+  - {id: refuel, label: 加油, kinds: [gas_station], minutes: [8, 15], rates: {}, anim: idle}
+  - {id: basketball, label: 打篮球, kinds: [sports_court], minutes: [40, 80], rates: {fun: 30, social: 18, energy: -10, hygiene: -20, health: 2}, anim: workout, social_spot: true, hours: [6, 22], skill: sports}
+  - {id: fishing, label: 钓鱼, kinds: [park], minutes: [45, 120], rates: {fun: 20, energy: 2}, anim: sit, hours: [5, 19]}
+  - {id: pickup_child, label: 接孩子, kinds: [kindergarten, school], minutes: [10, 20], rates: {social: 10}, anim: idle}
+  - {id: play_kid, label: 陪孩子玩, kinds: [home], minutes: [30, 60], rates: {fun: 20, social: 25, energy: -4}, anim: cheer}
+  - {id: chores, label: 做家务, kinds: [home], minutes: [30, 60], rates: {hygiene: 20, fun: -4}, anim: work}
+  - {id: kindergarten_day, label: 在幼儿园, kinds: [kindergarten], minutes: [240, 420], rates: {social: 20, fun: 15}, anim: cheer, hours: [7, 17], stages: [child]}
+
+# 让已有行动也能在新设施执行
+extend_kinds:
+  groceries: [market]
+  snack: [market]
+  coffee: [milk_tea]
+  walk_park: [pocket_park]
+  see_doctor: [hospital]
+
+plan_aliases:
+  理发: haircut
+  快递: parcel
+  篮球: basketball
+  钓鱼: fishing
+  接孩子: pickup_child
+  家务: chores

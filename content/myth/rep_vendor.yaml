@@ -1,0 +1,24 @@
+# 声望商人（v15，对标魔兽）：达到阵营声望等级后，可以用灵蕴兑换（不使用金钱，遵守经济守恒）
+# vendor：商人（居民 id）；faction：town 星湾镇民 / realm 山海界 / sect 门派
+# tier：需要的声望等级（冷淡 / 中立 / 友善 / 尊敬 / 崇敬 / 崇拜）
+vendors:
+  - id: town_vendor
+    name: 星湾镇民军需官
+    npc: lin_xiao
+    faction: town
+    stock:
+      - {item: gourd_silver, tier: 友善, cost: 120}
+      - {item: town_scarf, tier: 尊敬, cost: 260}
+  - id: realm_vendor
+    name: 山海界守望者
+    npc: wang_jianguo
+    faction: realm
+    stock:
+      - {item: iron_staff, tier: 友善, cost: 150}
+      - {item: realm_seal, tier: 崇敬, cost: 420}
+  - id: sect_vendor
+    name: 师门库房
+    npc: master          # 当前门派的师父
+    faction: sect
+    stock:
+      - {item: master_staff, tier: 尊敬, cost: 380}

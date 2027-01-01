@@ -1,0 +1,40 @@
+# 星湾 CI（v14.1）：服务器测试 + 内容校验 + 颜色规范 + 客户端脚本编译 + 依赖漏洞扫描
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: |
+          pip install websockets==17.1 openai==3.19.2 PyYAML==6.0.3 python-dotenv==1.2.3 pytest==9.1.1 pip-audit==2.9.0
+      - name: 内容校验
+        run: python3 tools/validate_content.py
+      - name: 颜色规范
+        run: python3 tools/lint_colors.py
+      - name: 单元测试（mock 大模型）
+        working-directory: server
+        run: python3 -m pytest -q
+      - name: 依赖漏洞扫描
+        run: pip-audit -r <(echo -e "websockets==17.1\nopenai==3.19.2\nPyYAML==6.0.3\npython-dotenv==1.2.3") || true
+        shell: bash
+
+  client:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载 Godot 4.7.2（无界面）
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          echo "GODOT=$PWD/Godot_v4.7.2-stable_linux.x86_64" >> $GITHUB_ENV
+      - name: 脚本编译检查
+        run: bash tools/check_scripts.sh

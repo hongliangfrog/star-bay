@@ -1,0 +1,88 @@
+# 武器 / 载具 / 升级树（v17）
+# 武器：dmg 伤害 / rate 每秒发数 / mag 弹夹 / reload 换弹秒 / spread 散布（度）/ pellets 霰弹颗数 / range 射程 / kind
+weapons:
+  rifle:
+    name: 脉冲步枪
+    kind: hitscan
+    dmg: 12
+    rate: 9
+    mag: 36
+    reload: 1.4
+    spread: 1.5
+    range: 80
+    color: lamp_cool
+    icon: "🔫"
+  shotgun:
+    name: 等离子霰弹
+    kind: hitscan
+    dmg: 9
+    pellets: 8
+    rate: 1.4
+    mag: 6
+    reload: 1.9
+    spread: 9
+    range: 18
+    knock: 9
+    color: neon_pink
+    icon: "💥"
+  thunder:
+    name: 定海雷棍
+    kind: melee
+    dmg: 38
+    rate: 2.2
+    range: 3.2
+    arc: 140
+    chain: 3
+    color: lamp_cool
+    icon: "⚡"
+    requires_myth_chapter: 2
+
+vehicles:
+  tank:
+    name: 坦克「石猿」
+    hp: 1400
+    speed: 14
+    turn: 1.6
+    main: {dmg: 140, radius: 6.0, cd: 1.6, speed: 60}
+    mg: {dmg: 6, rate: 12}
+    icon: "🛡"
+  mech:
+    name: 机甲「镇海」
+    hp: 1800
+    speed: 9
+    dash: 22
+    cannon: {dmg: 10, rate: 10}
+    missiles: {dmg: 60, count: 6, cd: 7.0, radius: 3.5}
+    shield: {time: 3.0, cd: 12.0}
+    icon: "🤖"
+  jet:
+    name: 战机「灯塔之翼」
+    hp: 700
+    speed: 45
+    boost: 75
+    gun: {dmg: 8, rate: 14}
+    missiles: {dmg: 90, count: 2, cd: 5.0, radius: 4.0}
+    icon: "✈"
+  turret:
+    name: 防空炮台
+    hp: 900
+    gun: {dmg: 14, rate: 8}
+    icon: "🗼"
+  buggy:                       # v22：突击赛车（撞头眩晕 / 撞尾断尾掉素材 / 漂移擦地）
+    name: 突击赛车「追风」
+    hp: 800
+    speed: 30
+    gun: {dmg: 7, rate: 10}
+    icon: "🏎"
+
+# 星核升级：每项 5 级，cost = base × 等级
+upgrades:
+  rifle_dmg: {name: 步枪伤害, base: 20, per: 0.18, max: 5}
+  rifle_rate: {name: 步枪射速, base: 20, per: 0.12, max: 5}
+  shotgun_dmg: {name: 霰弹伤害, base: 25, per: 0.2, max: 5}
+  vehicle_armor: {name: 载具装甲, base: 30, per: 0.15, max: 5}
+  vehicle_dmg: {name: 载具火力, base: 35, per: 0.15, max: 5}
+  pilot_hp: {name: 驾驶员生命, base: 20, per: 0.15, max: 5}
+  pilot_speed: {name: 冲刺速度, base: 20, per: 0.06, max: 5}
+  pierce: {name: 穿透弹（步枪穿透 1 个目标）, base: 120, per: 1, max: 1}
+  chain: {name: 连锁闪电（10% 概率）, base: 150, per: 0.1, max: 3}

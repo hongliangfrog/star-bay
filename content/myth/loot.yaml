@@ -1,0 +1,34 @@
+# 装备（v14）。品质：poor 灰 / common 白 / uncommon 绿 / rare 蓝 / epic 紫 / legendary 橙
+# slot：staff 棍 / charm 护符 / gourd 葫芦；stats：atk 攻击 / hp 生命 / poise_dmg 破防 / stamina 体力 / heal 葫芦回复
+qualities:
+  poor: {name: 粗糙, color: "#9d9d9d"}
+  common: {name: 普通, color: "#ffffff"}
+  uncommon: {name: 优秀, color: "#1eff00"}
+  rare: {name: 精良, color: "#0070dd"}
+  epic: {name: 史诗, color: "#a335ee"}
+  legendary: {name: 传说, color: "#ff8000"}
+items:
+  - {id: wood_staff, name: 桃木棍, slot: staff, quality: common, stats: {atk: 10, poise_dmg: 10}, desc: 守灯人的第一根棍}
+  - {id: iron_staff, name: 玄铁棍, slot: staff, quality: rare, stats: {atk: 16, poise_dmg: 16}, desc: 夜叉的兵器，沉得压手}
+  - {id: ember_staff, name: 不熄灶火棍, slot: staff, quality: epic, stats: {atk: 22, poise_dmg: 18, fire: 0.2}, desc: 狐王的火，被驯服成了你的}
+  - {id: ink_brush_staff, name: 丹青如意, slot: staff, quality: legendary, stats: {atk: 30, poise_dmg: 24}, desc: 挥动时会在空中留下墨迹}
+  - {id: stone_charm, name: 石精心, slot: charm, quality: uncommon, stats: {hp: 20}, desc: 一块温热的小石头}
+  - {id: fox_tail_charm, name: 狐尾坠, slot: charm, quality: uncommon, stats: {stamina: 15}, desc: 毛茸茸的}
+  - {id: ink_charm, name: 墨符, slot: charm, quality: uncommon, stats: {atk: 3}, desc: 纸人身上掉下来的}
+  - {id: yaksha_horn, name: 夜叉角, slot: charm, quality: rare, stats: {poise_dmg: 8, atk: 4}, desc: 带着戾气}
+  - {id: tide_amulet, name: 镇海符, slot: charm, quality: epic, stats: {hp: 60, stamina: 20}, desc: 老王亲手写的那一张}
+  - {id: fox_king_pelt, name: 九尾焰皮, slot: charm, quality: epic, stats: {atk: 8, hp: 30}, desc: 还在微微发烫}
+  - {id: gourd_basic, name: 旧葫芦, slot: gourd, quality: common, stats: {heal: 40}, desc: 外公留下的}
+  # ---- v15 新增 ----
+  - {id: crow_feather, name: 火鸦翎, slot: charm, quality: uncommon, stats: {atk: 2, stamina: 8}, desc: 摸上去是烫的}
+  - {id: guard_core, name: 石卫之心, slot: charm, quality: rare, stats: {hp: 45, poise_dmg: 4}, desc: 它守了一辈子的门}
+  - {id: lantern_wick, name: 鬼灯芯, slot: charm, quality: uncommon, stats: {atk: 4}, desc: 一点点幽蓝的火，不会灭}
+  - {id: judge_brush, name: 判官笔, slot: staff, quality: epic, stats: {atk: 26, poise_dmg: 22}, desc: 一笔定生死——现在由你来写}
+  - {id: yin_yang_ledger, name: 阴阳簿残页, slot: charm, quality: legendary, stats: {atk: 10, hp: 50, stamina: 20}, desc: 上面写着你的名字，墨迹未干}
+  - {id: spring_gourd, name: 春归葫芦, slot: gourd, quality: epic, stats: {heal: 60}, desc: 摇一摇，有花香}
+  - {id: bell_of_spring, name: 回春铃, slot: charm, quality: legendary, stats: {hp: 80, heal: 10}, desc: 铃声响起的地方，春天会回来}
+  # 声望商人专供
+  - {id: town_scarf, name: 星湾围巾, slot: charm, quality: rare, stats: {hp: 30, stamina: 10}, desc: 镇上的阿姨们一针一线织的}
+  - {id: realm_seal, name: 山海印, slot: charm, quality: epic, stats: {atk: 8, poise_dmg: 8}, desc: 山海界认你为主}
+  - {id: master_staff, name: 师门传棍, slot: staff, quality: epic, stats: {atk: 24, poise_dmg: 20, stamina: 10}, desc: 师父年轻时用过的}
+  - {id: gourd_silver, name: 银葫芦, slot: gourd, quality: rare, stats: {heal: 50}, desc: 比旧葫芦亮多了}

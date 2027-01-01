@@ -1,0 +1,16 @@
+{
+ "interior/furniture.gd": 1,
+ "ui/dialogue_ui.gd": 1,
+ "ui/fx.gd": 3,
+ "ui/graph_view.gd": 1,
+ "ui/juice.gd": 4,
+ "ui/quest_tracker.gd": 1,
+ "ui/service_ui.gd": 1,
+ "ui/widgets.gd": 3,
+ "vehicle/bike_controller.gd": 1,
+ "vehicle/car_mesh.gd": 1,
+ "vehicle/traffic.gd": 1,
+ "world/character.gd": 2,
+ "world/overlay.gd": 2,
+ "world/town_builder.gd": 2
+}

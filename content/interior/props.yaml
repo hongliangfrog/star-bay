@@ -1,0 +1,193 @@
+# 室内家具微交互（v6）
+# label：操作名；anim：动作；minutes：游戏内耗时（0 = 即时）；effects：需求 / health；skill：技能成长
+# seat：坐下（走到座位上并朝向）；toggle：开关类（tv / lamp）；game：小游戏（chess / pingpong / piano）
+# lines：随机反馈文案（{name} = 玩家名）
+props:
+  chair: {label: 坐下, seat: true, anim: sit, lines: ["坐下来歇歇脚。", "椅子挺舒服的。"]}
+  stool: {label: 坐下, seat: true, anim: sit, lines: ["在高脚凳上坐下。"]}
+  sofa: {label: 窝进沙发, seat: true, anim: sit, effects: {energy: 2, fun: 2}, lines: ["沙发软软的，整个人都放松了。"]}
+  bench: {label: 坐下, seat: true, anim: sit, lines: ["在长椅上坐下。"]}
+  seats: {label: 入座, seat: true, anim: sit, lines: ["找了个好位置坐下。"]}
+  barber_chair: {label: 坐上理发椅, seat: true, anim: sit, lines: ["理发椅转了半圈。"]}
+  school_desk: {label: 坐到课桌前, seat: true, anim: read, lines: ["课桌上还有前一个人刻的小字。"]}
+  desk: {label: 在桌前坐下, seat: true, anim: type, lines: ["打开电脑看了看。"]}
+  piano: {label: 弹钢琴, game: piano, anim: work, minutes: 10, effects: {fun: 14}, skill: {art: 0.012},
+          lines: ["你弹了一段《星湾小夜曲》。", "指尖流出一串轻快的音符。", "磕磕绊绊地弹完了一首练习曲。"]}
+  chess: {label: 下一盘棋, game: chess, anim: sit, minutes: 25, effects: {fun: 16, social: 8}, skill: {logic: 0.012},
+          lines: ["对面的老先生捋了捋胡子。"]}
+  pingpong: {label: 打乒乓, game: pingpong, anim: workout, minutes: 20, effects: {fun: 20, energy: -8, health: 1}, skill: {sports: 0.012}}
+  tv: {label: 开 / 关电视, toggle: tv, lines: ["电视里在放星湾新闻。", "正在播一部老电影。", "天气预报说明天有雨。"]}
+  lamp: {label: 开 / 关灯, toggle: lamp}
+  desk_lamp: {label: 开 / 关台灯, toggle: lamp}
+  bookshelf: {label: 翻翻书, anim: read, minutes: 15, effects: {fun: 8}, skill: {knowledge: 0.006},
+              lines: ["翻到一本《星湾镇方言词典》，挺有意思。", "抽出一本旧诗集，里面夹着一片枫叶。", "随手翻开一本侦探小说，一口气读了两章。"]}
+  shelf: {label: 看看货架, anim: idle, lines: ["货架上摆得整整齐齐。", "看到一款新品，标签上写着「本周特价」。"]}
+  rack: {label: 挑挑衣服, anim: idle, effects: {fun: 3}, lines: ["这件颜色挺适合你。", "摸了摸面料，手感不错。"]}
+  mirror: {label: 照镜子, anim: idle, effects: {fun: 2}, lines: ["镜子里的你精神不错。", "{name}，今天也很帅气 / 漂亮！", "理了理头发。"]}
+  water_cooler: {label: 接杯水, anim: drink, effects: {energy: 3, hunger: 2}, lines: ["咕嘟咕嘟，清凉解渴。"]}
+  sink: {label: 洗手, anim: idle, effects: {hygiene: 10}, lines: ["洗了洗手，清清爽爽。"]}
+  fridge: {label: 打开冰箱, anim: idle, lines: ["冰箱里整整齐齐。", "冷气扑面而来。"]}
+  plant: {label: 看看绿植, anim: idle, effects: {fun: 1}, lines: ["叶子绿油油的，有人精心照料。", "这盆植物好像该浇水了。"]}
+  painting: {label: 欣赏画作, anim: idle, effects: {fun: 4}, skill: {art: 0.003}, lines: ["一幅星湾河畔的油画，笔触很细腻。", "画的是老街的钟楼，落款是本地画家。"]}
+  whiteboard: {label: 看白板, anim: idle, lines: ["白板上写着这周的计划。", "有人画了一只小猫。"]}
+  blackboard: {label: 看黑板, anim: idle, lines: ["黑板上还留着上节课的板书。"]}
+  menu_board: {label: 看菜单, anim: idle, lines: ["今日推荐写在最上面。"]}
+  atm: {label: 查余额, anim: idle, balance: true}
+  printer: {label: 打印文件, anim: work, minutes: 3, lines: ["打印机嗡嗡作响，吐出一张纸。"]}
+  treadmill: {label: 跑一会儿, anim: jog, minutes: 20, effects: {fun: 6, energy: -8, hygiene: -10, health: 2}, skill: {sports: 0.008}}
+  dumbbells: {label: 举哑铃, anim: lift, minutes: 15, effects: {energy: -6, health: 2}, skill: {sports: 0.008}}
+  bed: {label: 躺一会儿, seat: true, anim: sleep, minutes: 30, effects: {energy: 12}}
+  bed_single: {label: 躺一会儿, seat: true, anim: sleep, minutes: 30, effects: {energy: 12}}
+  exam_bed: {label: 坐上诊疗床, seat: true, anim: sit}
+  blocks: {label: 搭积木, anim: work, minutes: 15, effects: {fun: 12}, lines: ["搭了一座小小的钟楼。"]}
+  slide: {label: 滑滑梯, anim: cheer, effects: {fun: 10}, lines: ["嗖——！", "童心未泯。"]}
+  car_display: {label: 看看展车, anim: idle, lines: ["坐进驾驶座感受了一下。", "新车的味道。"]}
+  ticket_screen: {label: 看排片, anim: idle, lines: ["今晚有一场小镇原创话剧。"]}
+  locker: {label: 打开储物柜, anim: idle, lines: ["放好了随身物品。"]}
+  flag: {label: 看旗帜, anim: idle, lines: ["星湾镇镇徽在旗帜上飘扬。"]}
+  podium: {label: 上台讲两句, anim: lecture, effects: {social: 6}, skill: {speech: 0.006}, lines: ["清了清嗓子，对着空荡荡的座位练习演讲。"]}
+  stage: {label: 登台表演, anim: cheer, minutes: 10, effects: {fun: 12, social: 6}, skill: {art: 0.006}}
+  produce: {label: 挑挑果蔬, anim: idle, lines: ["番茄红彤彤的，看着很新鲜。"]}
+  medicine_cabinet: {label: 看看药柜, anim: idle, lines: ["药品分门别类放得很整齐。"]}
+  # ---- v24：生活细节物件 ----
+  wall_clock: {label: 看看时间, anim: idle, clock: true}
+  notice_board: {label: 看公告栏, anim: read, board: true}
+  shoe_cabinet: {label: 换鞋, anim: idle, lines: ["换上拖鞋，舒服多了。", "鞋柜里摆着几双常穿的鞋。"]}
+  coat_rack: {label: 挂外套, anim: idle, lines: ["把外套挂好。", "衣帽架上挂着一件别人的风衣。"]}
+  kettle: {label: 烧壶水, anim: work, minutes: 5, effects: {energy: 2}, lines: ["水壶咕嘟咕嘟响，给自己泡了杯茶。"]}
+  rice_cooker: {label: 看看电饭煲, anim: idle, lines: ["饭已经煮好了，冒着热气。", "电饭煲还在保温。"]}
+  microwave: {label: 热一热饭菜, anim: work, minutes: 3, effects: {hunger: 15}, lines: ["叮——饭菜热好了。"]}
+  nightstand: {label: 看看床头柜, anim: idle, lines: ["床头柜上放着一本读了一半的书。", "闹钟定在早上七点。"]}
+  toy_box: {label: 翻玩具箱, anim: work, minutes: 5, effects: {fun: 6}, lines: ["翻出一个会唱歌的小熊。", "积木、小车、拼图……童年回来了。"]}
+  aquarium: {label: 看鱼, anim: idle, minutes: 5, effects: {fun: 6, energy: 2}, lines: ["几条小鱼慢悠悠地游来游去，心也跟着静下来。"]}
+  tea_station: {label: 倒杯热茶, anim: drink, effects: {energy: 3, social: 2}, lines: ["保温壶里的茶还是热的。"]}
+  water_heater: {label: 接杯热水, anim: drink, effects: {energy: 2}, lines: ["接了一杯热水，暖暖的。"]}
+  magazine_rack: {label: 翻杂志, anim: read, minutes: 8, effects: {fun: 5}, lines: ["翻到一篇星湾美食探店。", "杂志封面是今年最火的乐队。"]}
+  book_cart: {label: 看看还书车, anim: idle, lines: ["还书车上有一本你一直想看的书。"]}
+  easel: {label: 画两笔, anim: work, minutes: 15, effects: {fun: 10}, skill: {art: 0.01}, lines: ["在画布上涂了一片星湾的海。"]}
+  globe: {label: 转转地球仪, anim: idle, effects: {fun: 2}, skill: {knowledge: 0.002}, lines: ["地球仪转了几圈，停在一个你没去过的国家。"]}
+  display_case: {label: 看看展示柜, anim: idle, lines: ["柜子里的东西在灯下闪闪发亮。"]}
+  cake_display: {label: 看看甜品, anim: idle, effects: {fun: 2}, lines: ["今天的草莓蛋糕看起来很新鲜。", "提拉米苏只剩最后一块了。"]}
+  mannequin: {label: 看看搭配, anim: idle, lines: ["模特身上这套搭配挺好看。"]}
+  fitting_room: {label: 进试衣间, anim: idle, minutes: 5, effects: {fun: 4}, lines: ["试了一件，镜子里的自己还不错。"]}
+  shoe_rack: {label: 看看鞋, anim: idle, lines: ["这双鞋的颜色很特别。"]}
+  oden: {label: 挑几串关东煮, anim: idle, effects: {hunger: 10}, lines: ["萝卜炖得软烂入味。"]}
+  hotdog: {label: 看看热狗, anim: idle, lines: ["热狗机里转着几根香肠。"]}
+  scale: {label: 称一称, anim: idle, lines: ["秤上的数字跳了几下。"]}
+  bp_monitor: {label: 量个血压, anim: sit, minutes: 3, effects: {health: 1}, lines: ["血压正常，挺好。"]}
+  yoga_mats: {label: 做做拉伸, anim: workout, minutes: 15, effects: {energy: -3, fun: 6, health: 2}, skill: {sports: 0.005}}
+  ball_rack: {label: 拿个健身球, anim: workout, minutes: 10, effects: {fun: 4, health: 1}}
+  speaker: {label: 听听音乐, anim: idle, effects: {fun: 4}, lines: ["音箱里放着一首老歌。", "低音震得胸口发麻。"]}
+  camera_rig: {label: 看看摄像机, anim: idle, lines: ["取景器里是空荡荡的演播台。"]}
+  holo_table: {label: 操作全息桌, anim: work, minutes: 10, effects: {fun: 8}, skill: {knowledge: 0.006}, lines: ["全息投影里旋转着星湾的城市模型。"]}
+  robot_bench: {label: 摆弄机器人, anim: work, minutes: 15, effects: {fun: 10}, skill: {logic: 0.008}, lines: ["小机器人眨了眨眼，冲你挥手。"]}
+  control_desk: {label: 看看控制台, anim: type, lines: ["屏幕上滚动着一行行数据。"]}
+  server_rack: {label: 看看机柜, anim: idle, lines: ["机柜里的指示灯一闪一闪，风扇嗡嗡响。"]}
+  grow_rack: {label: 看看种植架, anim: idle, lines: ["紫红色的补光灯下，生菜长得正好。"]}
+  pod_seat: {label: 坐进胶囊座, seat: true, anim: sit, lines: ["胶囊座椅自动调整了角度。"]}
+  bean_bag: {label: 陷进懒人沙发, seat: true, anim: sit, effects: {energy: 2, fun: 2}, lines: ["整个人都陷了进去。"]}
+  capsule_bed: {label: 躺进休息舱, seat: true, anim: sleep, minutes: 30, effects: {energy: 14}}
+  reactor_core: {label: 看看聚变核心, anim: idle, effects: {fun: 4}, lines: ["蓝色的等离子体在环里缓缓流动。"]}
+  drone_dock: {label: 看看无人机, anim: idle, lines: ["一架无人机正在充电，螺旋桨慢慢转着。"]}
+  ticket_gate: {label: 刷卡通过, anim: idle, lines: ["嘀——闸机开了。"]}
+  planter_box: {label: 闻闻花草, anim: idle, effects: {fun: 3}, lines: ["薄荷的清香扑鼻而来。"]}
+  green_wall: {label: 看看绿植墙, anim: idle, effects: {fun: 2}, lines: ["整面墙都是活的植物，空气都清新了。"]}
+  chalk_menu: {label: 看看小黑板, anim: idle, lines: ["小黑板上写着今日推荐，还画了一只猫。"]}
+  promo_stand: {label: 看看促销, anim: idle, lines: ["促销牌上写着「满 50 减 10」。"]}
+  parcel_pile: {label: 找找你的包裹, anim: work, lines: ["翻了半天，没找到你的名字。", "找到一个写着你名字的小盒子——哦，是隔壁同名的。"]}
+  xray_box: {label: 看看灯箱, anim: idle, lines: ["灯箱上夹着一张胸片。"]}
+  iv_stand: {label: 看看输液架, anim: idle, lines: ["输液瓶里的药水一滴一滴地落下。"]}
+  wheelchair: {label: 看看轮椅, anim: idle, lines: ["轮椅擦得很干净，随时待命。"]}
+  file_cabinet: {label: 翻翻档案柜, anim: work, lines: ["档案按年份整整齐齐地排着。"]}
+  kid_drawings: {label: 看看孩子们的画, anim: idle, effects: {fun: 4}, lines: ["一幅画上写着「我的妈妈」，画得歪歪扭扭，很可爱。"]}
+  sticky_wall: {label: 看看便利贴墙, anim: idle, lines: ["便利贴上写满了点子：「做一个会聊天的小镇」。"]}
+  schedule_board: {label: 看课程 / 排班表, anim: idle, lines: ["表格排得满满当当。"]}
+  fruit_bowl: {label: 拿个水果, anim: idle, effects: {hunger: 6}, lines: ["拿了个苹果，脆甜。"]}
+  laptop: {label: 看看电脑, anim: type, lines: ["屏幕上开着一份没写完的文档。"]}
+
+# 迎宾语与 NPC 闲聊（按设施类型；default 为兜底）
+greet:
+  default: ["欢迎光临！", "您好，随便看看～"]
+  # 住宅：没有迎宾语（空列表 = 不打招呼）
+  cafe: ["欢迎光临！今天想喝点什么？", "嗨，里面有空位哦～"]
+  milk_tea: ["欢迎光临～今天第二杯半价！"]
+  restaurant: ["欢迎光临！几位？里边请～", "您好，这边有空桌！"]
+  bar: ["晚上好，来杯什么？"]
+  supermarket: ["欢迎光临，今天水果特价！"]
+  convenience: ["欢迎光临～"]
+  boutique: ["欢迎光临，新款刚到，随便试！"]
+  school: ["同学你好！快上课了哦。"]
+  library: ["（小声）欢迎，请保持安静。"]
+  gym: ["来啦！今天练哪儿？"]
+  clinic: ["您好，请先挂号。"]
+  hospital: ["您好，请问哪里不舒服？"]
+  bank: ["您好，请取号。"]
+  cityhall: ["您好，请问办理什么业务？"]
+  theater: ["欢迎，演出马上开始！"]
+  barber: ["来啦，剪头发？"]
+  office: ["早，来得挺早嘛。"]
+  pharmacy: ["您好，需要什么药？可以先量个血压。"]
+  market: ["新鲜的菜嘞，刚到的！", "看看吧，便宜卖！"]
+  express: ["取件报一下手机尾号～", "寄快递？这边称重。"]
+  gas_station: ["欢迎光临，加油还是充电？"]
+  car_dealer: ["欢迎，今天有试驾活动！"]
+  incubator: ["欢迎来到孵化器，找哪个团队？"]
+  news: ["这边在录节目，小声点哦～"]
+  community: ["来啦，今天有棋局，要不要来一盘？"]
+  police: ["您好，有什么需要帮助的吗？"]
+  fire_station: ["您好，需要帮忙吗？"]
+  kindergarten: ["您好，来接小朋友吗？"]
+  apartment: []
+  house: []
+  robot_cafe: ["（机械音）欢迎光临，请扫码点单。"]
+  vertical_farm: ["欢迎，今天的生菜刚采摘！"]
+  innovation_hub: ["欢迎，这里是创新中心。"]
+  ai_lab: ["（小声）实验进行中，请勿触碰设备。"]
+  maglev_station: ["磁悬浮列车即将进站，请做好准备。"]
+  space_port: ["欢迎来到星港，请前往安检。"]
+chatter:
+  default: ["最近天气不错。", "听说镇上又要开新店了。", "你看新闻了吗？", "周末去哪儿玩？", "哈哈哈，真的假的！"]
+  cafe: ["这家拿铁真不错。", "我每天都来这儿办公。", "蛋糕是今天新烤的吗？"]
+  restaurant: ["这个菜好下饭！", "老板，再来碗米饭！", "下次还来这家。"]
+  bar: ["干杯！", "今天累死了，喝一杯。", "这首歌我喜欢。"]
+  school: ["作业写完了吗？", "下节课是体育！", "老师来了，快坐好！"]
+  library: ["（翻书声）", "这本书借到了！"]
+  gym: ["再来一组！", "今天练腿。", "教练说我进步了。"]
+  clinic: ["排了好久的队。", "医生人挺好的。"]
+  office: ["这个方案下午要交。", "开会开会。", "咖啡续命中……"]
+  supermarket: ["鸡蛋在哪儿？", "今天打折的东西真多。", "购物车轮子又卡住了。"]
+  milk_tea: ["少冰半糖！", "这杯是我的吗？", "第二杯半价，要不要一起？"]
+  convenience: ["关东煮还有萝卜吗？", "帮我加热一下便当。"]
+  market: ["这个番茄怎么卖？", "老板，再便宜点嘛！", "给我挑两斤。"]
+  boutique: ["这件有没有大一码？", "你觉得这个颜色适合我吗？"]
+  pharmacy: ["医生说一天吃三次。", "有没有治咳嗽的？"]
+  bank: ["前面还有几个号？", "这个表怎么填？"]
+  barber: ["两边剪短一点。", "上次剪的挺满意。"]
+  express: ["我的快递到了没？", "这箱子好沉。"]
+  hospital: ["挂的是几号诊室？", "护士，我的号到了吗？"]
+  kindergarten: ["我不要午睡！", "老师，他抢我积木！", "我画了一只大恐龙！"]
+  community: ["将军！", "这步棋你肯定没想到。", "今天社区有义诊。"]
+  cityhall: ["这个手续要跑几个窗口？", "议事会什么时候开？"]
+  theater: ["嘘——要开始了。", "这场戏我等了好久。"]
+  incubator: ["这个功能下周上线。", "融资谈得怎么样了？", "再改一版！"]
+  news: ["稿子几点截稿？", "这条新闻要核实一下。"]
+  police: ["我的钱包找到了吗？", "来登记一下。"]
+  fire_station: ["装备检查完毕。", "今天挺太平。"]
+  robot_cafe: ["这咖啡是机器人拉的花！", "它刚才冲我眨眼了。"]
+  ai_lab: ["模型又收敛了。", "这批数据有点问题。"]
+  vertical_farm: ["这生菜是今天采的？", "补光灯的颜色好奇特。"]
+  space_port: ["下一班飞船几点？", "第一次坐，好紧张。"]
+
+# NPC 身份（大模型扮演用）：role → 身份说明
+roles:
+  staff: {cafe: 咖啡师, milk_tea: 奶茶店员, restaurant: 服务员, bar: 调酒师, supermarket: 理货员, convenience: 店员, boutique: 导购,
+          school: 老师, library: 图书管理员, gym: 健身教练, clinic: 护士, hospital: 医生, bank: 柜员, cityhall: 办事员, theater: 检票员,
+          barber: 理发师, pharmacy: 药剂师, market: 摊主, express: 快递员, gas_station: 收银员, car_dealer: 汽车销售, police: 民警,
+          fire_station: 消防员, kindergarten: 幼师, community: 社工, news: 编辑, office: 前台, incubator: 创业者, robot_cafe: 机器人店长,
+          vertical_farm: 种植员, innovation_hub: 研究员, ai_lab: 研究员, maglev_station: 站务员, space_port: 地勤, drone_port: 调度员,
+          fusion_plant: 工程师, sky_garden: 园艺师, holo_theater: 检票员, eco_tower: 管家, default: 店员}
+  guest: 顾客
+  worker: 员工
+  student: 学生
+  kid: 小朋友
+  patient: 候诊的病人

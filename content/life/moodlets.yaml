@@ -1,0 +1,112 @@
+# 情绪加成（v9，对标《模拟人生》Moodlet）：每件事留下一个带时限的情绪加成，叠加得到当下心情。
+# power：-30 ~ +30；minutes：持续时长（游戏分钟）；stack：同一类型最多叠加几层
+moodlets:
+  good_meal:     {icon: "😋", name: 美味的一餐,   power: 8,   minutes: 240, text: 刚吃了一顿好的}
+  great_meal:    {icon: "🤤", name: 人间美味,     power: 14,  minutes: 300, text: 这顿饭太好吃了}
+  coffee:        {icon: "☕", name: 咖啡提神,     power: 5,   minutes: 180, text: 咖啡因让人精神百倍}
+  bath:          {icon: "🛁", name: 舒服的热水澡, power: 10,  minutes: 240, text: 泡完澡浑身轻松}
+  swim:          {icon: "🏊", name: 畅快游泳,     power: 12,  minutes: 240, text: 在自家泳池游了个痛快}
+  good_chat:     {icon: "💬", name: 愉快的聊天,   power: 6,   minutes: 180, stack: 3, text: 和人聊得很开心}
+  deep_talk:     {icon: "💞", name: 知心话,       power: 12,  minutes: 360, text: 和挚友说了掏心窝的话}
+  compliment:    {icon: "✨", name: 被夸奖了,     power: 8,   minutes: 240, text: 有人夸我}
+  gift:          {icon: "🎁", name: 收到礼物,     power: 12,  minutes: 480, text: 收到了一份心意}
+  show:          {icon: "🎭", name: 精彩的演出,   power: 12,  minutes: 360, text: 刚看完一场好演出}
+  workout:       {icon: "💪", name: 运动后的畅快, power: 10,  minutes: 240, text: 出了一身汗，状态很好}
+  learned:       {icon: "📚", name: 学到新东西,   power: 8,   minutes: 300, text: 今天又学到了新知识}
+  promoted:      {icon: "🎉", name: 升职啦,       power: 25,  minutes: 1440, text: 事业更上一层楼}
+  level_up:      {icon: "⭐", name: 技能提升,     power: 10,  minutes: 480, text: 感觉自己又进步了}
+  achievement:   {icon: "🏅", name: 小有成就,     power: 10,  minutes: 480, text: 刚达成了一个成就}
+  new_friend:    {icon: "🤝", name: 交到新朋友,   power: 12,  minutes: 720, text: 认识了一个投缘的人}
+  heart_event:   {icon: "💗", name: 心动时刻,     power: 20,  minutes: 1440, text: 和 TA 之间发生了难忘的事}
+  birthday:      {icon: "🎂", name: 生日快乐,     power: 22,  minutes: 1440, text: 今天是生日}
+  letter:        {icon: "💌", name: 收到来信,     power: 10,  minutes: 600, text: 有人写信给我}
+  luxury_home:   {icon: "🏡", name: 住得舒心,     power: 8,   minutes: 1440, text: 家里宽敞又漂亮}
+  new_era:       {icon: "🌆", name: 城市在进步,   power: 10,  minutes: 1440, text: 星湾迈入了新纪元}
+  nature:        {icon: "🌳", name: 亲近自然,     power: 8,   minutes: 240, text: 在公园 / 动物园放松了一下}
+  photo:         {icon: "📸", name: 好照片,       power: 6,   minutes: 240, text: 拍到了一张好照片}
+  fish:          {icon: "🎣", name: 上钩了！,     power: 8,   minutes: 240, text: 钓到了鱼}
+  # v11 节奏导演：安静时刻 / 小惊喜
+  sunset:       {icon: "🌅", name: 星湾的黄昏,   power: 8,   minutes: 240, text: 看了一场很美的日落}
+  rainbow:      {icon: "🌈", name: 雨后彩虹,     power: 10,  minutes: 300, text: 雨停后看到了彩虹}
+  lucky_find:   {icon: "🪙", name: 小小的好运,   power: 6,   minutes: 240, text: 捡到了一枚旧硬币}
+  cute_moment:  {icon: "🐈", name: 被猫咪蹭了,   power: 6,   minutes: 180, text: 一只橘猫蹭了蹭我}
+  cozy:         {icon: "🥐", name: 面包的香气,   power: 5,   minutes: 180, text: 闻到了刚出炉的面包香}
+  warm_heart:   {icon: "🖍", name: 暖心的小事,   power: 8,   minutes: 300, text: 收到一张小朋友的画}
+  win_game:      {icon: "🏆", name: 赢了一局,     power: 8,   minutes: 180, text: 棋逢对手，险胜}
+  # 负面
+  hungry:        {icon: "😣", name: 饿肚子,       power: -10, minutes: 60, text: 肚子咕咕叫}
+  tired:         {icon: "😪", name: 困倦,         power: -10, minutes: 60, text: 没睡好，眼皮打架}
+  lonely:        {icon: "😔", name: 孤单,         power: -8,  minutes: 60, text: 好久没和人说话了}
+  dirty:         {icon: "🤢", name: 不太干净,     power: -6,  minutes: 60, text: 该洗个澡了}
+  wet:           {icon: "🌧", name: 淋湿了,       power: -8,  minutes: 120, text: 没带伞被雨淋了}
+  argued:        {icon: "😠", name: 吵了一架,     power: -15, minutes: 480, text: 和人发生了争执}
+  rejected:      {icon: "💔", name: 被拒绝了,     power: -20, minutes: 1440, text: 表白被拒}
+  fined:         {icon: "🚨", name: 被罚款,       power: -10, minutes: 360, text: 收到一张罚单}
+  broke:         {icon: "💸", name: 手头紧,       power: -12, minutes: 60, text: 钱包快见底了}
+
+# 行动 / 事件 → 情绪加成（服务器钩子按这张表自动发放）
+triggers:
+  action:           # 完成某个行动（brain.finish / 服务流程 / 家具交互）
+    eat_out: good_meal
+    cook: good_meal
+    coffee: coffee
+    shower: bath
+    swim: swim
+    movie: show
+    workout: workout
+    jog: workout
+    read: learned
+    study: learned
+    walk_park: nature
+    visit_zoo: nature
+    sunbathe: nature
+  service:          # 完成服务流程
+    dine_in: great_meal
+    cafe_order: coffee
+    bar_drink: good_chat
+    gym_session: workout
+    attend_class: learned
+    library_read: learned
+    theater_show: show
+  track:            # 成长系统触发器
+    talk: good_chat
+    gift: gift
+    "win:chess": win_game
+    "win:pingpong": win_game
+    fish: fish
+    photo_landmark: photo
+
+# 心情档位（总分）
+levels:
+  - {min: 25,  name: 开心, icon: "😄", color: "#6fd08a"}
+  - {min: 0,   name: 平常, icon: "🙂", color: "#9fc6e0"}
+  - {min: -20, name: 不开心, icon: "😕", color: "#f0b040"}
+  - {min: -999, name: 崩溃, icon: "😫", color: "#f05050"}
+
+# 技能中文名（等级 1~10）
+skills:
+  knowledge: 学识
+  sports: 运动
+  cooking: 厨艺
+  art: 艺术
+  logic: 逻辑
+  business: 经营
+  tech: 科技
+  social: 社交
+  fishing: 钓鱼
+  craft: 手工
+  speech: 口才
+  programming: 编程
+  medicine: 医术
+  media: 传媒
+  teaching: 教学
+  investigation: 调查
+
+# 心形等级：每 10 好感一颗心；这些心数触发心动事件
+heart_events: [2, 4, 6, 8, 10]
+
+# 图鉴
+collections:
+  fish: [鲫鱼, 鲤鱼, 草鱼, 鲈鱼, 银鳞星湾鱼, 旧靴子]
+  landmarks: [钟楼, 星湾大桥, 摩天轮, 城门, 灯塔]
+  food: [红烧肉, 鱼香肉丝, 麻婆豆腐, 清蒸鲈鱼, 番茄炒蛋, 酸菜鱼, 玉米排骨汤, 拿铁, 美式, 卡布奇诺, 珍珠奶茶, 抹茶拿铁, 可颂, 芝士蛋糕, 三明治, 莫吉托, 星湾落日]

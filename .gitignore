@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+server/.venv/
+server/.env
+settings.json
+server/data/
+.pytest_cache/
+
+# Godot
+client/.godot/
+client/export/
+*.import.tmp
+# v11 工具产物
+shots/
+dist/
+build/
+
+# v26：原始资产（大文件，不进仓库；由 tools/fetch_assets.py 重新下载）
+assets_src/
+# 根目录临时压缩包
+/11.zip
+
+# IDE / local tools
+.kiro/
+.worktrees/
+.vscode/
+.idea/

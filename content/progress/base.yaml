@@ -1,0 +1,119 @@
+# 成长系统（v5）：新手引导 / 成就 / 每日目标 / 等级
+# 触发器 trigger（事件计数）：
+#   talk        和居民说话（每轮）          service:<id>  完成某个服务流程（service:* 任意）
+#   enter       进入建筑内部                 buy           购买商品 / 付款
+#   ride:<mode> 乘坐交通（bus/taxi/bike）    item:<id>     使用某个物品（item:* 任意）
+#   work        上班 / 工位干活              photo_landmark 拍到新地标
+#   fish        钓到鱼                       gift          送礼
+#   quiz_perfect 小测全对                    phone         打开手机
+#   move        走动（米）
+# 条件 state（状态判定，每小时检查一次）：
+#   money>=N  friends>=N（好感>40 的人数）  best_friend  dating  married  level>=N  skill:<名>>=N
+#   landmarks>=N  places>=N（进入过的不同建筑数）  job  house  car  bike
+
+levels:
+  xp_base: 100          # 升到 2 级需要 100 经验，之后每级 ×1.35
+  xp_growth: 1.35
+  reward_per_level: 60  # 升级补贴（镇财政 → 玩家）
+  titles: [新来的, 街坊, 熟面孔, 小镇达人, 热心居民, 星湾名人, 镇上的传说, 星湾之光]
+
+xp:                     # 各触发器给的经验
+  talk: 3
+  prop: 2
+  npc_talk: 3
+  win: 10
+  enter: 4
+  service: 25
+  buy: 5
+  ride: 8
+  item: 6
+  work: 30
+  photo_landmark: 30
+  fish: 12
+  gift: 10
+  quiz_perfect: 30
+  phone: 2
+
+tutorial:
+  - {id: t_move, title: 走一走, text: "用 WASD 移动，按住鼠标右键转动视角，按住 Shift 奔跑。", trigger: move, count: 25, reward: {xp: 10}}
+  - {id: t_talk, title: 打个招呼, text: "靠近一位居民按 E，跟 TA 聊几句。可以直接打字，每个人都由大模型驱动。", trigger: talk, count: 2, reward: {xp: 20}}
+  - {id: t_enter, title: 走进一家店, text: "走到建筑门口按 E 进入室内。", trigger: enter, count: 1, reward: {xp: 15}}
+  - {id: t_eat, title: 吃顿好的, text: "去咖啡馆或餐馆，对着柜台或餐桌按 E，点一份吃的。", trigger: "service:cafe_order|dine_in", count: 1, reward: {xp: 30, money: 30}}
+  - {id: t_shop, title: 采购, text: "去超市或便利店推车购物，买一件东西（比如雨伞）。", trigger: "service:shop_cart", count: 1, reward: {xp: 25}}
+  - {id: t_ride, title: 出门看看, text: "按 J 打开出行面板，坐一次公交、打车或骑共享单车。", trigger: ride, count: 1, reward: {xp: 30}}
+  - {id: t_work, title: 找份工作, text: "去办公楼、商店应聘，或者在自己的单位上班一次。", trigger: work, count: 1, reward: {xp: 40, money: 50}}
+  - {id: t_phone, title: 小镇生活, text: "按 P 打开手机，看看消息和日程。你已经是星湾镇的一员了！", trigger: phone, count: 1, reward: {xp: 30}}
+
+achievements:
+  # 社交
+  - {id: a_first_words, cat: 社交, icon: "💬", name: 初来乍到, desc: 第一次和居民说话, trigger: talk, count: 1}
+  - {id: a_chatter, cat: 社交, icon: "🗣", name: 话匣子, desc: 和居民聊天 50 轮, trigger: talk, count: 50}
+  - {id: a_friends3, cat: 社交, icon: "🤝", name: 交到朋友, desc: 有 3 位好感超过 40 的朋友, state: "friends>=3"}
+  - {id: a_friends10, cat: 社交, icon: "🎉", name: 人缘王, desc: 有 10 位好感超过 40 的朋友, state: "friends>=10"}
+  - {id: a_best, cat: 社交, icon: "💛", name: 挚友, desc: 和某人好感超过 80, state: best_friend}
+  - {id: a_love, cat: 社交, icon: "💕", name: 心动, desc: 开始一段恋爱, state: dating}
+  - {id: a_marry, cat: 社交, icon: "💍", name: 执子之手, desc: 结婚, state: married}
+  - {id: a_gift, cat: 社交, icon: "🎁", name: 礼轻情意重, desc: 送出 5 次礼物, trigger: gift, count: 5}
+  # 美食
+  - {id: a_foodie, cat: 美食, icon: "🍜", name: 吃货, desc: 堂食 5 次, trigger: "service:dine_in", count: 5}
+  - {id: a_coffee, cat: 美食, icon: "☕", name: 咖啡续命, desc: 点咖啡 10 次, trigger: "service:cafe_order", count: 10}
+  - {id: a_bar, cat: 美食, icon: "🍸", name: 夜猫子, desc: 在酒吧喝一杯, trigger: "service:bar_drink", count: 1}
+  # 探索
+  - {id: a_explorer5, cat: 探索, icon: "🧭", name: 串门, desc: 进入 5 栋不同的建筑, state: "places>=5"}
+  - {id: a_explorer15, cat: 探索, icon: "🗺", name: 活地图, desc: 进入 15 栋不同的建筑, state: "places>=15"}
+  - {id: a_bus, cat: 探索, icon: "🚌", name: 公交达人, desc: 坐 5 次公交, trigger: "ride:bus", count: 5}
+  - {id: a_taxi, cat: 探索, icon: "🚕", name: 打个车, desc: 第一次打车, trigger: "ride:taxi", count: 1}
+  - {id: a_bike, cat: 探索, icon: "🚲", name: 两个轮子, desc: 骑行 3 次, trigger: "ride:bike", count: 3}
+  - {id: a_photo, cat: 探索, icon: "📸", name: 地标收集者, desc: 拍到 3 个地标, state: "landmarks>=3"}
+  - {id: a_photo_all, cat: 探索, icon: "🏆", name: 星湾摄影师, desc: 拍到全部 5 个地标, state: "landmarks>=5"}
+  # 事业
+  - {id: a_job, cat: 事业, icon: "💼", name: 打工人, desc: 找到一份工作, state: job}
+  - {id: a_work10, cat: 事业, icon: "⏰", name: 全勤, desc: 上班 10 次, trigger: work, count: 10}
+  - {id: a_rich, cat: 事业, icon: "💰", name: 小有积蓄, desc: 现金 + 存款达到 5000, state: "money>=5000"}
+  - {id: a_rich2, cat: 事业, icon: "💎", name: 富甲一方, desc: 现金 + 存款达到 30000, state: "money>=30000"}
+  - {id: a_house, cat: 事业, icon: "🏠", name: 有房一族, desc: 买下自己的房子, state: house}
+  # 生活
+  - {id: a_student, cat: 生活, icon: "📚", name: 好学生, desc: 课堂小测全对, trigger: quiz_perfect, count: 1}
+  - {id: a_gym, cat: 生活, icon: "💪", name: 自律, desc: 健身 5 次, trigger: "service:gym_session", count: 5}
+  - {id: a_doctor, cat: 生活, icon: "🩺", name: 健康第一, desc: 去看一次医生, trigger: "service:clinic_visit", count: 1}
+  - {id: a_fish, cat: 生活, icon: "🎣", name: 钓鱼佬, desc: 钓到 5 条鱼, trigger: fish, count: 5}
+  - {id: a_theater, cat: 生活, icon: "🎭", name: 文艺青年, desc: 看一场演出, trigger: "service:theater_show", count: 1}
+  - {id: a_car, cat: 生活, icon: "🚗", name: 有车了, desc: 拥有一辆车, state: car}
+  - {id: a_level5, cat: 生活, icon: "⭐", name: 小镇达人, desc: 达到 5 级, state: "level>=5"}
+  # 室内（v6）
+  - {id: a_piano, cat: 生活, icon: "🎹", name: 钢琴家, desc: 弹 5 次钢琴, trigger: "prop:piano", count: 5}
+  - {id: a_chess, cat: 生活, icon: "♟", name: 棋逢对手, desc: 下棋赢 3 局, trigger: "win:chess", count: 3}
+  - {id: a_pingpong, cat: 生活, icon: "🏓", name: 乒乓高手, desc: 打乒乓赢 3 局, trigger: "win:pingpong", count: 3}
+  - {id: a_regular, cat: 社交, icon: "🙋", name: 店里的熟客, desc: 和店员、顾客聊 20 次, trigger: npc_talk, count: 20}
+  - {id: a_bookworm, cat: 探索, icon: "📖", name: 书虫, desc: 翻书 10 次, trigger: "prop:bookshelf", count: 10}
+  - {id: a_curious, cat: 探索, icon: "✋", name: 好奇宝宝, desc: 摆弄室内物品 30 次, trigger: prop, count: 30}
+  # v8：城市进化
+  - {id: a_planner, cat: 事业, icon: "🏙", name: 城市献策者, desc: 向城市规划院提交 3 条建议, trigger: suggest, count: 3}
+  - {id: a_builder, cat: 事业, icon: "🏗", name: 见证者, desc: 见证 5 座新建筑竣工, trigger: build_done, count: 5}
+
+daily:
+  count: 3
+  bonus: {xp: 60, money: 40}
+  pool:
+    - {id: d_talk5, text: 和居民聊 5 轮, trigger: talk, count: 5, reward: {xp: 20}}
+    - {id: d_talk10, text: 和居民聊 10 轮, trigger: talk, count: 10, reward: {xp: 35}, min_level: 3}
+    - {id: d_eat, text: 在外面吃一顿（餐馆 / 咖啡馆）, trigger: "service:dine_in|cafe_order", count: 1, reward: {xp: 25}}
+    - {id: d_shop, text: 去超市采购一次, trigger: "service:shop_cart", count: 1, reward: {xp: 20}}
+    - {id: d_work, text: 上一次班, trigger: work, count: 1, reward: {xp: 30, money: 20}}
+    - {id: d_ride, text: 坐一次公共交通, trigger: "ride:bus|taxi", count: 1, reward: {xp: 20}}
+    - {id: d_bike, text: 骑一次车, trigger: "ride:bike", count: 1, reward: {xp: 20}}
+    - {id: d_class, text: 去学校上一节课, trigger: "service:attend_class", count: 1, reward: {xp: 35}, min_level: 2}
+    - {id: d_gym, text: 去健身房练一次, trigger: "service:gym_session", count: 1, reward: {xp: 30}}
+    - {id: d_read, text: 去图书馆读一本书, trigger: "service:library_read", count: 1, reward: {xp: 30}}
+    - {id: d_places, text: 进入 3 栋建筑, trigger: enter, count: 3, reward: {xp: 20}}
+    - {id: d_item, text: 使用一次工具（钓鱼 / 拍照 / 打球……）, trigger: "item:*", count: 1, reward: {xp: 20}, min_level: 2}
+    - {id: d_gift, text: 给朋友送一份礼物, trigger: gift, count: 1, reward: {xp: 30}, min_level: 3}
+    - {id: d_npc, text: 和店员或顾客聊 3 次, trigger: npc_talk, count: 3, reward: {xp: 25}}
+    - {id: d_props, text: 在室内摆弄 3 件物品, trigger: prop, count: 3, reward: {xp: 20}}
+
+# 关系里程碑：好感跨过阈值时 NPC 主动发消息
+milestones:
+  - {at: 25, tag: 熟人, text: "和你聊天挺开心的，以后常来找我玩呀！"}
+  - {at: 45, tag: 朋友, text: "说真的，我觉得我们已经是朋友了。有空一起吃饭？"}
+  - {at: 70, tag: 好友, text: "有你这样的朋友真好。有什么事随时找我！"}
+  - {at: 88, tag: 挚友, text: "认识你是我来星湾镇最幸运的事。"}

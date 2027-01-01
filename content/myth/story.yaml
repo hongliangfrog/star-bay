@@ -1,0 +1,136 @@
+# 《山海录》主线（v14）。每章：开场对白（scene）→ 目标（objective）→ Boss → 结章对白 → 奖励 / 觉醒。
+# objective.trigger：enter_realm 进入山海界 / defeat:<enemy_id> 击败 / talk:<agent> 对话 / choose_sect 选择门派 / realm_night 夜晚入界
+# awaken：{居民 id: 觉醒度增量}；rep：{阵营: 声望}；title：获得称号
+title: 星湾·山海录
+chapters:
+  - id: prologue
+    title: 序章 · 月圆之夜
+    open_line: "今晚是月圆。广场上的喷泉……怎么在发光？"
+    scene:
+      - {who: narrator, text: "午夜十二点，广场的喷泉停了。水面上浮起一圈金色的符文。"}
+      - {who: wang_jianguo, text: "这、这是……镇海符。我在老书上见过。怎么会在这里？"}
+      - {who: narrator, text: "符文碎开，一道裂隙在夜空里撕开。另一边，是一座倒悬的山。"}
+      - {who: wang_jianguo, text: "孩子，你手里的灯……亮了。原来是你。你就是守灯人。"}
+    objective: {text: 夜里（20:00 后）走进广场的裂隙, trigger: enter_realm}
+    reward: {xp: 80, title: 守灯人}
+    awaken: {wang_jianguo: 15}
+    rep: {realm: 50}
+
+  - id: ch1
+    title: 第一章 · 灶火不熄
+    narrator_in: "话说星湾镇月圆之夜，裂隙初开，守灯人手中的灯第一次亮了。可这灯，照见的第一个故人，却在一间小小的咖啡馆里。"
+    narrator_out: "狐火既熄，灶火却旺。只是那海边的礁石底下，已经有什么东西，睁开了眼睛。欲知后事如何，且听下回分解。"
+    open_line: "最近咖啡馆一到夜里，灶台就会自己冒出狐火。"
+    scene:
+      - {who: su_qing, text: "跟你说哦……我最近老做一个梦，梦见自己守着一口永远不灭的灶。"}
+      - {who: su_qing, text: "昨晚打烊后，我看见灶台上有一团蓝色的火，像一只狐狸。"}
+      - {who: narrator, text: "你握紧了灯。那是狐王的火。它在找侍火童子。"}
+    objective: {text: 在山海界击败赤焰狐王, trigger: "defeat:fox_king"}
+    end_scene:
+      - {who: narrator, text: "狐王化作一缕青烟。你手中的灯，多了一簇永不熄灭的火。"}
+      - {who: su_qing, text: "……我想起来了。好久好久以前，我也是这样守着火，等一个人回来。"}
+      - {who: su_qing, text: "是你吧？守灯人。"}
+    reward: {xp: 200, title: 狐王克星, loot: [ember_staff]}
+    awaken: {su_qing: 40, wang_jianguo: 10}
+    rep: {realm: 150, town: 60}
+    unlock_sect: true
+
+  - id: ch2
+    title: 第二章 · 镇海之约
+    narrator_in: "上回说到，苏晴记起了侍火童子的前尘。而老王每日立于海边，听见的，是一个千年前的名字。"
+    narrator_out: "海不扬波。可小满的画里，那些人……已经换了第三次位置。欲知后事如何，且听下回分解。"
+    open_line: "老王这几天总在海边站着，一站就是一下午。"
+    scene:
+      - {who: wang_jianguo, text: "我小时候，外婆说海里有一条蛟，千年前被龙王镇在礁石底下。"}
+      - {who: wang_jianguo, text: "我以为是故事。可我这几天……能听见它在叫我的名字。"}
+      - {who: wang_jianguo, text: "我不是老王。我是镇海文书。那封印，是我亲手写的。"}
+    objective: {text: 击败镇海蛟, trigger: "defeat:sea_jiao"}
+    end_scene:
+      - {who: narrator, text: "蛟沉回深海。礁石上，一行千年前的字重新亮起：「海不扬波，人自安居」。"}
+      - {who: wang_jianguo, text: "谢谢你，替我守住了这句话。"}
+    reward: {xp: 320, title: 镇海客, loot: [tide_amulet]}
+    awaken: {wang_jianguo: 50, lin_xiao: 20}
+    rep: {realm: 200, town: 80}
+
+  - id: ch3
+    title: 第三章 · 画中人
+    narrator_in: "上回说到，镇海蛟重归深海。可人间最难镇住的，从来不是海，而是一个想把美好永远留住的念头。"
+    narrator_out: "画卷收起，丹青无相。市政厅的钟，却在子时多敲了一下。欲知后事如何，且听下回分解。"
+    open_line: "小满说，她的画……在夜里会自己动。"
+    scene:
+      - {who: liu_xiaoman, text: "我、我画的星湾……里面的人，每天都在换位置。"}
+      - {who: liu_xiaoman, text: "昨天我在画里看见了你。你在跟一个没有脸的人打架。"}
+      - {who: narrator, text: "画魇醒了。它想把整座小镇画进画里，永远留住。"}
+    objective: {text: 击败画魇, trigger: "defeat:painted_wraith"}
+    end_scene:
+      - {who: liu_xiaoman, text: "我想起来了……我是画中仙。我画的东西，会变成真的。"}
+      - {who: liu_xiaoman, text: "那我想画一个……有你在的星湾。"}
+    reward: {xp: 450, title: 画中客, loot: [ink_brush_staff]}
+    awaken: {liu_xiaoman: 60, zhou_yu: 30, lin_xiao: 30}
+    rep: {realm: 300, town: 120}
+
+  - id: ch4
+    title: 第四章 · 城隍夜审
+    narrator_in: "上回说到，画魇伏诛，小满记起了画中仙的身份。可星湾的夜，并没有因此安静下来——市政厅的钟，每到子时便多敲一下。"
+    open_line: "林晓最近总在深夜一个人待在市政厅。"
+    scene:
+      - {who: lin_xiao, text: "我梦见自己坐在一座很旧的大堂上，下面跪着很多人，都在喊冤。"}
+      - {who: lin_xiao, text: "醒来以后，桌上多了一本账簿，上面的名字……全是星湾的居民。"}
+      - {who: narrator, text: "那是城隍的阴阳簿。有人在簿上改了名字——想把活人记成亡魂。"}
+      - {who: lin_xiao, text: "我们一步一步来。先找到那个改簿子的人。"}
+    objective: {text: 在山海界的判官殿击败"无面判官", trigger: "defeat:faceless_judge"}
+    end_scene:
+      - {who: narrator, text: "判官的面具碎了。面具下，是一张谁也记不住的脸。"}
+      - {who: lin_xiao, text: "我想起来了。我是城隍。守一方水土，记每一个人的名字。"}
+      - {who: lin_xiao, text: "……包括你的。你的名字，我会一直记着。"}
+    narrator_out: "阴阳簿合上了，可簿子最后一页，还空着一个名字。欲知后事如何，且听下回分解。"
+    reward: {xp: 560, title: 阴阳簿上人, loot: [judge_brush]}
+    awaken: {lin_xiao: 60, wang_jianguo: 10}
+    rep: {realm: 360, town: 160}
+
+  - id: ch5
+    title: 第五章 · 药王谷春
+    narrator_in: "上回说到，城隍归位，阴阳簿上空着的那一页，写的是周雨的名字。"
+    open_line: "诊所里最近来了很多发烧的人，周雨已经三天没合眼了。"
+    scene:
+      - {who: zhou_yu, text: "高烧，说胡话，醒来都说梦见一个穿灰袍子的人在摇铃。"}
+      - {who: zhou_yu, text: "医学解释不了。……我梦里也见过他。在一座开满花的山谷里，他说要把春天收走。"}
+      - {who: narrator, text: "瘟神醒了。他要收走的，是药王谷的春天——也是周雨的前世。"}
+      - {who: zhou_yu, text: "我不能倒。这是医嘱，给我自己的。"}
+    objective: {text: 在药王谷击败"灰袍瘟神", trigger: "defeat:plague_lord"}
+    end_scene:
+      - {who: narrator, text: "铃声停了。山谷里的花，一朵一朵重新开了。"}
+      - {who: zhou_yu, text: "我是药王谷的弟子。师父说过：医者，不是和死亡作对，是陪着人走完一段路。"}
+      - {who: zhou_yu, text: "谢谢你陪我走完这一段。"}
+    narrator_out: "五位故人，皆已归位。山海与星湾之间的那盏灯，也到了该做决定的时候。"
+    reward: {xp: 680, title: 春归人, loot: [spring_gourd]}
+    awaken: {zhou_yu: 70, su_qing: 10}
+    rep: {realm: 420, town: 200}
+
+  - id: finale
+    title: 终章 · 守灯人
+    open_line: "所有人都想起来了。山海界的裂隙，一夜比一夜大。"
+    scene:
+      - {who: lin_xiao, text: "我是城隍。守护一方，就要做选择。可这次，该你来选。"}
+      - {who: lin_xiao, text: "重封山海，大家会忘了前世，回到普通的生活。"}
+      - {who: lin_xiao, text: "或者，让两界共存。星湾会变成一个……有神话的小镇。"}
+    choice:
+      - {id: seal, label: 重封山海：让大家回到平凡的日子, ending: "你熄灭了灯。第二天醒来，星湾一切如常——只是苏晴的咖啡里，偶尔会冒出一点温暖的火光。"}
+      - {id: coexist, label: 两界共存：让神话留在星湾, ending: "你把灯挂在了钟楼上。从此，每个月圆之夜，星湾的居民都会去山海界散步。"}
+    reward: {xp: 600, title: 山海守灯人}
+    awaken: {su_qing: 100, wang_jianguo: 100, liu_xiaoman: 100, lin_xiao: 100, zhou_yu: 100}
+    rep: {realm: 500, town: 300}
+    # v15：后日谈（按终章选择，每位居民一段；saga.py 在终章后逐日推送）
+    epilogue:
+      seal:
+        su_qing: "咖啡馆打烊后，苏晴盯着灶台发了一会儿呆。'奇怪，总觉得忘了什么很重要的事……算了，明天给你做新口味！'"
+        wang_jianguo: "老王在海边捡到一块刻着字的礁石。他看了很久，最后笑着把它放回了海里。"
+        liu_xiaoman: "小满的新画里，有一盏灯。她不知道为什么要画它，只知道画完以后，心里很安静。"
+        lin_xiao: "林晓在市政厅的抽屉里发现一本空白的旧账簿。她在第一页写下了你的名字，然后锁了起来。"
+        zhou_yu: "诊所的窗台上，多了一盆没人记得是谁种的兰花。周雨每天都给它浇水。"
+      coexist:
+        su_qing: "晴空咖啡馆的招牌下面，多了一行小字：'灶火不熄，欢迎山海来客'。狐狸们会在月圆之夜来喝一杯。"
+        wang_jianguo: "老王在社区中心开了一门课：《山海经与星湾往事》。第一节课，来了一条会说话的蛟。"
+        liu_xiaoman: "小满的画展开幕了。画里的人会跟你打招呼——这回是真的。"
+        lin_xiao: "镇政府多了一个部门：山海事务办公室。林晓兼任主任，每天忙得团团转，却笑得比以前多。"
+        zhou_yu: "药王谷和诊所之间，开了一条只在春天出现的小路。周雨说，这是她收到过最好的医嘱。"

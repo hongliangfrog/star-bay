@@ -1,0 +1,95 @@
+# 世界配置：启用的系统（按 order 调度）与服务实现。
+# 关闭某个系统：从列表中删去（如纯净实验去掉 events / stabilizer）。
+# 新增系统：写一个继承 town.core.system.System 的类，在这里加一行 "模块:类名"。
+systems:
+  - town.systems.obstacles:ObstaclesSystem   # v82 客户端独有建筑障碍（寻路避让；置于最前，order=5）
+  - town.systems.adapters:EconomySystem
+  - town.systems.adapters:JobsSystem
+  - town.systems.adapters:PopulationSystem
+  - town.systems.adapters:SocietySystem
+  - town.systems.adapters:GovernanceSystem
+  - town.systems.adapters:MediaSystem
+  - town.systems.adapters:EventsSystem
+  - town.systems.vehicle:VehicleSystem
+  - town.systems.household:HouseholdSystem
+  - town.systems.player:PlayerSystem
+  - town.systems.wallet:WalletSystem          # v82 玩家钱包账本
+  - town.systems.gigs:GigSystem               # v82 零工
+  - town.systems.homestead:HomesteadSystem    # v82 家具与家
+  - town.systems.venture:VentureSystem        # v82 玩家开店
+  - town.systems.deep_talk:DeepTalkSystem      # v82 大模型深聊（deep_open/send/stop + deep_hist 存档）
+  - town.systems.mind:MindSystem               # v82 居民心智循环（每轮大模型深思；不可用则跳过，order=70）
+  - town.systems.quest:QuestSystem
+  - town.systems.service:ServiceSystem
+  - town.systems.inventory:InventorySystem
+  - town.systems.transit:TransitSystem
+  - town.systems.progress:ProgressSystem
+  - town.systems.interior:InteriorSystem
+  - town.systems.metro:MetroSystem
+  - town.systems.citizens:CitizenSystem
+  - town.systems.construction:ConstructionSystem
+  - town.systems.story:StorySystem
+  - town.systems.story_ai:StoryAISystem       # v51 剧情 AI（测评回复 / 沙盘推演 / 辩论点评；无大模型走模板）
+  - town.systems.evolution:EvolutionSystem
+  - town.systems.life:LifeSystem
+  - town.systems.core_cast:CoreCastSystem     # v11 核心居民（手写人设 / 仪式 / 心动剧情）
+  - town.systems.words:WordsSystem            # v12 话语即行动（请求 / 心结 / 传话 / 承诺 / 记得你）
+  - town.systems.ledger:LedgerSystem          # 1.2 社交账本：《星湾晨报》/ 关系卡 / 深聊结果卡
+  - town.systems.invites:InvitesSystem        # 1.2 趣味：居民主动邀约 + 关系里程碑解锁「TA 的秘密」
+  - town.systems.adventure:AdventureSystem    # v13 冒险挑战（信使 / 屋顶星星 / 飞车 / 寻宝 / 追逐）
+  - town.systems.myth:MythSystem              # v14 山海录（神话主线 / 门派 / 战斗奖励 / 声望 / 称号 / 掉落）
+  - town.systems.social_emote:SocialEmoteSystem   # v14 表情动作 + 附近频道（AI 居民按人设回应）
+  - town.systems.companions:CompanionSystem   # v14.1 组队与 AI 同伴
+  - town.systems.invasion:InvasionSystem      # v17 星湾保卫战（外星入侵 / 寻宝 / 载具 / 星核进阶）
+  - town.systems.saga:SagaSystem              # v15 群像支线 / 奇遇 / 世界事件 / 声望商人 / 图鉴 / 师徒 / 后日谈
+  - town.systems.sandbox:SandboxSystem        # v21 微型虚拟社会（交易所 / 反叛 / 冲击实验 / 观众 / 导出）
+  - town.systems.director:RhythmDirector      # v11 一天的节奏导演
+  - town.systems.city:CityDemand
+  - town.systems.city:CityBudget
+  - town.systems.city:CityGrowth
+  - town.systems.city:CityEra
+  - town.systems.city:ExternalWorld
+  - town.systems.city:Stabilizer
+
+# 当前剧情（content/story/<id>.yaml）；换成别的文件即可替换整部剧情
+story: starbay_main
+
+# v11 特性开关：聚焦 3 个核心循环（居民关系 / 一天的生活 / 小镇成长），其余默认隐藏。
+# 代码不删除；打磨到位后把对应项改成 true 即可重新开放。客户端 F5 热重载。
+features:
+  vehicles: false        # 私家车 / 自行车 / 车流（出行面板 J 的公交 / 出租车保留）
+  metro: true            # 地铁 / 火车：主线第二章「乘坐一次地铁或公交」依赖，暂保留
+  zoo: true              # 主线第二章依赖，暂保留
+  villa: true            # 主线第一章「云栖一号」依赖，暂保留
+  future_layer: false    # 未来城表现层
+  overlay: false         # 城市信息视图（V）
+  phone_extra: false     # 手机只保留：消息 / 地图 / 技能 / 图鉴
+  hud_full: false        # false = 沉浸 HUD（默认只显示 3 项）
+  intro: true            # 手写的前 10 分钟开场
+  director: true         # 一天的节奏导演
+  # 1.2 社交版（doc/产品收敛与升级计划_20261029.md 第 4 节）：冒险线停放，代码与存档保留，改成 true 即恢复。
+  # 冒险套冒烟用覆盖：服务器 TOWN_FEATURES=adventure=1,saga_2056=1，客户端 --features=adventure=1,saga_2056=1
+  adventure: false       # 冒险线总开关：服务器不加载 adventure_systems；客户端停放 fx_util.ADVENTURE_NODES
+  saga_2056: false       # 《星湾 2056》第 4~26 章接在主线之后（冒险线 A）；社交版主线停在终章
+  bike: true             # 自行车作为出行方式提前放出（D2）；不依赖 vehicles（车流仍关）
+# 冒险线停放时不加载的服务端系统（features.adventure=false 时生效）。
+# myth 不在内：它同时提供 myth_journal（主线 / 心结 / 生活目标的任务追踪数据），社交版也要用；山海录的神话主线由客户端 myth_start 触发，停放时不发。
+adventure_systems:
+  - town.systems.adventure:AdventureSystem
+  - town.systems.invasion:InvasionSystem
+  - town.systems.saga:SagaSystem
+
+services:
+  mobility: town.services.mobility:DefaultMobility
+  utilities: town.services.utilities:DefaultUtilities
+  coverage: town.services.coverage:DefaultCoverage
+
+# 地图中额外放置的设施实例（在 town.yaml 之外追加；type 引用设施类型）
+extra_facilities:
+  - {id: parking_center, type: parking_lot, name: 中心停车场, x: 67, z: -30, w: 13, d: 30, facing: E, owner: gov}
+  - {id: pharmacy, type: pharmacy, name: 仁和大药房, x: 22, z: -38, w: 16, d: 10, h: 6, facing: S, owner: ext,
+     business: {cash: 3000, prices: {medicine: 30}, cost_ratio: 0.5, jobs: [{title: 药剂师, wage: 140, count: 1, hours: [8, 20], skill: medicine}]}}
+  - {id: barber, type: barber, name: 阿杰理发, x: 138, z: -58, w: 14, d: 12, h: 6, facing: N, owner: ext,
+     business: {cash: 1500, prices: {haircut: 35}, cost_ratio: 0.1, jobs: [{title: 理发师, wage: 125, count: 1, hours: [9, 20]}]}}
+  - {id: bus_zhongshan, type: bus_stop, name: 中山路公交站, x: -40, z: 11, w: 8, d: 3, h: 3, facing: N, owner: gov}
+  - {id: court, type: sports_court, name: 社区篮球场, x: 140, z: -19, w: 24, d: 10, h: 0, facing: S, owner: gov}

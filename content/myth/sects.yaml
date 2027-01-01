@@ -1,0 +1,40 @@
+# 门派（v14，第一章后三选一）。master：师父（AI 居民，山海界前世身份）
+# spell：R 法术；passive：被动；daily：师门日常（类型 hunt 降妖 / gather 寻物）
+sects:
+  - id: hearth
+    name: 灶火门
+    master: su_qing
+    past: 侍火童子
+    color: "#ef8e3c"
+    spell: {id: hearth_fire, name: 灶火, cd: 12, dmg: 14, tick: 0.2, duration: 1.6, range: 7, desc: 前方喷出灶火，持续灼烧}
+    passive: {id: ember_combo, desc: 连击第 4 段附带火焰（额外 30% 伤害）}
+    greet: "从今天起你就是灶火门的人了！灶火不熄，心也不能凉哦。"
+    # v15：师徒对话（每完成 3 次师门日常解锁一段；大模型可润色）
+    bonds:
+      - "苏晴：跟你说哦——当师父比当老板难多了！我昨晚翻了一宿的古书，就为了教你今天那一招。"
+      - "苏晴：你知道侍火童子为什么要守着灶吗？因为总有人会在半夜回家，需要一口热饭。"
+      - "苏晴：徒弟，我好像……比以前更喜欢这个小镇了。因为有你在。"
+  - id: tide
+    name: 镇海阁
+    master: wang_jianguo
+    past: 镇海文书
+    color: "#3a9e9a"
+    spell: {id: tide_ring, name: 龙潮, cd: 12, dmg: 22, radius: 5, slow: 0.5, duration: 3, desc: 身边掀起水环，击退并减速}
+    passive: {id: calm_sea, desc: 闪身后 1 秒内受到伤害 -40%}
+    greet: "海不扬波，人自安居。孩子，镇海阁的门，永远为你开着。"
+    bonds:
+      - "王建国：写字和出招一样，第一笔最重要。落笔不悔，才有后面的气韵。"
+      - "王建国：我那时候，也收过一个徒弟。后来他去了很远的地方……你的眼神，跟他很像。"
+      - "王建国：孩子，我这把年纪，最怕的不是老，是没人记得那些故事。现在，你记得了。"
+  - id: herb
+    name: 药王谷
+    master: zhou_yu
+    past: 药王谷弟子
+    color: "#3fae7a"
+    spell: {id: herb_mist, name: 药雾, cd: 14, heal: 25, dmg: 4, tick: 0.5, radius: 6, duration: 4, desc: 范围回血，敌人中毒}
+    passive: {id: gourd_plus, desc: 葫芦回复 +20%}
+    greet: "……好。以后受伤了，先来找我。这是医嘱。"
+    bonds:
+      - "周雨：你今天出招的时候，左肩比右肩高了一点。……我不是在看你，是在看伤口会不会裂开。"
+      - "周雨：药王谷有句话：医者先医己。我以前做不到。现在……在试。"
+      - "周雨：谢谢你没有在我最累的时候，说'你要休息'。你只是陪我坐着。那比什么药都管用。"

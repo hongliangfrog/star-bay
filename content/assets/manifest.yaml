@@ -1,0 +1,81 @@
+# 资产清单（v10）：设施类型 / 角色 / 道具 → glTF 模型。
+# 把 .glb 放到 client/assets/models/ 下，在这里登记即可替换程序化外观；文件不存在时自动回落到程序化生成。
+# 字段：
+#   model    res:// 路径（.glb / .gltf / .tscn）
+#   scale    统一缩放（数字）或 [x, y, z]；fit: true 时按建筑占地 w×d 自动缩放（保持比例）
+#   offset   [x, y, z] 偏移      rot_y  绕 Y 旋转（度，面朝 +Z 为 0）
+#   collide  box（按占地生成碰撞盒）/ mesh（用模型三角面，贵）/ none
+#   variants 多个模型时按建筑 id 稳定随机挑一个
+#   anims    角色：动作名映射（游戏动作 → 模型里的 AnimationPlayer 动画名）
+#
+# 推荐资产来源（可商用）：Kenney City Kit / Quaternius Ultimate Buildings / KayKit City Builder / Synty POLYGON City
+# 示例（取消注释并放入对应文件即可生效）：
+facilities:
+  # cafe:
+  #   variants: [res://assets/models/buildings/cafe_a.glb, res://assets/models/buildings/cafe_b.glb]
+  #   fit: true
+  #   collide: box
+  # apartment:
+  #   model: res://assets/models/buildings/apartment_tall.glb
+  #   fit: true
+  #   collide: box
+
+props:
+  # tree:  {model: res://assets/models/nature/tree_round.glb, scale: 1.0}
+  # bench: {model: res://assets/models/props/bench.glb, scale: 1.0}
+
+  bench: {model: res://assets/models/props/bench.glb, scale: 1.0}
+  street_lamp: {model: res://assets/models/props/street_lamp.glb, scale: 1.0}
+  planter: {model: res://assets/models/props/planter.glb, scale: 1.0}
+  tree: {variants: [res://assets/models/nature/tree_round.glb, res://assets/models/nature/tree_tall.glb, res://assets/models/nature/tree_pine.glb], scale: 1.0}
+  shrub: {model: res://assets/models/nature/shrub.glb, scale: 1.0}
+
+# v11 样板街：按建筑 id 指定模型（优先于 facilities 的类型映射）；由 tools/blender/kit_building.py 生成
+buildings:
+  cafe: {model: res://assets/models/buildings/cafe.glb, fit: true, collide: box}
+  house_vacant: {model: res://assets/models/buildings/home.glb, fit: true, collide: box}
+  clinic: {model: res://assets/models/buildings/clinic.glb, fit: true, collide: box}
+  library: {model: res://assets/models/buildings/bookstore.glb, fit: true, collide: box}
+  restaurant: {model: res://assets/models/buildings/bakery.glb, fit: true, collide: box}
+
+characters:
+  # v26：KayKit Adventurers（CC0，Kay Lousberg）→ tools/blender/pipeline_chars.py → 去武器、1.8 m、脚底原点、76 个动作。
+  # 按居民 id 稳定挑一个变体；缺文件的变体自动跳过（见 asset_library._pick_path）。
+  default:
+    variants: [res://assets/models/characters/adult_a.glb, res://assets/models/characters/adult_b.glb, res://assets/models/characters/adult_c.glb, res://assets/models/characters/adult_d.glb, res://assets/models/characters/adult_e.glb, res://assets/models/characters/adult_f.glb, res://assets/models/characters/adult_g.glb]
+    scale: 1.0
+    rot_y: 0
+    anims: {idle: Idle, walk: Walking_A, stroll: Walking_B, jog: Running_A, sprint: Running_B, film: Walking_B, carry_tray: Walking_C, sit: Sit_Chair_Idle, eat: Sit_Chair_Idle, drink: Sit_Chair_Idle, read: Sit_Chair_Idle, type: Sit_Chair_Idle, raise_hand: Sit_Chair_Idle, fish: Sit_Floor_Idle, sleep: Lie_Idle, talk: Unarmed_Idle, think: Unarmed_Idle, queue: Idle, hold: Idle, photo: Use_Item, work: Interact, cook: Interact, lecture: Spellcasting, cheer: Cheer, workout: Unarmed_Melee_Attack_Punch_A, lift: PickUp, ride: Sit_Chair_Idle, hit: Hit_A, dodge: Dodge_Forward, die: Death_A, jump: Jump_Idle, fall: Jump_Idle, roll: Dodge_Forward, slide: Sit_Floor_Idle, climb: Interact, glide: Jump_Idle, attack: 1H_Melee_Attack_Slice_Diagonal, attack2: 1H_Melee_Attack_Chop, heavy: 2H_Melee_Attack_Spin, block: Blocking, cast: Spellcast_Shoot, shoot: 1H_Ranged_Shoot, kick: Unarmed_Melee_Attack_Kick, throw: Throw}
+  # v74：写实画风（Settings.art_style = real，F7 切换）——tools/blender/real_human.py 生成，7.5 头身、PBR 皮肤 / 织物；
+  # 骨骼与 KayKit 同名 → anims 留空即沿用 default 的映射。
+  real:
+    variants: [res://assets/models/characters/sty_a.glb, res://assets/models/characters/sty_b.glb, res://assets/models/characters/sty_c.glb, res://assets/models/characters/sty_d.glb, res://assets/models/characters/sty_e.glb, res://assets/models/characters/sty_f.glb, res://assets/models/characters/real_a.glb, res://assets/models/characters/real_b.glb, res://assets/models/characters/real_c.glb, res://assets/models/characters/real_d.glb, res://assets/models/characters/real_e.glb, res://assets/models/characters/real_f.glb]
+    scale: 1.0
+    rot_y: 0
+  # v82：卡通成熟 6 头身新角色（tools/blender/char_v82.py，骨骼/动作沿用 KayKit Knight）——
+  # anims 留空→沿用 default 映射（asset_library.character 回落逻辑）；缺文件时自动跳过回落 adult_*。
+  v82:
+    variants: [res://assets/models/characters/v82/cit_a.glb, res://assets/models/characters/v82/cit_b.glb, res://assets/models/characters/v82/cit_c.glb, res://assets/models/characters/v82/cit_d.glb, res://assets/models/characters/v82/cit_e.glb, res://assets/models/characters/v82/cit_f.glb, res://assets/models/characters/v82/cit_g.glb, res://assets/models/characters/v82/cit_h.glb]
+    scale: 1.0
+    rot_y: 0
+  v82_hero:
+    variants: [res://assets/models/characters/v82/hero_m.glb, res://assets/models/characters/v82/hero_f.glb]
+    scale: 1.0
+    rot_y: 0
+  # v11：Blender 自产骨骼简模（tools/blender/char_base.py）。
+  # 已停用：Blender 导出的骨骼动作在 Y-up 转换后姿态偏移，角色会陷到地面以下。
+  # 修好 char_base.py 的朝向（导出前 apply 骨骼 rest / 用 Y-up 骨架）并在游戏里验证后，再取消下面的注释。
+  # default:
+  #   model: res://assets/models/characters/human.glb
+  #   scale: 1.0
+  #   rot_y: 0
+  #   tint: true
+  #   anims: {idle: Idle, walk: Walk, stroll: Walk, jog: Run, sit: Sitting, eat: Sitting, drink: Sitting, read: Sitting,
+  #           talk: Talking, cheer: Wave, raise_hand: Wave}
+  # 外购角色示例：
+  # default:
+  #   model: res://assets/models/characters/human.glb
+  #   scale: 1.0
+  #   rot_y: 180
+  #   anims: {idle: Idle, walk: Walk, jog: Run, sit: Sitting, talk: Talking, work: Working, eat: Eating, sleep: Lying,
+  #           cheer: Cheering, read: Reading, workout: Workout, ride: Riding}

@@ -1,0 +1,17 @@
+# v82 家具商品（R1 人生经营 · 设计 §5.4）
+# comfort：舒适度；slot：家里的槽位类型；model：客户端家具 key（必须存在于 client/scripts/interior/furniture.gd）。
+# 已逐一核对 model：bed / sofa / table / tv / desk / plant / lamp / rug / stove / bookshelf 均为 furniture.gd 已有 key。
+# ⚠ f_aquarium 原设计 model=aquarium，但 aquarium 只在 props_lib.gd、不在 furniture.gd，按规则换成最接近的已有装饰 key "plant"。
+furniture:
+  - {id: f_bed_basic,  name: 单人床,   price: 800,  comfort: 6,  slot: bed,     model: bed}
+  - {id: f_bed_queen,  name: 双人大床, price: 2600, comfort: 14, slot: bed,     model: bed}
+  - {id: f_sofa,       name: 布艺沙发, price: 1800, comfort: 10, slot: sofa,    model: sofa}
+  - {id: f_table,      name: 餐桌,     price: 900,  comfort: 4,  slot: table,   model: table}
+  - {id: f_tv,         name: 电视,     price: 2200, comfort: 8,  slot: tv,      model: tv}
+  - {id: f_desk,       name: 书桌,     price: 700,  comfort: 4,  slot: desk,    model: desk}
+  - {id: f_plant,      name: 绿植,     price: 120,  comfort: 2,  slot: deco,    model: plant}
+  - {id: f_lamp,       name: 落地灯,   price: 260,  comfort: 2,  slot: deco,    model: lamp}
+  - {id: f_rug,        name: 地毯,     price: 380,  comfort: 3,  slot: floor,   model: rug}
+  - {id: f_kitchen,    name: 整体厨房, price: 4200, comfort: 10, slot: kitchen, model: stove}
+  - {id: f_shelf,      name: 书架,     price: 600,  comfort: 3,  slot: deco,    model: bookshelf}
+  - {id: f_aquarium,   name: 鱼缸,     price: 1500, comfort: 6,  slot: deco,    model: plant}

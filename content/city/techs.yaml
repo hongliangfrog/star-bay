@@ -1,0 +1,11 @@
+# 时代演进（S2）：科技 / 制度 / 文化轨道。满足 requires 自动解锁；每个存档的解锁顺序不同。
+# requires 支持：population, level, businesses, tech_companies, days, policies_passed, orgs, welfare_policies, festivals_held, cars
+techs:
+  - {id: mobile_pay, track: tech, name: 移动支付普及, requires: {days: 5, tech_companies: 1}, effect: {sales_boost: 0.05}, text: 镇上几乎所有店铺都支持扫码支付了}
+  - {id: delivery, track: tech, name: 外卖平台, requires: {population: 16, level: 2, after: [mobile_pay]}, effect: {sales_boost: 0.05, new_jobs: [{facility: express, title: 外卖骑手, wage: 130, count: 2, hours: [10, 21]}]}, unlock: {facilities: [express]}, text: 外卖平台上线，骑手穿梭在街头}
+  - {id: ev, track: tech, name: 电动车普及, requires: {cars: 4, after: [mobile_pay]}, effect: {fuel_discount: 0.4}, unlock: {facilities: [gas_station]}, text: 充电桩越来越多，电动车成了主流}
+  - {id: smart_city, track: tech, name: 智慧城市, requires: {level: 3, tech_companies: 2, after: [delivery]}, effect: {sales_boost: 0.08, happiness: 3}, text: 路灯、停车、政务都接入了城市大脑}
+  - {id: welfare, track: system, name: 社会保障制度, requires: {welfare_policies: 2}, effect: {benefit_bonus: 20}, text: 星湾建立了基本的社会保障制度}
+  - {id: parties, track: system, name: 政党政治, requires: {orgs: 3, elections: 1}, effect: {}, text: 社团逐渐演化出政治立场，小镇有了"党派"}
+  - {id: open_gov, track: system, name: 政务公开, requires: {policies_passed: 3}, effect: {approval: 5}, text: 市政厅开始定期公开预算和议案}
+  - {id: new_festival, track: culture, name: 本土节日诞生, requires: {festivals_held: 3}, effect: {new_festival: true}, text: 一项居民自发的活动固化成了星湾自己的节日}

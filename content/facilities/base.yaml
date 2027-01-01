@@ -1,0 +1,341 @@
+# 设施类型（v2.0 F3）。新增设施：在这里（或新文件）加一条，再在地图 / 项目库里引用即可。
+# category: housing retail food service office finance public safety health education culture green transport utility media tourism
+# services: 提供的公共服务（服务覆盖用）；service_radius: 服务半径（米）
+# needs: 对市政的需求（预留）；demand: 满足哪些需求类别（城市需求信号用）
+# interactions: 主人公可用的交互（action 为行动 id 或特殊交互）
+# appearance: 客户端外观参数（style / color / icon / awning / terrace / roof）
+facilities:
+  # ---------------- 居住 ----------------
+  - id: apartment
+    name: 公寓
+    category: housing
+    demand: [housing]
+    interactions:
+      - {id: sleep, label: 睡觉, action: sleep, home_only: true}
+      - {id: nap, label: 小憩, action: nap, home_only: true}
+      - {id: shower, label: 洗漱, action: shower, home_only: true}
+      - {id: cook, label: 做饭, action: cook, home_only: true}
+      - {id: relax, label: 休息, action: relax_home, home_only: true}
+      - {id: family, label: 家庭, action: family, home_only: true}
+    appearance: {style: apartment, icon: "🏢"}
+  - id: house
+    name: 独栋住宅
+    category: housing
+    demand: [housing]
+    interactions:
+      - {id: sleep, label: 睡觉, action: sleep, home_only: true}
+      - {id: shower, label: 洗漱, action: shower, home_only: true}
+      - {id: cook, label: 做饭, action: cook, home_only: true}
+      - {id: relax, label: 休息, action: relax_home, home_only: true}
+      - {id: family, label: 家庭, action: family, home_only: true}
+      - {id: buy_house, label: 买下这栋房子, action: buy_house}
+    appearance: {style: house, icon: "🏠"}
+
+  # ---------------- 零售 / 餐饮 ----------------
+  - id: cafe
+    name: 咖啡馆
+    category: food
+    demand: [food, leisure]
+    goods: [coffee_beans, cake]
+    interactions:
+      - {id: coffee, label: 点杯咖啡, action: coffee}
+      - {id: eat, label: 吃点东西, action: eat_out}
+      - {id: buy, label: 买外带, action: buy}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: shop, color: "#e88c66", awning: true, terrace: true, icon: "☕"}
+  - id: restaurant
+    name: 餐馆
+    category: food
+    demand: [food]
+    interactions:
+      - {id: eat, label: 吃饭, action: eat_out}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: shop, color: "#c75c4d", awning: true, terrace: true, icon: "🍜"}
+  - id: supermarket
+    name: 超市
+    category: retail
+    demand: [grocery]
+    goods: [groceries, snack, flowers, gift_box, toy]
+    interactions:
+      - {id: groceries, label: 买菜, action: groceries}
+      - {id: snack, label: 买零食, action: snack}
+      - {id: buy, label: 购物, action: buy}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: shop, color: "#66b38c", awning: true, icon: "🛒"}
+  - id: convenience
+    name: 便利店
+    category: retail
+    demand: [grocery]
+    goods: [groceries, snack, gift_box]
+    interactions:
+      - {id: snack, label: 买零食, action: snack}
+      - {id: buy, label: 购物, action: buy}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: shop, color: "#4d99d9", awning: true, icon: "🏪"}
+  - id: boutique
+    name: 服装店
+    category: retail
+    demand: [shopping]
+    goods: [clothes]
+    interactions:
+      - {id: shop, label: 逛街, action: shopping}
+      - {id: buy, label: 买衣服, action: buy}
+    appearance: {style: shop, color: "#e080a8", awning: true, icon: "👗"}
+  - id: furniture_store
+    name: 家居家具店
+    category: retail
+    demand: [shopping]
+    interactions:
+      - {id: furniture, label: 买家具, action: furniture}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: shop, color: "#b07a43", awning: true, icon: "🛋"}
+  - id: bar
+    name: 酒吧
+    category: food
+    demand: [nightlife]
+    interactions:
+      - {id: drink, label: 喝一杯, action: drink}
+    appearance: {style: shop, color: "#4d4773", terrace: true, icon: "🍸"}
+  - id: market
+    name: 菜市场
+    category: retail
+    demand: [grocery]
+    capacity: 30
+    hours: [6, 18]
+    goods: [groceries, flowers]
+    interactions:
+      - {id: groceries, label: 买菜, action: groceries}
+      - {id: buy, label: 购物, action: buy}
+    appearance: {style: market, color: "#d9a55a", awning: true, icon: "🥬"}
+  - id: milk_tea
+    name: 奶茶店
+    category: food
+    demand: [food, leisure]
+    capacity: 10
+    hours: [10, 22]
+    interactions:
+      - {id: coffee, label: 来杯奶茶, action: coffee}
+    appearance: {style: shop, color: "#f2b8c6", awning: true, icon: "🧋"}
+  - id: pharmacy
+    name: 药店
+    category: health
+    services: [pharmacy]
+    service_radius: 260
+    demand: [health]
+    capacity: 8
+    hours: [8, 22]
+    goods: [medicine]
+    interactions:
+      - {id: buy, label: 买药, action: buy}
+    appearance: {style: shop, color: "#3fae8e", icon: "💊"}
+  - id: barber
+    name: 理发店
+    category: service
+    demand: [service]
+    capacity: 6
+    hours: [9, 21]
+    interactions:
+      - {id: haircut, label: 理发, action: haircut}
+    appearance: {style: shop, color: "#5a7fd9", awning: true, icon: "💈"}
+  - id: express
+    name: 快递驿站
+    category: service
+    demand: [service]
+    capacity: 8
+    hours: [8, 21]
+    interactions:
+      - {id: parcel, label: 取快递, action: parcel}
+    appearance: {style: shop, color: "#f2a33a", icon: "📦"}
+  - id: gas_station
+    name: 加油充电站
+    category: transport
+    services: [fuel]
+    capacity: 6
+    interactions:
+      - {id: refuel, label: 加油 / 充电, action: refuel}
+    appearance: {style: station, color: "#e04d4d", icon: "⛽"}
+
+  # ---------------- 办公 / 金融 / 媒体 ----------------
+  - id: office
+    name: 写字楼
+    category: office
+    demand: [jobs]
+    interactions:
+      - {id: work, label: 上班, action: work}
+      - {id: apply_job, label: 应聘, action: apply_job}
+    appearance: {style: tower, icon: "💼"}
+  - id: incubator
+    name: 创业孵化器
+    category: office
+    interactions:
+      - {id: study, label: 自习 / 做项目, action: study}
+    appearance: {style: tower, color: "#8cc7c2", icon: "🚀"}
+  - id: bank
+    name: 银行
+    category: finance
+    interactions:
+      - {id: deposit, label: 存钱, action: bank_deposit}
+      - {id: withdraw, label: 取钱, action: bank_withdraw}
+      - {id: loan, label: 办理贷款, action: bank}
+    appearance: {style: tower, color: "#ccc2a8", icon: "🏦"}
+  - id: news
+    name: 新闻站
+    category: media
+    interactions:
+      - {id: apply_job, label: 应聘记者, action: apply_job}
+    appearance: {style: civic, color: "#6675b3", icon: "📰"}
+
+  # ---------------- 公共服务 ----------------
+  - id: cityhall
+    name: 市政厅
+    category: public
+    services: [government]
+    interactions:
+      - {id: vote, label: 投票, action: vote}
+    appearance: {style: civic, icon: "🏛"}
+  - id: police
+    name: 警察局
+    category: safety
+    services: [police]
+    service_radius: 400
+    appearance: {style: civic, color: "#5273ad", icon: "🚓"}
+  - id: fire_station
+    name: 消防站
+    category: safety
+    services: [fire]
+    service_radius: 400
+    appearance: {style: civic, color: "#d94a3a", icon: "🚒"}
+  - id: clinic
+    name: 诊所
+    category: health
+    services: [healthcare]
+    service_radius: 300
+    demand: [health]
+    interactions:
+      - {id: doctor, label: 看病, action: see_doctor}
+    appearance: {style: civic, color: "#f4f6f8", icon: "🏥"}
+  - id: hospital
+    name: 医院
+    category: health
+    services: [healthcare, emergency]
+    service_radius: 600
+    demand: [health]
+    interactions:
+      - {id: doctor, label: 看病, action: see_doctor}
+    appearance: {style: civic, color: "#eef3f6", icon: "🏥"}
+  - id: school
+    name: 学校
+    category: education
+    services: [school]
+    service_radius: 450
+    demand: [education]
+    interactions:
+      - {id: study, label: 上课, action: study}
+    appearance: {style: civic, color: "#f0c880", icon: "🏫"}
+  - id: kindergarten
+    name: 幼儿园
+    category: education
+    services: [childcare]
+    service_radius: 300
+    demand: [childcare]
+    capacity: 20
+    hours: [7, 18]
+    interactions:
+      - {id: pickup, label: 接孩子, action: pickup_child}
+    appearance: {style: civic, color: "#f7a8b8", icon: "🧸"}
+  - id: library
+    name: 图书馆
+    category: education
+    services: [library]
+    interactions:
+      - {id: read, label: 看书, action: read}
+      - {id: study, label: 自习, action: study}
+    appearance: {style: civic, color: "#a88060", icon: "📚"}
+  - id: community
+    name: 社区中心
+    category: public
+    services: [community]
+    interactions:
+      - {id: volunteer, label: 做志愿者, action: volunteer}
+    appearance: {style: civic, color: "#b8cc85", awning: true, icon: "🤝"}
+
+  # ---------------- 文体 / 绿地 ----------------
+  - id: theater
+    name: 剧场
+    category: culture
+    demand: [leisure]
+    interactions:
+      - {id: movie, label: 看演出, action: movie}
+    appearance: {style: civic, color: "#805c9e", icon: "🎭"}
+  - id: gym
+    name: 健身房
+    category: culture
+    demand: [leisure]
+    interactions:
+      - {id: workout, label: 健身, action: workout}
+    appearance: {style: shop, color: "#f29e40", icon: "🏋"}
+  - id: park
+    name: 公园
+    category: green
+    services: [green]
+    service_radius: 500
+    indoor: false
+    interactions:
+      - {id: walk, label: 散步, action: walk_park}
+      - {id: jog, label: 跑步, action: jog}
+      - {id: fish, label: 钓鱼, action: fishing}
+    appearance: {style: park, icon: "🌳"}
+  - id: plaza
+    name: 广场
+    category: green
+    indoor: false
+    interactions:
+      - {id: hangout, label: 闲逛, action: hangout}
+      - {id: film, label: 拍视频, action: film}
+    appearance: {style: plaza, icon: "⛲"}
+  - id: pocket_park
+    name: 街心花园
+    category: green
+    services: [green]
+    service_radius: 250
+    indoor: false
+    capacity: 15
+    interactions:
+      - {id: walk, label: 散步, action: walk_park}
+    appearance: {style: garden, icon: "🌷"}
+  - id: sports_court
+    name: 篮球场
+    category: culture
+    indoor: false
+    capacity: 12
+    hours: [6, 22]
+    interactions:
+      - {id: basketball, label: 打篮球, action: basketball}
+    appearance: {style: court, icon: "🏀"}
+
+  # ---------------- 交通 ----------------
+  - id: parking_lot
+    name: 停车场
+    category: transport
+    services: [parking]
+    indoor: false
+    capacity: 24              # 车位数
+    parking_fee: 5            # 每次停车费
+    interactions:
+      - {id: park_here, label: 在此停车, action: park_here}
+    appearance: {style: parking, icon: "🅿"}
+  - id: bus_stop
+    name: 公交站
+    category: transport
+    services: [transit]
+    service_radius: 300
+    indoor: false
+    capacity: 12
+    appearance: {style: station, color: "#3a8ad9", icon: "🚌"}
+  - id: car_dealer
+    name: 汽车销售店
+    category: retail
+    hours: [9, 19]
+    interactions:
+      - {id: buy_car, label: 看车买车, action: buy}
+    appearance: {style: shop, color: "#9aa7b8", icon: "🚗"}

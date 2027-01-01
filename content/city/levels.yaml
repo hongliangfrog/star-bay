@@ -1,0 +1,6 @@
+# 城市等级（S2）：等级是城市状态的结果，满足条件自动升级，长期不满足可能降级。
+levels:
+  - {level: 1, name: 小镇, requires: {}}
+  - {level: 2, name: 大镇, requires: {population: 16, gdp_avg: 2600, businesses: 12}, unlock: {facilities: [bus_stop, market, pharmacy]}}
+  - {level: 3, name: 小城, requires: {population: 30, gdp_avg: 5000, treasury: 40000}, unlock: {facilities: [hospital, car_dealer]}}
+  - {level: 4, name: 城市, requires: {population: 60, gdp_avg: 11000, districts: 3}, unlock: {facilities: []}}

@@ -1,0 +1,9 @@
+# v82 零工（R1 人生经营 · 设计 §5.3）
+# at：可在哪些建筑类型接活（kind）；hours：开放时段 [起, 止]（止 > 24 表示跨零点）；
+# pay：[最低, 最高]（随机）；skill：技能名（有则按 (1 + skill*0.5) 加成）；need_energy：消耗体力；daily_max：每日次数上限。
+gigs:
+  - {id: delivery, name: 送外卖, icon: "🛵", minutes: 60, pay: [60, 110], need_energy: 15, daily_max: 4, at: [restaurant, cafe], skill: null}
+  - {id: stall,    name: 夜市摆摊, icon: "🏮", minutes: 120, pay: [80, 200], need_energy: 20, daily_max: 1, at: [plaza], hours: [18, 23]}
+  - {id: driver,   name: 代驾,     icon: "🚗", minutes: 90, pay: [100, 160], need_energy: 15, daily_max: 2, at: [bar], hours: [20, 26]}
+  - {id: tutor,    name: 家教,     icon: "📚", minutes: 90, pay: [120, 180], need_energy: 20, daily_max: 1, at: [library, school], skill: study}
+  - {id: flyer,    name: 发传单,   icon: "📄", minutes: 45, pay: [40, 70], need_energy: 10, daily_max: 3, at: [plaza, boutique]}

@@ -1,0 +1,88 @@
+# 手感参数（v11）：F4 面板实时调整，"保存"写回本文件；F5 热重载。
+# 格式：两级 section: key: 数值（只支持数字 / 布尔）
+
+camera:
+  distance: 5.5        # 默认跟随距离（米）
+  height: 2.2          # 注视点高度
+  pitch: -0.21         # 默认俯角（弧度，约 12°）
+  fov: 60.0
+  fov_run: 66.0        # 跑动时 FOV
+  spring_freq: 4.5     # 临界阻尼弹簧频率（越大越"紧"）
+  yaw_lag: 0.12        # 转身时镜头滞后（秒）
+  dialog_fov: 42.0     # 对话过肩构图 FOV
+  dialog_dof: 1.0      # 对话时浅景深（0 关）
+
+move:
+  walk: 3.6            # 米 / 秒
+  run: 6.8
+  accel_time: 0.18     # 起步到全速
+  brake_time: 0.12     # 全速到静止
+  turn_rate: 11.0      # 最大转身角速度（弧度 / 秒）
+  stumble: 0.08        # 急停踉跄幅度
+
+anim:
+  blend: 0.22          # 动作混合时长（秒）
+  gait_ref_speed: 3.6  # 步频参考速度
+  breath: 1.0          # 呼吸幅度倍率
+  look_at: 1.0         # 看向目标（0 关）
+
+juice:
+  hit_stop: 0.08       # 时间缓停（秒）
+  shake: 1.0           # 镜头震动倍率
+  dust: 1.0            # 脚下尘土
+  ui_pop: 0.22         # 弹出动画时长
+
+post:
+  vignette: 0.22
+  grain: 0.04          # 胶片颗粒（0 关）
+
+audio:
+  music: 0.55
+  duck_db: -6.0        # 对话时音乐压低
+  crossfade: 2.0
+
+parkour:
+  jump_v: 7.2          # 起跳初速（米 / 秒）
+  jump_cut: 0.45       # 松开空格时上升速度保留比例（可变跳高）
+  gravity: 20.0
+  fall_mult: 1.6       # 下落时重力倍率（更利落）
+  coyote: 0.12         # 土狼时间（秒）
+  buffer: 0.12         # 跳跃缓冲（秒）
+  air_control: 0.55    # 空中转向能力
+  sprint: 9.5          # 冲刺速度
+  slide_speed: 11.0
+  slide_time: 0.6
+  wall_jump_v: 7.0
+  wall_push: 6.0
+  climb_speed: 3.2
+  glide_fall: 2.0      # 滑翔下落速度
+  glide_speed: 8.5
+  stamina: 100.0
+  stamina_regen: 28.0  # 每秒回复
+  sprint_cost: 14.0    # 每秒
+  climb_cost: 22.0
+  glide_cost: 6.0
+  roll_height: 3.5     # 超过这个落差自动落地翻滚
+  squash: 1.0          # 弹性挤压强度
+
+rush:
+  accel: 26.0
+  max_speed: 32.0
+  nitro_speed: 48.0
+  nitro_burn: 35.0     # 每秒消耗
+  drift_charge: 22.0   # 漂移每秒充能
+  turn: 2.6
+  drift_turn: 3.8
+  grip: 7.0
+  drift_grip: 1.6
+  gravity: 24.0
+  slowmo_height: 4.0
+  slowmo_scale: 0.35
+
+# v82：居民心智循环（§8.3）。per_hour=每小时深思人数，daily_max=每日大模型调用上限，enabled=总开关。
+mind:
+  per_hour: 3
+  daily_max: 200
+  enabled: true
+  radius: 60          # 1.2：只想玩家 60 米内（或同一建筑）的居民；看不见的想法不花钱
+  real_per_hour: 60   # 1.2：现实每小时最多深思次数（游戏 1 小时 = 现实 1 分钟，per_hour 是按游戏时间算的）

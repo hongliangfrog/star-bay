@@ -1,0 +1,36 @@
+# 世界事件（v15，对标魔兽"世界任务"）：每晚 20:00~次日 02:00 随机一个；在山海界里击败指定敌人推进进度
+# 进度 = 所有击杀累计（镇上居民也会"参与"：每小时自动 + 少量进度，让世界有活力）
+# reward：xp / rep / item；town_join：每游戏小时居民贡献的进度
+events:
+  - id: foxfire_parade
+    title: 狐火夜行
+    desc: 成群的雾狐举着狐火在山海界游行，它们在找回家的路。
+    target: mist_fox
+    goal: 20
+    town_join: 2
+    color: "#ef8e3c"
+    reward: {xp: 150, rep: {realm: 120}, item: fox_tail_charm}
+  - id: tide_surge
+    title: 潮汐涌动
+    desc: 退潮后，石精从海底爬上了倒悬山。
+    target: stone_imp
+    goal: 18
+    town_join: 2
+    color: "#3a64e8"
+    reward: {xp: 150, rep: {realm: 120, town: 40}, item: stone_charm}
+  - id: paper_festival
+    title: 纸人庙会
+    desc: 纸人们在竹林里办起了庙会——可惜它们欢迎客人的方式是打架。
+    target: paper_man
+    goal: 16
+    town_join: 2
+    color: "#f2eee6"
+    reward: {xp: 150, rep: {realm: 120}, item: ink_charm}
+  - id: lantern_night
+    title: 百鬼提灯
+    desc: 灯笼鬼成群结队飘过山谷，碰到就会炸开。
+    target: lantern_ghost
+    goal: 15
+    town_join: 1
+    color: "#ffd28a"
+    reward: {xp: 180, rep: {realm: 150}, item: lantern_wick}

@@ -1,0 +1,172 @@
+# 场所服务流程（v4）：每个场所 = 岗位（role）+ 流程（steps）+ 交互点（stations，对应室内家具名）
+# steps.ui：
+#   menu    选择菜单 / 商品（写入购物车），catalog 指向 menus 里的菜单
+#   timer   等待或进行（快进 minutes 分钟），effects 为本步效果；effects_from: cart 表示按购物车里的物品结算
+#   pay     结账（经济系统 purchase：玩家 → 商家；无商家时付给镇政府）
+#   lecture 听讲（大模型生成讲义，失败用 lectures 题库）
+#   quiz    小测（大模型出题，失败用 quizzes 题库），答对提升 skill
+#   rhythm  节奏小游戏（客户端回传 0~1 的得分），按得分结算 effects
+#   talk    和岗位上的人说话（打开大模型对话）
+#   info    展示文字
+# price_key：没有购物车时的固定价格（商家价目表键）
+services:
+  # ---------------------------------------------------------------- 餐饮 ----
+  - id: dine_in
+    label: 堂食
+    icon: "🍽"
+    facilities: [restaurant]
+    role: 服务员
+    stations: [table, table_round, chair, counter]
+    steps:
+      - {id: seat, ui: info, label: 入座, text: "服务员把你带到靠窗的位置，递上菜单。", anim: sit}
+      - {id: order, ui: menu, label: 点菜, catalog: restaurant, min_items: 1, staff_line: recommend}
+      - {id: wait, ui: timer, label: 等菜, minutes: 10, anim: sit, text: "后厨正在炒菜，香味飘了过来……"}
+      - {id: eat, ui: timer, label: 用餐, minutes: 25, anim: eat, effects_from: cart, effects: {social: 6, fun: 6}}
+      - {id: pay, ui: pay, label: 结账}
+  - id: cafe_order
+    label: 点一杯
+    icon: "☕"
+    facilities: [cafe, milk_tea]
+    role: 咖啡师
+    stations: [counter, espresso, menu_board, table_round, sofa, table, coffee_table]
+    steps:
+      - {id: order, ui: menu, label: 点单, catalog: cafe, min_items: 1, staff_line: recommend}
+      - {id: pay, ui: pay, label: 付款}
+      - {id: make, ui: timer, label: 制作中, minutes: 4, anim: idle, text: "咖啡机嘶嘶作响，奶泡在杯里旋转。"}
+      - {id: enjoy, ui: timer, label: 慢慢享用, minutes: 25, anim: drink, effects_from: cart, effects: {social: 8, fun: 8}}
+  - id: bar_drink
+    label: 喝一杯
+    icon: "🍸"
+    facilities: [bar]
+    role: 调酒师
+    stations: [bar, stool, sofa, table_round]
+    hours: [17, 26]
+    steps:
+      - {id: order, ui: menu, label: 点酒, catalog: bar, min_items: 1, staff_line: recommend}
+      - {id: pay, ui: pay, label: 买单}
+      - {id: chat, ui: talk, label: 和调酒师聊聊}
+      - {id: drink, ui: timer, label: 小酌, minutes: 40, anim: drink, effects_from: cart, effects: {social: 18, fun: 16}}
+  # ---------------------------------------------------------------- 零售 ----
+  - id: shop_cart
+    label: 推车购物
+    icon: "🛒"
+    facilities: [supermarket, convenience, market]
+    role: 收银员
+    stations: [shelf, freezer, produce, cashier, cart]
+    steps:
+      - {id: pick, ui: menu, label: 挑选商品, catalog: goods, min_items: 1, multi: true}
+      - {id: checkout, ui: pay, label: 收银台结账, to_inventory: true}
+  - id: boutique_try
+    label: 试衣购物
+    icon: "👗"
+    facilities: [boutique]
+    role: 店员
+    stations: [rack, mirror, shelf, counter]
+    steps:
+      - {id: browse, ui: menu, label: 挑衣服, catalog: boutique, min_items: 1, staff_line: recommend}
+      - {id: try, ui: timer, label: 试衣间试穿, minutes: 10, anim: idle, text: "镜子里的你看起来精神多了。", effects: {fun: 10}}
+      - {id: pay, ui: pay, label: 结账, to_inventory: true}
+  # ---------------------------------------------------------------- 教育 ----
+  - id: attend_class
+    label: 上一节课
+    icon: "📚"
+    facilities: [school, community]
+    role: 老师
+    stations: [school_desk, desk, blackboard, whiteboard, chair]
+    hours: [8, 21]
+    steps:
+      - {id: sit, ui: info, label: 找座位, text: "上课铃响了，你在课桌前坐下，翻开课本。", anim: sit}
+      - {id: lecture, ui: lecture, label: 听讲, minutes: 30, anim: read, subject_pool: [小镇历史, 生活经济学, 自然科学, 诗词鉴赏, 编程入门, 心理学常识]}
+      - {id: quiz, ui: quiz, label: 课堂小测, skill: knowledge, questions: 3}
+      - {id: done, ui: timer, label: 下课, minutes: 10, anim: idle, effects: {social: 6, fun: -2}}
+  - id: library_read
+    label: 借书阅读
+    icon: "📖"
+    facilities: [library]
+    role: 图书管理员
+    stations: [bookshelf, desk, table, chair, sofa]
+    steps:
+      - {id: pick, ui: menu, label: 挑一本书, catalog: books, min_items: 1, max_items: 1, staff_line: recommend}
+      - {id: read, ui: lecture, label: 阅读, minutes: 60, anim: read, from_cart: true}
+      - {id: reflect, ui: timer, label: 做读书笔记, minutes: 15, anim: read, effects_from: cart, effects: {fun: 10}}
+  # ---------------------------------------------------------------- 健身 ----
+  - id: gym_session
+    label: 训练一组
+    icon: "🏋"
+    facilities: [gym]
+    role: 教练
+    stations: [treadmill, weights, bench_press, mat, mirror]
+    steps:
+      - {id: plan, ui: menu, label: 选择训练项目, catalog: gym, min_items: 1, max_items: 1, staff_line: recommend}
+      - {id: pay, ui: pay, label: 单次卡}
+      - {id: train, ui: rhythm, label: 训练（按节奏按空格）, minutes: 40, anim: workout, skill: sports, effects_from: cart, effects: {energy: -12, hygiene: -20, fun: 10}}
+      - {id: stretch, ui: timer, label: 拉伸放松, minutes: 10, anim: idle, effects: {energy: 4}}
+  # ---------------------------------------------------------------- 医疗 ----
+  - id: clinic_visit
+    label: 看门诊
+    icon: "🩺"
+    facilities: [clinic, hospital]
+    role: 医生
+    stations: [exam_bed, desk, counter, chair, bench]
+    price_key: see_doctor
+    steps:
+      - {id: register, ui: pay, label: 挂号}
+      - {id: wait, ui: timer, label: 候诊, minutes: 12, anim: sit, text: "候诊区的电视在放健康小贴士。"}
+      - {id: consult, ui: talk, label: 问诊（和医生聊聊哪里不舒服）}
+      - {id: treat, ui: timer, label: 检查与治疗, minutes: 20, anim: sit, effects: {health: 30, safety: 10}, cure: true}
+  # ---------------------------------------------------------------- 办事 ----
+  - id: bank_counter
+    label: 柜台办理
+    icon: "🏦"
+    facilities: [bank]
+    role: 柜员
+    stations: [counter, desk, chair]
+    steps:
+      - {id: ticket, ui: timer, label: 取号排队, minutes: 8, anim: idle, text: "叫号屏上跳动着红色的数字。"}
+      - {id: service, ui: menu, label: 选择业务, catalog: bank, min_items: 1, max_items: 1}
+      - {id: talk, ui: talk, label: 和柜员聊聊理财}
+  - id: cityhall_affairs
+    label: 办事大厅
+    icon: "🏛"
+    facilities: [cityhall]
+    role: 办事员
+    stations: [counter, desk, chair]
+    steps:
+      - {id: ticket, ui: timer, label: 取号, minutes: 6, anim: idle}
+      - {id: service, ui: menu, label: 选择事项, catalog: cityhall, min_items: 1, max_items: 1}
+      - {id: talk, ui: talk, label: 向办事员反映意见}
+  # ---------------------------------------------------------------- 文娱 ----
+  - id: theater_show
+    label: 看一场演出
+    icon: "🎭"
+    facilities: [theater]
+    role: 售票员
+    stations: [seats, counter, stage]
+    price_key: movie
+    hours: [14, 23]
+    steps:
+      - {id: ticket, ui: pay, label: 买票}
+      - {id: show, ui: lecture, label: 观看演出, minutes: 90, anim: sit, genre: 小镇原创短剧}
+      - {id: applause, ui: timer, label: 鼓掌谢幕, minutes: 5, anim: cheer, effects: {fun: 40, social: 10}}
+  - id: barber_cut
+    label: 理个发
+    icon: "💈"
+    facilities: [barber]
+    role: 理发师
+    stations: [barber_chair, mirror, chair]
+    price_key: haircut
+    steps:
+      - {id: chat, ui: talk, label: 和理发师说说想要的发型}
+      - {id: cut, ui: timer, label: 剪发中, minutes: 30, anim: sit, effects: {hygiene: 40, fun: 12}}
+      - {id: pay, ui: pay, label: 付款}
+  - id: office_shift
+    label: 工位干活
+    icon: "💻"
+    facilities: [office, incubator, news]
+    role: 同事
+    stations: [desk, office_desk, chair, computer]
+    job_only: true
+    steps:
+      - {id: task, ui: rhythm, label: 处理工作任务（按节奏按空格）, minutes: 90, anim: work, skill: job, effects: {energy: -6, fun: -2}}
+      - {id: meeting, ui: talk, label: 和同事开个短会}
+      - {id: wrap, ui: timer, label: 整理收尾, minutes: 30, anim: work, work_minutes: 120}

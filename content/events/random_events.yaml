@@ -1,0 +1,117 @@
+# 随机事件库。AI 导演在"无聊期"从这里挑事件投放，也可由上帝模式手动触发。
+# weight: 基础权重；min_day: 最早出现天数；cooldown: 冷却天数
+# effect: 事件的机制效果（由 systems/events.py 解释）
+events:
+  - id: storm
+    name: 暴雨来袭
+    text: 气象台发布暴雨预警，小镇迎来一场大暴雨
+    weight: 3
+    cooldown: 6
+    effect: {weather: storm, hours: 10}
+    importance: 6
+
+  - id: epidemic
+    name: 流感季
+    text: 流感在小镇蔓延，诊所门口排起了长队
+    weight: 1.5
+    min_day: 5
+    cooldown: 20
+    effect: {kind: epidemic, days: 4}
+    importance: 7
+
+  - id: celebrity
+    name: 明星来访
+    text: 一位知名歌手来星湾镇采风，据说会在中心广场露面
+    weight: 1.5
+    min_day: 3
+    cooldown: 14
+    effect: {gathering: {kind: event, label: 明星见面会, place: plaza, hour: 16, minutes: 120}, fame_boost: 300}
+    importance: 7
+
+  - id: new_company
+    name: 新公司入驻
+    text: 一家外地公司看中星湾，在镇上设立办事处并开始招聘
+    weight: 1.2
+    min_day: 4
+    cooldown: 20
+    effect: {kind: new_company}
+    importance: 8
+
+  - id: recession
+    name: 经济下行
+    text: 外部市场疲软，星火科技的订单大幅减少
+    weight: 1
+    min_day: 8
+    cooldown: 25
+    effect: {kind: recession, days: 5}
+    importance: 8
+
+  - id: boom
+    name: 订单爆发
+    text: 星火科技签下一笔大单，全镇经济迎来一波景气
+    weight: 1
+    min_day: 6
+    cooldown: 20
+    effect: {kind: boom, days: 4}
+    importance: 7
+
+  - id: lost_cat
+    name: 走失的猫
+    text: 有人在公园发现了一只走失的橘猫，镇圈上都在帮忙找主人
+    weight: 2
+    cooldown: 7
+    effect: {info: 公园里有一只走失的橘猫, valence: 0.3}
+    importance: 4
+
+  - id: power_outage
+    name: 停电
+    text: 变电站故障，办公区停电半天
+    weight: 1.5
+    min_day: 2
+    cooldown: 10
+    effect: {kind: outage, hours: 5, buildings: [tech, bank, incubator]}
+    importance: 6
+
+  - id: festival_idea
+    name: 民间活动
+    text: 有居民提议在社区中心办一场跳蚤市场
+    weight: 2
+    cooldown: 6
+    effect: {gathering: {kind: event, label: 跳蚤市场, place: community, hour: 14, minutes: 180}}
+    importance: 5
+
+  - id: heatwave
+    name: 高温天气
+    text: 持续高温，小镇居民纷纷躲进空调房
+    weight: 1.5
+    season: [1]
+    cooldown: 8
+    effect: {weather: sunny, temp: 36, hours: 20}
+    importance: 5
+
+  - id: snowstorm
+    name: 大雪
+    text: 一场大雪覆盖了星湾镇，孩子们在广场打雪仗
+    weight: 2
+    season: [3]
+    cooldown: 6
+    effect: {weather: snow, hours: 16}
+    importance: 5
+
+  - id: donation
+    name: 匿名捐款
+    text: 有人向镇政府匿名捐赠了一笔公益资金
+    weight: 1
+    min_day: 5
+    cooldown: 20
+    effect: {kind: donation, amount: 8000}
+    importance: 6
+
+  - id: fire_alarm
+    name: 火警
+    text: 老街饭馆后厨冒烟，孙警官和几位居民及时赶到处理
+    weight: 0.8
+    min_day: 4
+    cooldown: 20
+    effect: {kind: fire, building: restaurant, hours: 12}
+    importance: 7

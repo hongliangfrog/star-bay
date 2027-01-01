@@ -1,0 +1,20 @@
+[project]
+name = "digital-town-server"
+version = "0.1.0"
+description = "数字小镇 · 多智能体社会模拟服务器"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets==17.1",
+    "openai==3.19.2",
+    "PyYAML==6.0.3",
+    "python-dotenv==1.2.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false

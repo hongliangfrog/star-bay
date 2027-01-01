@@ -1,0 +1,10 @@
+# v7 新行动
+actions:
+  - {id: visit_zoo, label: 逛动物园, kinds: [zoo], minutes: [60, 120], rates: {fun: 40, social: 10, energy: -4}, anim: stroll, hours: [8, 18], social_spot: true, tags: [leisure]}
+  - {id: zoo_feed, label: 喂小动物, kinds: [zoo], minutes: [15, 25], rates: {fun: 50, social: 6}, anim: work, hours: [9, 17]}
+  - {id: swim, label: 游泳, kinds: [villa], minutes: [30, 50], rates: {fun: 30, hygiene: 20, energy: -8, health: 3}, anim: jog, skill: sports}
+  - {id: sunbathe, label: 晒太阳, kinds: [villa], minutes: [30, 60], rates: {fun: 18, energy: 6}, anim: sleep}
+
+plan_aliases:
+  动物园: visit_zoo
+  游泳: swim

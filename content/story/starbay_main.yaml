@@ -1,0 +1,122 @@
+# 主线剧情《外公的图书室》（1.2 改写：每章至少用到一个 AI 机制——深聊 / 约定 / 心结 / 晨报；终章留下星核钩子接冒险线 A）
+# 替换剧情：新建 content/story/<id>.yaml，把 world.yaml 的 story: 改成新 id 即可。格式说明见 server/town/systems/story.py
+id: starbay_main
+title: 外公的图书室
+cast:
+  lawyer: {name: 许律师}
+  grandpa: {name: 外公（信）}
+  wang: {agent: wang_jianguo}       # 外公的老友：社区志愿者王建国
+  mayor: {agent: lin_xiao}
+  zhou: {agent: zhou_yu}
+
+chapters:
+  # ------------------------------------------------------------ 第一章 ----
+  - id: ch1
+    title: 第一章 · 一封来信
+    hints:
+      wang_jianguo: "你是主人公外公的老朋友。外公生前住在南岸的「云栖一号」别墅，是个爱种花、爱给孩子们讲故事的老人，一直想在镇上建一座给孩子们的图书室。主人公刚继承了别墅，你很想念老朋友，但不会一下子全说出来。"
+      lin_xiao: "你知道主人公刚继承了南岸云栖一号，那是一位受人尊敬的老人留下的。欢迎主人公来星湾生活。"
+    steps:
+      - type: message
+        from: lawyer
+        text: "{player}您好，我是许律师。您的外公在星湾镇留给您一栋房子——南岸的「云栖一号」。钥匙和车都在那边等您，按 J 可以叫车或坐地铁（2 号线南岸站）。"
+      - type: give
+        house: villa_yunqi_1
+        car: suv
+        color: "#2b2b2b"
+      - type: objective
+        text: 前往南岸的云栖一号
+        trigger: goto
+        at: villa_yunqi_1
+      - type: scene
+        title: 云栖一号
+        lines:
+          - {who: narrator, text: "推开铁艺大门，花园里的月季还开着。泳池的水清澈见底，门廊下挂着一盏旧风铃。"}
+          - {who: player, text: "这就是外公住了一辈子的地方……"}
+          - {who: narrator, text: "门上贴着一张便签：「书房第二个抽屉。」"}
+      - type: objective
+        text: 走进别墅，去书房看看（进入云栖一号）
+        trigger: enter
+        at: villa_yunqi_1
+      - type: objective
+        text: 在别墅里翻翻书架
+        trigger: "prop:bookshelf"
+      - type: scene
+        title: 外公的信
+        lines:
+          - {who: grandpa, text: "孩子，当你读到这封信的时候，这栋房子就是你的了。"}
+          - {who: grandpa, text: "我在星湾住了四十年，看着它从一个渡口变成一座城。这里的人啊，个个都有自己的故事。"}
+          - {who: grandpa, text: "我这辈子有个没做完的心愿，老王知道。去社区中心找他吧。"}
+          - {who: grandpa, text: "至于这房子——住下来，还是卖掉，你自己决定。外公都支持你。"}
+      - type: choice
+        text: 你打算怎么做？
+        options:
+          - {label: "留下来，在星湾开始新生活", set: stay}
+          - {label: "先住一阵子，看看这座城市", set: explore}
+      - type: reward
+        xp: 80
+        money: 500
+  # ------------------------------------------------------------ 第二章 ----
+  - id: ch2
+    title: 第二章 · 外公的老友
+    hints:
+      wang_jianguo: "主人公来找你了。你告诉主人公：外公生前最大的心愿，是在镇上建一座给孩子们的图书室（或者任何能让孩子们读书的地方），他攒了很多年的书，但一直没建成。你建议主人公先四处走走，去动物园看看——那是外公最爱带孩子们去的地方。"
+      zhou_yu: "你曾是主人公外公的家庭医生，老人很乐观，常说'城市是大家一起建起来的'。"
+    steps:
+      - {type: objective, text: 去社区中心找外公的老朋友王建国聊聊, trigger: talk_to, who: wang}
+      - {type: objective, text: 和一位居民好好深聊一次（对话面板「💬 深聊」，或手机 → 关系 → 深聊）, trigger: deep_talk}
+      - type: scene
+        lines:
+          - {who: wang, text: "你就是老林的外孙？眉眼真像他。"}
+          - {who: wang, text: "你外公啊，最想给镇上的孩子们建一间图书室。书都攒好了，就在别墅的书房里。"}
+          - {who: wang, text: "他常带孩子们去动物园，说看完大熊猫回来读书最带劲。你也去看看吧。"}
+      - {type: objective, text: 乘坐一次地铁或公交（J 键打开出行面板）, trigger: ride}
+      - {type: objective, text: 去星湾动物园逛一逛, trigger: goto, at: zoo}
+      - type: scene
+        lines:
+          - {who: narrator, text: "熊猫馆前挤满了孩子。一个小女孩指着介绍牌问妈妈：「这个字念什么呀？」"}
+          - {who: player, text: "（外公想建图书室，也许就是为了这样的孩子吧。）"}
+      - {type: objective, text: 答应居民一件事，并说到做到（手机 → 约定 会记着）, trigger: promise_kept}
+      - type: scene
+        lines:
+          - {who: wang, text: "听说你答应的事都做到了。你外公也是这样，答应孩子们的事，下雨也去。"}
+      - {type: reward, xp: 120}
+  # ------------------------------------------------------------ 第三章 ----
+  - id: ch3
+    title: 第三章 · 一起建一座城
+    hints:
+      lin_xiao: "镇上正有市民发起公共设施的请愿。你鼓励主人公去参与：签名、捐款都算。城市是大家一起建起来的。"
+      wang_jianguo: "你告诉主人公：镇上现在可以发起请愿、众筹建设。签个名，捐点钱，外公的心愿就能以另一种方式实现。"
+    steps:
+      - type: message
+        from: mayor
+        text: "{player}，听说你是林老的外孙。镇上有市民正在发起公共设施的请愿——按 Esc 打开「城市建设」页就能签名和捐款。你外公一定很高兴看到。"
+      - {type: objective, text: 在「城市建设」页为一份请愿签名, trigger: petition}
+      - {type: objective, text: 为城市建设捐一笔款（任意金额）, trigger: donate}
+      - {type: objective, text: 帮一位核心居民解开心结（手机 → 关系 里能看到 TA 的心结和进度）, trigger: heart_quest}
+      - {type: objective, text: 见证一座新建筑竣工（AI 居民与市民正在建设城市）, trigger: build_done}
+      - type: scene
+        title: 灯火
+        lines:
+          - {who: narrator, text: "新楼的灯一盏盏亮起来。远处的地铁划过夜空，像一条发光的河。"}
+          - {who: wang, text: "你外公说得对，城市是大家一起建起来的。"}
+      - {type: reward, xp: 200, money: 600}
+  # ------------------------------------------------------------ 终章 ----
+  - id: ch_library
+    title: 终章 · 外公的图书室
+    hints:
+      wang_jianguo: "图书室快建成了。你知道老林书房里还有一个上锁的小木盒，他说过「等孩子们都爱上读书再打开」。你会提醒主人公回书房看看。"
+      su_qing: "镇上都在传主人公要把外公的别墅改成图书室，你很想帮忙办开幕那天的茶点。"
+    steps:
+      - {type: objective, text: 早上看一眼《星湾晨报》，看看镇上怎么说你（手机 → 晨报）, trigger: paper_read}
+      - {type: objective, text: 回云栖一号的书房, trigger: enter, at: villa_yunqi_1}
+      - type: scene
+        title: 外公的图书室
+        lines:
+          - {who: narrator, text: "书架擦得干干净净，孩子们留下的画贴满了一整面墙。"}
+          - {who: player, text: "外公，我留下来了。"}
+          - {who: narrator, text: "书房最里面的小木盒自己弹开了。里面躺着一块会发光的碎片，像一小片被冻住的星空。"}
+          - {who: grandpa, text: "（盒底的信只写了半页）孩子，这是「星核」。四十年前它落在星湾的海湾里，我守了它一辈子……"}
+          - {who: narrator, text: "信到这里就断了。窗外，海湾深处闪了一下光。"}
+          - {who: narrator, text: "《外公的图书室》完。——星湾的故事还在继续，而星核的秘密，才刚刚开始。"}
+      - {type: reward, xp: 300, money: 1000}

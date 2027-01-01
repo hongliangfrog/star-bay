@@ -1,0 +1,28 @@
+# 奇遇（v15，对标梦幻西游）：夜里（19:00~03:00）在星湾镇户外行走时小概率触发；每晚最多一次
+# options：选择 → 结果文字 + 效果（rep / item / lingyun / awaken / moodlet）；可以有 require_item
+encounters:
+  - id: umbrella_old_man
+    title: 卖伞的老人
+    text: "雨夜里，一个没有影子的老人在路灯下卖伞。'守灯人，买一把吧。这伞，能挡的不只是雨。'"
+    options:
+      - {label: 买一把（灵蕴 -30）, cost_lingyun: 30, result: "老人笑了：'好孩子。'你撑开伞，伞面上浮现出一行字：百鬼不侵。", item: ink_charm, rep: {realm: 40}}
+      - {label: 问他是谁, result: "'我？我是四十年前没等到灯的人。'他说完，化作一阵风。你手里多了一片湿漉漉的纸。", rep: {realm: 20}, awaken: {wang_jianguo: 5}}
+      - {label: 礼貌地走开, result: "你走出很远回头看，路灯下已经空无一人。", moodlet: nature}
+  - id: lost_fox
+    title: 迷路的小狐狸
+    text: "一只尾巴上带着火苗的小狐狸蹲在咖啡馆门口，冻得发抖。"
+    options:
+      - {label: 抱它去咖啡馆取暖, result: "苏晴吓了一跳，又心疼地给它热了牛奶。小狐狸临走时，在灶台上留下一撮火。", rep: {town: 40, realm: 40}, awaken: {su_qing: 5}, moodlet: cute_moment}
+      - {label: 把它送回裂隙, result: "小狐狸跳进裂隙前回头看了你一眼。第二天，你在门口发现一根狐尾毛。", item: fox_tail_charm, rep: {realm: 60}}
+  - id: moon_reflection
+    title: 水中月
+    text: "你在河边看见水里的月亮……是方的。月亮里有个人在向你招手。"
+    options:
+      - {label: 伸手去碰, result: "指尖一凉，你看见了千年前的星湾：一座灯塔，一个和你长得很像的人。", rep: {realm: 50}, awaken: {liu_xiaoman: 5, lin_xiao: 5}}
+      - {label: 往水里扔一颗石子, result: "月亮碎了，又慢慢变圆。什么也没发生——也许这就是最好的结果。", moodlet: nature}
+  - id: night_student
+    title: 夜读的书生
+    text: "图书馆早就关门了，可三楼的窗户亮着灯。一个穿长衫的书生在窗后对你拱了拱手。"
+    options:
+      - {label: 上楼看看, result: "书桌上摊着一本《山海经》，翻开的那一页写着一个你没见过的妖怪名字。书生已经不见了。", rep: {realm: 30}, lingyun: 40}
+      - {label: 对他拱手回礼, result: "书生笑了，灯灭了。第二天，图书馆的管理员说，昨晚有人替她把书都整理好了。", rep: {town: 50}}

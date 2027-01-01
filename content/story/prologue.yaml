@@ -1,0 +1,60 @@
+# 序章《初到星湾》（v11 手写开场，前 10 分钟，不依赖大模型）
+# world.yaml 的 features.intro = true 时插在主线第一章之前。
+# 教学融入剧情：移动 → 交互 → 服务（点咖啡）→ 对话（首次看到心形）→ 睡觉 → 第一张"昨天的你"。
+# 核心居民：苏晴（咖啡馆老板，迎接者）、王建国（社区志愿者）、刘小满（学生 / 便利店店员）
+id: prologue
+title: 初到星湾
+cast:
+  su_qing: {agent: su_qing}
+  wang: {agent: wang_jianguo}
+  xiaoman: {agent: liu_xiaoman}
+chapters:
+  - id: ch0
+    title: 序章 · 初到星湾
+    hints:
+      su_qing: "主人公今天刚坐渡轮来到星湾，是你在码头接的人（镇政府委托你帮忙接新居民）。你热情、爱八卦，总想把新来的人变成咖啡馆的常客。今天请主人公喝了第一杯燕麦拿铁。"
+      wang_jianguo: "主人公是今天刚到星湾的新居民，苏晴是你外甥女，是她把主人公带来广场小聚的。你老派文雅，喜欢讲小镇的老故事，会提到「这镇上以前只有一个渡口」。"
+      liu_xiaoman: "主人公是今天刚到的新居民。你休学在便利店打工，有点害羞、容易自我怀疑，但很好奇外面的世界。傍晚在广场第一次见面。"
+    steps:
+      - {type: give, house: house_vacant}
+      - type: scene
+        title: 渡轮
+        lines:
+          - {who: narrator, text: "清晨六点，渡轮的汽笛在海面上拉得很长。"}
+          - {who: narrator, text: "雾一点点散开，星湾露出来——红屋顶、白墙、一座钟楼，还有码头上挥着手的一个人。"}
+          - {who: su_qing, text: "是{player}吧？我是苏晴，开咖啡馆的。镇上让我来接你——来，行李给我一个！"}
+          - {who: player, text: "谢谢……这里比照片上好看多了。"}
+          - {who: su_qing, text: "跟你说哦——等你住上一周，会觉得照片更配不上它。走，先带你去住的地方。"}
+      - {type: objective, text: 跟着苏晴走到你的住处（WASD 移动，Shift 奔跑）, trigger: goto, at: house_vacant}
+      - type: scene
+        title: 新家
+        lines:
+          - {who: su_qing, text: "到啦，河畔小屋。房子不大，但早上阳光会一直照到床上。"}
+          - {who: su_qing, text: "你先放行李，收拾好了来咖啡馆找我——第一杯，我请。"}
+      - {type: objective, text: 走进小屋放下行李（靠近门口按 E）, trigger: enter, at: house_vacant}
+      - {type: objective, text: 去晴空咖啡馆点一杯咖啡（在店里按 E 选择「点单」）, trigger: "service:cafe_order"}
+      - type: scene
+        title: 第一杯咖啡
+        lines:
+          - {who: su_qing, text: "怎么样？燕麦拿铁，我们店的招牌。"}
+          - {who: player, text: "……好喝。"}
+          - {who: su_qing, text: "看你表情就知道了。傍晚广场上有个小聚，镇上几个老朋友都在，一起来吧。"}
+          - {who: narrator, text: "你的心情好了一点——左下角的心情图标会告诉你为什么。"}
+      - {type: wait, minutes: 120, text: 在小镇里随便逛逛，傍晚去中心广场}
+      - {type: objective, text: 傍晚去中心广场参加小聚, trigger: goto, at: plaza}
+      - type: scene
+        title: 广场小聚
+        lines:
+          - {who: narrator, text: "夕阳把钟楼染成了橘色。广场上有人在弹吉他，有小孩追着鸽子跑。"}
+          - {who: wang, text: "这位就是小晴说的新邻居？我叫王建国，退休教书匠。我们那时候啊，这镇上只有一个渡口。"}
+          - {who: xiaoman, text: "我、我叫刘小满……你是从大城市来的吗？是不是……那边的人都很厉害？"}
+          - {who: su_qing, text: "舅舅又要讲古了。小满，别紧张，{player}人很好的。"}
+          - {who: narrator, text: "你们聊到天黑。走近居民按 E 就可以和他们说话——聊得越多，头顶的心形越满。"}
+      - {type: objective, text: 和王建国或刘小满聊几句（靠近按 E）, trigger: talk}
+      - {type: objective, text: 回家睡觉（在家里的床边按 E）, trigger: "act:sleep"}
+      - type: scene
+        title: 第一夜
+        lines:
+          - {who: narrator, text: "窗外有海浪声。你很快就睡着了。"}
+          - {who: narrator, text: "明天，星湾会给你讲它的故事。"}
+      - {type: reward, xp: 50}

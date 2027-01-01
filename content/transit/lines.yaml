@@ -1,0 +1,56 @@
+# 交通（v4）：公交线路、出租车、共享单车、个人两轮车
+# 公交线路 stops 引用设施 id（不存在的会被跳过）；auto: true 表示按道路自动补齐站点
+bus:
+  fare: 2
+  speed: 9.0            # 米 / 真实秒（客户端表现）
+  dwell: 6              # 每站停靠真实秒
+  headway_min: 12       # 发车间隔（游戏分钟）
+  service_hours: [6, 23]
+  lines:
+    - {id: "1", name: 1 路 环城线, color: "#e0574f", stops: [bus_zhongshan, plaza, cityhall, school, park, hospital, supermarket], loop: true}
+    - {id: "2", name: 2 路 滨河线, color: "#3f8fe0", stops: [plaza, library, theater, gym, cafe, restaurant], loop: true}
+    - {id: "3", name: 3 路 通勤快线, color: "#3fae7a", stops: [office, bank, incubator, plaza, community], loop: false}
+taxi:
+  flag_fall: 8          # 起步价
+  per_km: 2.4
+  speed: 14.0
+  wait_min: 3           # 叫车平均等待（游戏分钟）
+bike_share:
+  unlock: 1.5
+  per_30min: 1.5
+  docks_per_district: 6
+personal:
+  bike: {name: 自行车, price: 480, max_speed: 7.5, accel: 4.0, turn: 2.6, effort: 1.0}
+  ebike: {name: 电动车, price: 2600, max_speed: 11.0, accel: 6.0, turn: 2.4, effort: 0.1, charge_km: 40}
+
+# v7：高架地铁（轨道高 9 米；stations 引用 metro_station 设施，path 为轨道折线，站点按顺序经过）
+metro:
+  fare: 3
+  speed: 16.0           # 米 / 真实秒
+  dwell: 8
+  headway: 90           # 真实秒
+  height: 9.0
+  service_hours: [5, 24]
+  lines:
+    - id: M1
+      name: 地铁 1 号线
+      color: "#e03c3c"
+      stations: [m_station, m_beiyuan, m_shangye, m_zhongshan, m_tv, m_cbd]
+      path: [[96, -335], [96, -270], [96, -120], [96, -9], [200, -9], [300, -9]]
+    - id: M2
+      name: 地铁 2 号线
+      color: "#2f7fe0"
+      stations: [m_xinyuan, m_park, m_binhe, m_nanan, m_zoo]
+      path: [[-96, -120], [-96, 46], [-96, 180], [-96, 291], [130, 291]]
+
+# v7：铁路（北缘东西向高架），从火车站出发一日游
+rail:
+  z: -372
+  height: 7.0
+  span: [-700, 700]
+  station: train_station
+  speed: 32.0
+  trips:
+    - {id: capital, name: 省城一日游, price: 120, hours: 10, text: "高铁穿过稻田和隧道，省城的博物馆里人山人海。你买了一盒点心带回家。", effects: {fun: 50, energy: -20, social: 10}, item: cake}
+    - {id: seaside, name: 海滨小城, price: 80, hours: 8, text: "海风咸咸的，你在沙滩上捡到一个漂亮的贝壳，看了一场日落。", effects: {fun: 60, energy: -15}}
+    - {id: oldtown, name: 山里古镇, price: 60, hours: 7, text: "青石板路、木头房子，古镇的老奶奶请你尝了一碗米酒。", effects: {fun: 45, energy: -12, social: 8}}

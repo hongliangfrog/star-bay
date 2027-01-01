@@ -1,0 +1,22 @@
+# v82：客户端独有的建筑体量（服务器寻路需要避开）。rect = [x0, z0, x1, z1]，世界坐标
+# 数值来源（已逐一读文件核对）：
+#   - 5 个静态地标：client/scripts/interior/interior_manager.gd L73~80 STATIC_BUILDINGS（x,z,w,d；面朝 W，w=世界 x 尺寸，d=世界 z 尺寸）
+#   - CBD 塔楼：client/scripts/world/cbd.gd _build_towers() 各 _solid 地面碰撞体（x 半宽 = w/2，z 半深 = d/2）
+#   - 海堤：client/scripts/beach/beach.gd _build_seawall() 海堤墙（x=350，厚 4 → 348~352；z 覆盖海滨 Z0~-Z1 外扩）
+obstacles:
+  # ---- 静态地标（x=160 路以东、海滨步道以西的地标区）----
+  - {id: castle_main,     rect: [182, -183, 218, -147]}    # 城堡 x200 z-165 36×36
+  - {id: museum_main,     rect: [196, -130, 224, -90]}     # 博物馆 x210 z-110 w28×d40
+  - {id: expo_main,       rect: [200, -48, 224, -12]}      # 展览馆 x212 z-30 w24×d36
+  - {id: university_main, rect: [191, 15, 225, 75]}        # 大学 x208 z45 w34×d60
+  - {id: gallery_main,    rect: [200, 98, 224, 132]}       # 美术馆 x212 z115 w24×d34
+  # ---- v81 CBD 塔楼（x 30~150, z -250~-178；仅楼体占地，下沉广场可通行不列入）----
+  - {id: cbd_center,      rect: [125, -241, 143, -223]}    # 星湾中心 TOWER_C(134,-232) 18×18
+  - {id: cbd_spiral,      rect: [60, -244, 68, -236]}      # 螺旋塔 (64,-240) 碰撞 8.4×8.4
+  - {id: cbd_twin_a,      rect: [35, -205, 45, -195]}      # 双子塔·北 (40,-200) 碰撞 9.35×9.35
+  - {id: cbd_twin_b,      rect: [35, -231, 45, -221]}      # 双子塔·南 (40,-226) 碰撞 9.35×9.35
+  - {id: cbd_finance,     rect: [90, -249, 110, -239]}     # 金融中心 (100,-244) 20×10
+  - {id: cbd_cloudsail,   rect: [139, -206, 149, -194]}    # 云帆大厦 (144,-200) 底层 10×12
+  - {id: cbd_media,       rect: [110, -198, 126, -186]}    # 传媒大厦 LED_C(118,-192) 16×12
+  # ---- v82 海堤（海滨东移后 x=348~352 的石砌海堤墙）----
+  - {id: seawall,         rect: [348, -220, 352, 220]}

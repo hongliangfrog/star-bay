@@ -1,0 +1,179 @@
+# 星湾保卫战关卡（v17）：每一"潮"是一关，章回体标题（梦幻西游风）
+# area：战场中心 [x, z] + 半径 / groups：刷怪批次 [怪兽 id, 数量, 延迟秒] / boss：Boss id
+# chests：补给箱数量 / legend：传说宝箱奖励 / weapons：本关武器库（玩家可拾取）/ vehicles：本关可驾驶载具
+# hero：本关高光居民 + 台词 / rally：战前动员 / outro：战后
+# unlock：通关解锁 / time：限时秒（超过不算失败，但评级下降）/ grades：[S, A, B] 用时线
+waves:
+  - id: w1
+    title: 第一回 · 星坠星湾
+    area: {center: [-40, -40], radius: 45}
+    groups:
+      - [gnawer, 10, 0]
+      - [gnawer, 12, 25]
+      - [gnawer, 10, 50]
+    boss: devourer
+    chests: 6
+    legend: {upgrade: pierce, name: 穿透弹匣}
+    weapons: [rifle]
+    vehicles: [buggy]
+    time: 420
+    grades: [180, 260, 340]
+    unlock: [tank, rush_city]
+    bonus: {text: 打开 4 个补给箱, kind: chests, count: 4, star: 30}
+    hero:
+      who: su_qing
+      line: "苏晴：伤员都往咖啡馆送！我这里有药，有热水——你们放心去打！"
+    rally:
+      - "林晓：各位——天上那个东西，不是流星。"
+      - "林晓：我不知道它们是什么，但我知道我们是星湾人。灯塔守备队，集合！"
+      - "林晓：（看向你）你外公留下的那扇门……也许早就预言了今天。去吧。"
+    outro:
+      - "林晓：第一波……我们守住了。"
+      - "王建国：四十年前，天上也掉下来过一颗星星。那时候，是石猿挡住了它。"
+
+  - id: w2
+    title: 第二回 · 夜袭商业街
+    area: {center: [40, -100], radius: 55}
+    groups:
+      - [gnawer, 14, 0]
+      - [wasp, 8, 15]
+      - [crab, 1, 35]
+      - [wasp, 10, 60]
+      - [crab, 1, 80]
+    boss: null
+    chests: 8
+    legend: {upgrade: chain, name: 雷鸣电容}
+    weapons: [rifle, shotgun]
+    vehicles: [tank, buggy]
+    time: 360
+    grades: [160, 230, 300]
+    unlock: [mech_parts]
+    bonus: {text: 开着坦克碾碎 15 只噬能虫, kind: kill_by, by: tank, target: gnawer, count: 15, star: 50}
+    hero:
+      who: chen_mo
+      line: "陈默：我截到了它们的信号——每只巨蟹背后都有一个能量核心！打背面！"
+    rally:
+      - "林晓：它们冲着商业街去了——那里是整座城的电网枢纽。"
+      - "林晓：坦克在停车场，钥匙老郑找来了。开着它，把那些东西碾回去！"
+    outro:
+      - "陈默：信号里有一段重复的图案……像是在呼唤什么东西。更大的东西。"
+
+  - id: w3
+    title: 第三回 · 母巢降临
+    area: {center: [-40, 0], radius: 55}
+    groups:
+      - [gnawer, 16, 0]
+      - [wasp, 10, 10]
+      - [spitter, 2, 30]
+      - [crab, 2, 55]
+    boss: hive
+    chests: 8
+    legend: {upgrade: vehicle_dmg, name: 灯塔炮管}
+    weapons: [rifle, shotgun]
+    vehicles: [tank, mech, buggy]
+    time: 540
+    grades: [260, 360, 460]
+    unlock: [mech, turret]
+    bonus: {text: 用机甲击杀 2 只甲壳巨蟹, kind: kill_by, by: mech, target: crab, count: 2, star: 80}
+    hero:
+      who: liu_xiaoman
+      line: "刘小满：我、我从楼顶画下来了——母巢有三个发光的节点！打掉它们，壳就开了！"
+    rally:
+      - "林晓：它在公园落地了。我们叫它'母巢'。"
+      - "陈默：机甲的最后一块零件，在它肚子底下的残骸里。"
+      - "林晓：拿回来。然后，把它送回天上去。"
+    outro:
+      - "刘小满：我画了一幅画……画里，你站在机甲肩膀上。"
+
+  - id: w4
+    title: 第四回 · 海上防线
+    area: {center: [220, 200], radius: 60}
+    groups:
+      - [wasp, 16, 0]
+      - [spitter, 3, 20]
+      - [wasp, 16, 40]
+      - [spitter, 3, 70]
+    boss: null
+    chests: 10
+    legend: {upgrade: rifle_rate, name: 灯塔之心}
+    weapons: [rifle, shotgun]
+    vehicles: [tank, mech, jet, turret, buggy]
+    time: 480
+    grades: [220, 320, 420]
+    unlock: [jet]
+    bonus: {text: 用战机或炮台击落 12 只虚空蜂, kind: kill_by, by: [jet, turret], target: wasp, count: 12, star: 80}
+    hero:
+      who: wang_jianguo
+      line: "王建国：孩子，石猿挡住的从来不是海啸。它挡住的，是第一颗星陨。"
+    rally:
+      - "林晓：虫群从海上来了，目标是灯塔。"
+      - "王建国：灯塔下面……是那扇石门。它们想要的，是山海界。"
+      - "林晓：战机在灯塔下的机库里。飞起来，守住它。"
+    outro:
+      - "王建国：你外公守的不只是一扇门。是两个世界。"
+
+  - id: w5
+    title: 第五回 · 虚噬之王
+    area: {center: [-40, -40], radius: 70}
+    groups:
+      - [gnawer, 20, 0]
+      - [wasp, 14, 10]
+      - [crab, 2, 25]
+      - [spitter, 3, 40]
+    boss: void_king
+    chests: 12
+    legend: {upgrade: rifle_dmg, name: 星海碎片}
+    weapons: [rifle, shotgun, thunder]
+    vehicles: [tank, mech, jet, turret, buggy]
+    time: 900
+    grades: [420, 600, 780]
+    unlock: [endless]
+    bonus: {text: 在不损失载具的情况下击败虚噬之王, kind: no_vehicle_loss, count: 1, star: 150}
+    hero:
+      who: lin_xiao
+      line: "林晓：全体守备队——这是最后一战。星湾，就靠我们了。"
+    rally:
+      - "林晓：它来了。天都黑了。"
+      - "苏晴：……你一定要回来。我给你留着那只杯子。"
+      - "刘小满：我们都在。"
+      - "王建国：去吧。你外公在看着你。"
+    outro:
+      - "旁白：虚噬之王坠入海湾的那一刻，灯塔重新亮了起来。"
+      - "林晓：星湾……守住了。"
+      - "林晓：（对你）谢谢你。明天，我们一起把城市重建起来。"
+
+  # v20：第六回——战后余波（重建中的城市遭到母巢残部反扑）
+  - id: w6
+    title: 第六回 · 灯塔之后
+    area: {center: [40, -100], radius: 60}
+    groups:
+      - [gnawer, 18, 0]
+      - [spitter, 3, 12]
+      - [wasp, 12, 22]
+      - [crab, 3, 35]
+    boss: hive
+    chests: 10
+    legend: {upgrade: rifle_dmg, name: 灯塔余烬}
+    weapons: [rifle, shotgun, thunder]
+    vehicles: [tank, mech, jet, turret, buggy]
+    time: 720
+    grades: [300, 430, 560]
+    unlock: []
+    bonus: {text: 开着坦克碾碎 20 只噬能虫, kind: kill_by, by: tank, target: gnawer, count: 20, star: 120}
+    hero:
+      who: chen_mo
+      line: "陈默：脚手架还没拆完，它们就回来了。这次——换我们先动手。"
+    rally:
+      - "林晓：商业街的重建工地上发现了虫卵。母巢没有死干净。"
+      - "陈默：工人们都撤出来了。剩下的，交给守备队。"
+      - "苏晴：{player}，这次别再一个人冲在最前面了。"
+    outro:
+      - "旁白：最后一枚虫卵在晨光里化成了灰。"
+      - "陈默：脚手架可以继续搭了。"
+      - "林晓：星湾的夜空，终于只剩下星星。"
+
+# 无尽模式：从第 1 潮的配置出发，每潮难度 +15%，随机 Boss
+endless:
+  scale_per_wave: 0.15
+  pool: [gnawer, wasp, crab, spitter]
+  bosses: [devourer, hive]

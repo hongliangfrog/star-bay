@@ -1,0 +1,40 @@
+id: zhou_yu
+role: 安静的守护者 · 诊所医生
+spot: clinic
+likes: [snack, coffee_beans, cake]        # v12 送礼喜好（物品 id 或名字关键词）
+dislikes: [flowers]
+rituals:
+  - {hour: 6.0, place: park, action: jog, text: 天亮就在公园跑步，雷打不动 5 公里}
+  - {hour: 12.5, place: clinic, action: eat, text: 午饭永远是诊所里的一个饭团，边吃边看病例}
+  - {hour: 20.5, place: library, action: read, text: 晚上在图书馆角落读医学期刊}
+hearts:
+  2:
+    title: 一张处方
+    lines:
+      - "周雨：你最近睡得不好吧，眼睛下面都青了。"
+      - "旁白：她递来一张纸，上面写着：早睡、少咖啡、多晒太阳。落款是一个笑脸。"
+    keepsake: 手写处方
+  4:
+    title: 五公里
+    lines:
+      - "周雨：明早六点，公园门口。跑不动可以走。"
+      - "旁白：第二天，你们一起跑完了五公里。她一句话没说，最后递给你一瓶水。"
+    keepsake: 晨跑记录
+  6:
+    title: 那个病人
+    lines:
+      - "周雨：今天走了一位老病人。我给他看了十年病。"
+      - "周雨：做医生最难的，不是治不好，是要习惯。我到现在也习惯不了。"
+    keepsake: 一颗薄荷糖
+  8:
+    title: 值夜班
+    lines:
+      - "周雨：你怎么这么晚还来……给我带了宵夜？"
+      - "旁白：她低头吃着，过了很久才说：谢谢。很久没人给我带过饭了。"
+    keepsake: 保温饭盒
+  10:
+    title: 听诊器
+    lines:
+      - "周雨：把手给我。……心跳很稳。"
+      - "周雨：我这人不太会说话。但你在的时候，我会觉得这个镇子是暖的。"
+    keepsake: 旧听诊器

@@ -1,0 +1,29 @@
+# 1.2 趣味：居民主动邀约（server/town/systems/invites.py）。
+# 每天早上 1~2 位认识你的居民发来邀约；答应后进「约定」，到点去了 = 兑现（好感 +5、上晨报），没去 = 爽约。
+# at：建筑 id；hour：几点；what：邀约正文（第三人称写居民想做的事）
+invites:
+  su_qing:
+    - {at: cafe, hour: 15, what: "下午三点来咖啡馆，试试她新调的桂花拿铁"}
+    - {at: plaza, hour: 19, what: "晚上七点在广场散步，她说有个大八卦要讲"}
+  wang_jianguo:
+    - {at: community, hour: 10, what: "上午十点去社区中心下盘棋，顺便听他讲你外公年轻时的事"}
+    - {at: park, hour: 8, what: "早上八点在公园打太极，他说你外公以前天天来"}
+  zhou_yu:
+    - {at: clinic, hour: 12, what: "中午十二点在诊所门口一起吃个便当"}
+    - {at: park, hour: 18, what: "傍晚六点去公园慢跑，她说医生也要锻炼"}
+  lin_xiao:
+    - {at: cityhall, hour: 16, what: "下午四点去镇政府，她想听听你对海滨步道的看法"}
+    - {at: park, hour: 7, what: "早上七点陪她晨跑一圈，看看哪里的路灯坏了"}
+  liu_xiaoman:
+    - {at: library, hour: 14, what: "下午两点在图书馆陪她翻翻招生简章"}
+    - {at: convenience, hour: 21, what: "晚上九点在便利店门口一起吃关东煮"}
+  chen_mo:
+    - {at: cafe, hour: 20, what: "晚上八点在咖啡馆帮他试用那个互助 App"}
+  wu_di:
+    - {at: plaza, hour: 17, what: "傍晚五点在广场帮她拍一条视频"}
+  zhao_yiming:
+    - {at: news, hour: 11, what: "上午十一点去报社，他想采访你这个新居民"}
+  zheng_hai:
+    - {at: bank, hour: 10, what: "上午十点去银行，他想跟你聊聊开店贷款"}
+  sun_jingguan:
+    - {at: plaza, hour: 20, what: "晚上八点跟他在广场附近巡一圈街"}

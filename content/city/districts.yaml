@@ -1,0 +1,47 @@
+# 片区模板（S2）：城市空地不够时，在边缘按模板开辟新片区。
+# offset: 相对城市中心的片区中心坐标（按顺序选用）；plots: 片区内地块（相对片区中心）
+district_templates:
+  - id: north_residential
+    name: 北郊新城
+    kind: residential
+    offset: [0, -320]
+    size: 240
+    road_cost: 20000
+    plots:
+      - {x: -60, z: -40, w: 44, d: 26}
+      - {x: 60, z: -40, w: 44, d: 26}
+      - {x: -60, z: 40, w: 44, d: 26}
+      - {x: 60, z: 40, w: 44, d: 26}
+  - id: east_business
+    name: 东岸商务区
+    kind: business
+    offset: [320, 0]
+    size: 240
+    road_cost: 26000
+    plots:
+      - {x: -40, z: -60, w: 44, d: 30}
+      - {x: 40, z: -60, w: 44, d: 30}
+      - {x: -40, z: 60, w: 44, d: 30}
+      - {x: 40, z: 60, w: 44, d: 30}
+  - id: west_park
+    name: 西湖片区
+    kind: mixed
+    offset: [-320, 0]
+    size: 240
+    road_cost: 22000
+    plots:
+      - {x: -40, z: -60, w: 40, d: 28}
+      - {x: 40, z: -60, w: 40, d: 28}
+      - {x: -40, z: 60, w: 40, d: 28}
+      - {x: 40, z: 60, w: 40, d: 28}
+  - id: south_industry
+    name: 南港产业园
+    kind: industry
+    offset: [0, 320]
+    size: 240
+    road_cost: 28000
+    plots:
+      - {x: -60, z: -40, w: 50, d: 30}
+      - {x: 60, z: -40, w: 50, d: 30}
+      - {x: -60, z: 40, w: 50, d: 30}
+      - {x: 60, z: 40, w: 50, d: 30}

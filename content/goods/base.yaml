@@ -1,0 +1,11 @@
+# 物品：price 为基础价；use 为使用效果（needs 变化 / 送礼好感 / 家具等）
+goods:
+  - {id: groceries, name: 食材, price: 42, use: {pantry: 4}, icon: "🥕"}
+  - {id: snack, name: 零食, price: 10, use: {needs: {hunger: 25, fun: 5}}, icon: "🍫"}
+  - {id: coffee_beans, name: 咖啡豆, price: 45, use: {needs: {energy: 15}}, icon: "🫘", gift: 6}
+  - {id: cake, name: 蛋糕, price: 38, use: {needs: {hunger: 35, fun: 10}}, icon: "🍰", gift: 10}
+  - {id: flowers, name: 鲜花, price: 60, icon: "💐", gift: 14, romantic: true}
+  - {id: gift_box, name: 精美礼盒, price: 120, icon: "🎁", gift: 18}
+  - {id: toy, name: 玩具, price: 55, icon: "🧸", gift: 12, for_child: true}
+  - {id: clothes, name: 新衣服, price: 160, use: {needs: {fun: 25}}, icon: "👕", gift: 12}
+  - {id: medicine, name: 感冒药, price: 30, use: {cure: true, health: 15}, icon: "💊"}

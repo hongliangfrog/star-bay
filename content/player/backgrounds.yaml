@@ -1,0 +1,33 @@
+# 主人公起始背景（G1）
+backgrounds:
+  - id: graduate
+    name: 刚毕业的新人
+    desc: 带着一张文凭和一只行李箱来到星湾，想在这里闯出点名堂。
+    money: 1500
+    deposit: 2000
+    home: apt_xinyuan
+    skills: {programming: 0.35, writing: 0.35, speech: 0.3}
+    job: null
+    car: null
+    friends: {liu_xiaoman: [30, 10], wu_di: [15, 5]}
+  - id: returnee
+    name: 回乡创业者
+    desc: 在大城市打拼多年，攒了一笔钱回到老家，想开一家自己的店。
+    money: 4000
+    deposit: 22000
+    home: house_vacant
+    skills: {business: 0.5, cooking: 0.45, management: 0.4}
+    job: null
+    car: compact
+    friends: {wang_jianguo: [45, 50], su_qing: [35, 30], zheng_hai: [15, 10]}
+  - id: parent
+    name: 带孩子搬来的单亲家长
+    desc: 带着 5 岁的孩子搬来星湾，希望给孩子一个安稳的成长环境。
+    money: 2500
+    deposit: 9000
+    home: apt_binjiang
+    skills: {teaching: 0.4, cooking: 0.5, medicine: 0.2}
+    job: school:教师
+    car: ev_mini
+    child: {age: 5}
+    friends: {zhou_yu: [25, 10]}
