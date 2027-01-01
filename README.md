@@ -1,5 +1,11 @@
 # 星湾镇（Star Bay）
 
+> [English](README.en.md) · **下载**：[Releases（v1.2.0 Linux 版）](https://github.com/hongliangfrog/star-bay/releases/tag/v1.2.0) · **协议**：[MIT](LICENSE)
+
+| 关系与心结 | 星湾晨报 |
+| :---: | :---: |
+| ![星湾镇关系界面](docs/assets/starbay-people.png) | ![星湾镇晨报界面](docs/assets/starbay-paper.png) |
+
 单机「AI 居民社交生活模拟」：Godot 4.7 客户端 + Python 模拟服务器。你搬进外公留下的海边小城，城里的居民记得你说过的话、答应过的事，话还会传开；小城底下藏着「星核」的秘密，把外星入侵、山海异兽和 2056 的机器人连在一起。
 
 > **开源协议**：[MIT License](LICENSE) · **当前版本**：1.2.0 社交版（Godot 4.7 客户端 + Python 模拟服务器）。
