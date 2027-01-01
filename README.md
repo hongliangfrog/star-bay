@@ -22,12 +22,12 @@ Residents remember what you said · Rumors spread · Daily 6:00 AM newspaper · 
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/assets/starbay-people.png" width="420" alt="Star Bay Relationships" /></td>
-    <td align="center"><img src="docs/assets/starbay-paper.png" width="420" alt="Star Bay Morning Paper" /></td>
+    <td align="center"><img src="docs/assets/starbay-day.png" width="420" alt="Star Bay Sunny Daytime Town" /></td>
+    <td align="center"><img src="docs/assets/starbay-sunset.png" width="420" alt="Star Bay Golden Sunset Skyline" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Relationships & Secrets</b><br/>Every resident has memories, worries & secrets</sub></td>
-    <td align="center"><sub><b>Morning Newspaper</b><br/>Real events & promises delivered at 6:00 AM</sub></td>
+    <td align="center"><sub><b>Daytime Town &amp; Story</b><br/>Sunny central plaza with interactive NPC dialogue</sub></td>
+    <td align="center"><sub><b>Dusk &amp; City Lights</b><br/>Star Bay bridge, mountains &amp; warm town lights</sub></td>
   </tr>
 </table>
 
