@@ -22,12 +22,12 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/assets/starbay-people.png" width="420" alt="星湾镇关系界面" /></td>
-    <td align="center"><img src="docs/assets/starbay-paper.png" width="420" alt="星湾镇晨报界面" /></td>
+    <td align="center"><img src="docs/assets/starbay-day.png" width="420" alt="星湾镇阳光白天实景" /></td>
+    <td align="center"><img src="docs/assets/starbay-sunset.png" width="420" alt="星湾镇黄昏晚霞全景" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>关系与心结</b><br/>每位居民都有记忆、秘密与烦恼</sub></td>
-    <td align="center"><sub><b>《星湾晨报》</b><br/>每天 6 点记录你参与过的真实事件</sub></td>
+    <td align="center"><sub><b>阳光白天与剧情对话</b><br/>明亮清晨的中心广场与 NPC 互动</sub></td>
+    <td align="center"><sub><b>黄昏晚霞与灯火</b><br/>星湾大桥、远山与渐亮的万家灯火</sub></td>
   </tr>
 </table>
 
